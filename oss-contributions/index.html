@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dirtyvanity. Tested fixes for open-source software</title><meta name="description" content="Small, tested fixes sent upstream to open-source projects, built by AI agents and accountable to a person. Every pull request, misses included.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="dirtyvanity. Tested fixes for open-source software"><meta property="og:description" content="Small, tested fixes sent upstream to open-source projects, built by AI agents and accountable to a person. Every pull request, misses included.">
+<meta property="og:site_name" content="dirtyvanity.">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* dirtyvanity. design tokens: the only place a color, font or size is defined.
+   Every public page inlines this file through tools/design.py. tools/test_design.py checks the contrast of every
+   text pair below (WCAG AA), and fails a page whose CSS uses a hex color outside this file and the chart palette.
+   Read design/README.md before changing a value. */
+@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight:500 700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light;
+  /* Paper and ink */
+  --paper:#f6f3ec;        /* page */
+  --paper-2:#efebe1;      /* quiet fill: code, table stripes, pressed rows */
+  --paper-3:#ffffff;      /* lifted surface, used sparingly */
+  --ink:#17160f;          /* body text, headlines */
+  --ink-2:#4a473f;        /* secondary text */
+  --ink-3:#6a665c;        /* tertiary text, captions (AA on paper) */
+  --rule:#dcd6c8;         /* hairlines */
+  --rule-2:#c4bdac;       /* stronger hairlines, inactive marks */
+  /* The one accent: signal blue. Links, focus, the period in the wordmark, "opened" in charts. */
+  --accent:#2b36c9;
+  --accent-ink:#ffffff;   /* text on an accent fill */
+  --accent-wash:rgba(43,54,201,.08);
+  /* Data meanings (fixed 2026-12-08): green merged, amber on us, gray with maintainers, red a miss.
+     *-mark fills a dot or bar; the plain name is safe for text. */
+  --merged:#0b6e1d;--merged-mark:#0aac23;
+  --onus:#8a5a00;--onus-mark:#fbb315;
+  --maint:#6a665c;--maint-mark:#cbc5b6;
+  --miss:#b3261e;--miss-mark:#dc3c3d;
+  /* Type */
+  --serif:"Source Serif 4","Iowan Old Style","Charter","Georgia",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  --fs-label:.75rem;                              /* mono labels, 12px */
+  --fs-small:.875rem;                             /* captions, meta, 14px */
+  --fs-body:1.0625rem;                            /* 17px */
+  --fs-lede:clamp(1.1875rem,1.05rem + .55vw,1.4375rem);
+  --fs-h3:1.25rem;
+  --fs-h2:clamp(1.5rem,1.3rem + .9vw,2rem);
+  --fs-h1:clamp(2.25rem,1.55rem + 3.1vw,4.25rem);
+  --fs-figure:clamp(2.5rem,2rem + 2.4vw,3.75rem); /* the big numbers */
+  --lh-tight:1.08;--lh-head:1.2;--lh-body:1.55;
+  --track-label:.08em;
+  /* Space: a 4px base */
+  --sp1:.25rem;--sp2:.5rem;--sp3:.75rem;--sp4:1rem;--sp5:1.5rem;--sp6:2rem;--sp7:3rem;--sp8:4.5rem;--sp9:7rem;
+  /* Layout */
+  --measure:38rem;        /* reading column */
+  --wide:74rem;           /* page frame */
+  --gutter:clamp(1.125rem,.6rem + 2.4vw,3rem);
+  --label-col:11rem;      /* the ledger's left label column, desktop */
+  /* Motion */
+  --ease:cubic-bezier(.2,.7,.2,1);--dur:.35s;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --paper:#12110e;--paper-2:#1b1a16;--paper-3:#22211c;
+  --ink:#ece8de;--ink-2:#bdb8ac;--ink-3:#959083;
+  --rule:#2f2d27;--rule-2:#4a473f;
+  --accent:#9aa3ff;--accent-ink:#12110e;--accent-wash:rgba(154,163,255,.1);
+  --merged:#5fd06a;--merged-mark:#0aac23;
+  --onus:#f2b93b;--onus-mark:#fbb315;
+  --maint:#959083;--maint-mark:#5a5a5a;
+  --miss:#ff8a80;--miss-mark:#eb6263;
+}}
+@media (prefers-reduced-motion:reduce){:root{--dur:0s}}
+/* dirtyvanity. shared components: the masthead, the footer, the ledger section, type, links, tables, figures.
+   Values come from tokens.css only. Components are documented in design/README.md. */
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--serif);
+  font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:var(--gutter);top:var(--sp2);background:var(--paper);padding:var(--sp2)}
+.frame{max-width:var(--wide);margin:0 auto;padding:0 var(--gutter)}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0}
+.label{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3);margin:0}
+
+/* Masthead: the wordmark, then the five places. One row on desktop; on a phone the nav is its own row. */
+html{scroll-padding-top:4.5rem}
+.mast{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.mast .frame{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp2) var(--sp6);
+  padding-top:var(--sp4);padding-bottom:var(--sp3)}
+.wordmark{font:600 1.375rem/1 var(--serif);letter-spacing:-.025em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark .dot{color:var(--accent)}
+.wordmark:hover{text-decoration:none}
+.places{display:flex;gap:var(--sp5);margin:0;padding:0;list-style:none;font:400 var(--fs-small)/1.4 var(--mono);
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.places::-webkit-scrollbar{display:none}
+.places a{color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:var(--sp2) 0;display:inline-block}
+.places a:hover{color:var(--ink)}
+.places a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+@media (max-width:640px){
+  /* Phone: the wordmark, then every place in one full-width row under it, all sticky; nothing hides off screen. */
+  .mast .frame{flex-wrap:wrap;align-items:center;gap:var(--sp1) var(--sp4);padding-top:var(--sp2);padding-bottom:var(--sp1)}
+  .mast .wordmark{font-size:1.125rem}
+  .mast nav{min-width:0;flex-basis:100%}
+  .places{gap:var(--sp4);font-size:var(--fs-label)}
+  .places a{padding:var(--sp1) 0}
+  .places li:has(.ext){display:none}
+  html{scroll-padding-top:5rem}}
+@media (max-width:360px){.places{gap:var(--sp2);font-size:.6875rem}.places .ext{display:none}}
+
+/* Page head: label, headline, standfirst */
+.head{padding:var(--sp7) 0 var(--sp6)}
+.head h1{font:500 var(--fs-h1)/var(--lh-tight) var(--serif);letter-spacing:-.028em;margin:var(--sp3) 0 var(--sp4);
+  max-width:20ch;text-wrap:balance}
+.head .lede{font-size:var(--fs-lede);line-height:1.45;color:var(--ink-2);max-width:var(--measure);margin:0;text-wrap:pretty}
+.head .lede+.lede{margin-top:var(--sp3)}
+
+/* Ledger section: a label column and a content column on desktop, stacked on a phone. */
+.sect{border-top:1px solid var(--rule);padding:var(--sp6) 0 var(--sp7)}
+.sect>.label{margin-bottom:var(--sp4)}
+.sect h2{font:500 var(--fs-h2)/var(--lh-head) var(--serif);letter-spacing:-.018em;margin:0 0 var(--sp4);max-width:28ch;text-wrap:balance}
+.sect h3{font:600 var(--fs-h3)/var(--lh-head) var(--serif);margin:var(--sp5) 0 var(--sp2)}
+.sect p{max-width:var(--measure)}
+@media (min-width:900px){.sect{display:grid;grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}
+  .sect>.label{grid-column:1;margin:.55rem 0 0}.sect>:not(.label){grid-column:2}}
+.more{font:400 var(--fs-small)/1.4 var(--mono);display:inline-block;margin-top:var(--sp4)}
+
+/* Figures: big numbers in a row, hairline-separated */
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--rule)}
+.figs>div{padding:var(--sp4) var(--sp4) var(--sp4) 0;border-bottom:1px solid var(--rule)}
+.figs>div:nth-child(2n){padding-left:var(--sp4);border-left:1px solid var(--rule)}
+@media (min-width:760px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .figs>div{padding-left:var(--sp4);border-left:1px solid var(--rule)}.figs>div:first-child{padding-left:0;border-left:0}}
+.figs dt{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
+.figs dd{margin:var(--sp2) 0 0;font:400 var(--fs-figure)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.figs dd small{display:block;font:400 var(--fs-small)/1.35 var(--serif);letter-spacing:0;color:var(--ink-2);margin-top:var(--sp2)}
+.figs .merged dd{color:var(--merged)}
+
+/* Entries: the ledger's rows (stories, posts, projects) */
+.entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.entries>li{border-bottom:1px solid var(--rule);padding:var(--sp5) 0}
+.entry-meta{font:400 var(--fs-label)/1.5 var(--mono);letter-spacing:.04em;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:var(--sp1) var(--sp4)}
+.entry-meta .ok{color:var(--merged)}
+.entries h3{font:500 1.375rem/1.25 var(--serif);letter-spacing:-.012em;margin:var(--sp2) 0 var(--sp2);max-width:34ch}
+.entries h3 a{color:var(--ink);text-decoration:none}.entries h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.entries p{margin:var(--sp2) 0 0;color:var(--ink-2)}
+.bfr{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:var(--sp2) var(--sp4);margin:var(--sp4) 0 0;max-width:var(--measure)}
+.bfr dt{font:500 var(--fs-label)/1.9 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
+.bfr dd{margin:0;color:var(--ink-2)}.bfr dd.res{color:var(--ink);font-weight:600}
+@media (min-width:900px){.entries.two{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--sp6)}}
+
+/* Steps: numbered method */
+.steps-ol{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid var(--ink)}
+.steps-ol>li{counter-increment:st;display:grid;grid-template-columns:2.75rem minmax(0,1fr);gap:var(--sp3);
+  padding:var(--sp4) 0;border-bottom:1px solid var(--rule)}
+.steps-ol>li:before{content:counter(st,decimal-leading-zero);font:500 var(--fs-small)/1.9 var(--mono);color:var(--accent)}
+.steps-ol b{font-weight:600}.steps-ol p{margin:var(--sp1) 0 0;color:var(--ink-2)}
+
+/* Funnel: counts at each stage of the work, with a proportional bar */
+.funnel{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.funnel li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp1) var(--sp4);padding:var(--sp3) 0;border-bottom:1px solid var(--rule)}
+.funnel .n{font:400 1.5rem/1.1 var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.funnel .what{font-weight:600}.funnel .why{grid-column:1/-1;color:var(--ink-2);font-size:var(--fs-small);margin:0}
+.funnel .bar{grid-column:1/-1;height:4px;background:var(--paper-2)}
+.funnel .bar i{display:block;height:100%;background:var(--rule-2);width:var(--w);transform-origin:left;
+  transition:transform calc(var(--dur) * 2) var(--ease)}
+.funnel .merged .n{color:var(--merged)}.funnel .merged .bar i{background:var(--merged-mark)}
+.funnel .opened .bar i{background:var(--accent)}.funnel .down .n{color:var(--ink-3)}
+
+/* Tables */
+table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
+.ledger th{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3);
+  text-align:left;padding:var(--sp2) var(--sp3) var(--sp2) 0;border-bottom:1px solid var(--ink)}
+.ledger td{padding:var(--sp3) var(--sp3) var(--sp3) 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.ledger td.r,.ledger th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Disclosure line, every page (design/editorial.md) */
+.disclose{font-size:var(--fs-small);color:var(--ink-2);border-left:2px solid var(--accent);padding:var(--sp1) 0 var(--sp1) var(--sp3);
+  max-width:var(--measure);margin:var(--sp5) 0 0}
+
+/* Footer */
+.colophon{border-top:1px solid var(--ink);margin-top:var(--sp8);padding:var(--sp5) 0 var(--sp7);font-size:var(--fs-small);color:var(--ink-2)}
+.colophon .frame{display:grid;gap:var(--sp4)}
+@media (min-width:900px){.colophon .frame{grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}}
+.colophon p{margin:0;max-width:var(--measure)}.colophon .wordmark{font-size:1.125rem}
+.colophon ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp2) var(--sp5);font-family:var(--mono);font-size:var(--fs-label)}
+.colophon ul a{color:var(--ink-2)}
+.colophon .stamp{font:400 var(--fs-label)/1.5 var(--mono);color:var(--ink-3)}
+
+/* Quiet arrival: content settles in once; off under reduced motion */
+@media (prefers-reduced-motion:no-preference){.settle{animation:settle .6s var(--ease) both}
+  @keyframes settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* The field: every pull request as one square (Overview hero) */
+.hero{display:grid;gap:0 var(--sp7);align-items:end}
+@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
+  .hero .head{padding-bottom:0}}
+.field{margin:0 0 var(--sp6)}
+.field svg{display:block;width:100%;max-width:26rem;height:auto}
+.field rect{fill:var(--maint-mark)}.field rect.merged{fill:var(--merged-mark)}.field rect.onus{fill:var(--onus-mark)}
+.field rect.miss{fill:var(--miss-mark)}
+.field figcaption{margin-top:var(--sp3);font-size:var(--fs-small);color:var(--ink-2);max-width:26rem}
+.field ul{list-style:none;margin:0 0 var(--sp2);padding:0;display:flex;flex-wrap:wrap;gap:var(--sp1) var(--sp4);font:400 var(--fs-label)/1.6 var(--mono)}
+.field li i{display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--maint-mark);vertical-align:0}
+.field li i.merged{background:var(--merged-mark)}.field li i.onus{background:var(--onus-mark)}.field li i.miss{background:var(--miss-mark)}
+.field li .num{color:var(--ink)}
+.field p{margin:0}
+@media (prefers-reduced-motion:no-preference){.field rect{animation:settle .5s var(--ease) both}}
+svg text{font-family:var(--mono)}
+.nw{white-space:nowrap}
+
+/* Timing: a story's before and after, to scale (tools/pages.py timing). Only times the PR states. */
+.timing{margin:var(--sp4) 0 0;max-width:var(--measure);display:grid;gap:var(--sp2)}
+.timing div{display:grid;grid-template-columns:3.75rem minmax(0,1fr) 4.5rem;align-items:center;gap:var(--sp3)}
+.timing span{font:500 var(--fs-label)/1 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
+.timing i{display:block;height:10px;width:var(--w);background:var(--maint-mark)}
+.timing .after i{background:var(--merged-mark)}
+.timing b{font:400 var(--fs-small)/1 var(--mono);text-align:right;color:var(--ink)}
+.timing .after b{color:var(--merged)}
+@media (prefers-reduced-motion:no-preference){.timing i{transform-origin:left;animation:grow .8s var(--ease) both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:none}}}
+.asks .when{font:500 var(--fs-small)/1.4 var(--mono);color:var(--accent);margin-top:var(--sp2)}.asks .more{margin-top:var(--sp2)}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="./" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="contributions/">Contributions</a></li><li><a href="blog/">Journal</a></li><li><a href="method/">Method</a></li><li><a href="maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-12T16:02:13Z" data-agent="2026-12-12T16:11:13Z" data-built="2026-12-12T16:11:59Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"><p style="margin:0"><strong>Paused since <span data-since>2026-12-12</span>. Our automation has been quiet since then, so we are not opening new pull requests, and replies to maintainers and to requests may be slow. Everything we did stays on GitHub.</strong></p></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
+function show(w){var q=[],s=[[w,3],[t(d.agent),48],[t(d.built),48]];
+for(var i=0;i<s.length;i++){if(isNaN(s[i][0])||now-s[i][0]>s[i][1]*H)q.push(isNaN(s[i][0])?now:s[i][0]);}
+if(!q.length){b.hidden=true;return;}var m=new Date(Math.min.apply(null,q));
+b.querySelector("[data-since]").textContent=m.toISOString().slice(0,10);b.hidden=false;}
+show(t(d.watch));
+try{fetch("https://api.github.com/repos/dirtyvanity-PBC/reply-watch/actions/workflows/reply-watch.yml/runs?status=success&per_page=1").then(function(r){return r.ok?r.json():null}).then(function(j){
+var r=j&&j.workflow_runs&&j.workflow_runs[0];if(r)show(t(r.updated_at||r.created_at));}).catch(function(){});}catch(e){}
+})();</script><main id="main" class="frame">
+<div class="hero"><div class="head settle"><p class="label">Open-source engineering, with AI agents</p>
+<h1>Small, tested fixes for <span class="nw">open-source</span> software people depend on.</h1>
+<p class="lede">dirtyvanity takes bugs that maintainers have confirmed, reproduces them, and sends upstream the
+smallest change that fixes them, with a test that fails without it. AI agents (Claude, OpenAI Codex and Google Gemini) do most of the engineering. A person
+directs it and answers for every pull request, and each one says what part AI played.</p></div>
+<figure class="field"><svg viewBox="0 0 284 194" role="img" aria-label="163 pull requests: 52 merged, 104 with maintainers, 0 waiting on us, 7 closed unmerged"><rect class="merged" x="0" y="0" width="14" height="14"><title>Pester #3093: merged</title></rect><rect class="merged" x="18" y="0" width="14" height="14"><title>dbatools #10905: merged</title></rect><rect class="maint" x="36" y="0" width="14" height="14"><title>Pester #3127: with maintainers</title></rect><rect class="maint" x="54" y="0" width="14" height="14"><title>linq2db #6600: with maintainers</title></rect><rect class="maint" x="72" y="0" width="14" height="14"><title>linq2db #6602: with maintainers</title></rect><rect class="maint" x="90" y="0" width="14" height="14"><title>Pester #3128: with maintainers</title></rect><rect class="maint" x="108" y="0" width="14" height="14"><title>python-kasa #1893: with maintainers</title></rect><rect class="maint" x="126" y="0" width="14" height="14"><title>python-kasa #1894: with maintainers</title></rect><rect class="merged" x="144" y="0" width="14" height="14"><title>EFCorePowerTools #3580: merged</title></rect><rect class="merged" x="162" y="0" width="14" height="14"><title>dbatools #10907: merged</title></rect><rect class="maint" x="180" y="0" width="14" height="14"><title>SqlClient #5192: with maintainers</title></rect><rect class="maint" x="198" y="0" width="14" height="14"><title>typeorm #13158: with maintainers</title></rect><rect class="merged" x="216" y="0" width="14" height="14"><title>pymssql #1039: merged</title></rect><rect class="merged" x="234" y="0" width="14" height="14"><title>EFCorePowerTools #3582: merged</title></rect><rect class="maint" x="252" y="0" width="14" height="14"><title>transmission #9312: with maintainers</title></rect><rect class="merged" x="270" y="0" width="14" height="14"><title>dbatools #10910: merged</title></rect><rect class="maint" x="0" y="18" width="14" height="14"><title>hacs_waste_collection_schedule #8357: with maintainers</title></rect><rect class="merged" x="18" y="18" width="14" height="14"><title>kia_uvo #2160: merged</title></rect><rect class="merged" x="36" y="18" width="14" height="14"><title>myPyllant #172: merged</title></rect><rect class="maint" x="54" y="18" width="14" height="14"><title>alexa_media_player #3810: with maintainers</title></rect><rect class="maint" x="72" y="18" width="14" height="14"><title>sqltoolsservice #2853: with maintainers</title></rect><rect class="maint" x="90" y="18" width="14" height="14"><title>khal #1523: with maintainers</title></rect><rect class="merged" x="108" y="18" width="14" height="14"><title>myPyllant #173: merged</title></rect><rect class="maint" x="126" y="18" width="14" height="14"><title>filesystem_spec #2579: with maintainers</title></rect><rect class="merged" x="144" y="18" width="14" height="14"><title>pandera #2732: merged</title></rect><rect class="maint" x="162" y="18" width="14" height="14"><title>linq2db #6606: with maintainers</title></rect><rect class="maint" x="180" y="18" width="14" height="14"><title>hacs_waste_collection_schedule #8365: with maintainers</title></rect><rect class="maint" x="198" y="18" width="14" height="14"><title>astroid #3519: with maintainers</title></rect><rect class="maint" x="216" y="18" width="14" height="14"><title>astroid #3520: with maintainers</title></rect><rect class="miss" x="234" y="18" width="14" height="14"><title>mypyllant-component #542: closed unmerged</title></rect><rect class="maint" x="252" y="18" width="14" height="14"><title>linq2db #6607: with maintainers</title></rect><rect class="maint" x="270" y="18" width="14" height="14"><title>sequelize #18645: with maintainers</title></rect><rect class="maint" x="0" y="36" width="14" height="14"><title>svgo #2347: with maintainers</title></rect><rect class="merged" x="18" y="36" width="14" height="14"><title>pylint #11936: merged</title></rect><rect class="maint" x="36" y="36" width="14" height="14"><title>sequelize #18647: with maintainers</title></rect><rect class="maint" x="54" y="36" width="14" height="14"><title>SqlServerDsc #2494: with maintainers</title></rect><rect class="maint" x="72" y="36" width="14" height="14"><title>SqlServerDsc #2495: with maintainers</title></rect><rect class="merged" x="90" y="36" width="14" height="14"><title>SqlServerDsc #2496: merged</title></rect><rect class="merged" x="108" y="36" width="14" height="14"><title>dbatools #10913: merged</title></rect><rect class="maint" x="126" y="36" width="14" height="14"><title>linq2db #6616: with maintainers</title></rect><rect class="merged" x="144" y="36" width="14" height="14"><title>bazel-lib #1322: merged</title></rect><rect class="maint" x="162" y="36" width="14" height="14"><title>activerecord-sqlserver-adapter #1433: with maintainers</title></rect><rect class="maint" x="180" y="36" width="14" height="14"><title>terrazzo #911: with maintainers</title></rect><rect class="maint" x="198" y="36" width="14" height="14"><title>activerecord-sqlserver-adapter #1434: with maintainers</title></rect><rect class="maint" x="216" y="36" width="14" height="14"><title>mssql-django #636: with maintainers</title></rect><rect class="merged" x="234" y="36" width="14" height="14"><title>gitea #40688: merged</title></rect><rect class="maint" x="252" y="36" width="14" height="14"><title>mssql-django #638: with maintainers</title></rect><rect class="merged" x="270" y="36" width="14" height="14"><title>hacs_waste_collection_schedule #8376: merged</title></rect><rect class="merged" x="0" y="54" width="14" height="14"><title>hacs_waste_collection_schedule #8377: merged</title></rect><rect class="merged" x="18" y="54" width="14" height="14"><title>hacs_waste_collection_schedule #8378: merged</title></rect><rect class="merged" x="36" y="54" width="14" height="14"><title>hacs_waste_collection_schedule #8379: merged</title></rect><rect class="maint" x="54" y="54" width="14" height="14"><title>activerecord-sqlserver-adapter #1435: with maintainers</title></rect><rect class="maint" x="72" y="54" width="14" height="14"><title>linq2db #6619: with maintainers</title></rect><rect class="merged" x="90" y="54" width="14" height="14"><title>dbt-sqlserver #940: merged</title></rect><rect class="maint" x="108" y="54" width="14" height="14"><title>SqlServerDsc #2498: with maintainers</title></rect><rect class="maint" x="126" y="54" width="14" height="14"><title>mssql-django #639: with maintainers</title></rect><rect class="maint" x="144" y="54" width="14" height="14"><title>mssql-django #640: with maintainers</title></rect><rect class="maint" x="162" y="54" width="14" height="14"><title>sequelize #18648: with maintainers</title></rect><rect class="maint" x="180" y="54" width="14" height="14"><title>dbatools #10916: with maintainers</title></rect><rect class="maint" x="198" y="54" width="14" height="14"><title>dbatools #10917: with maintainers</title></rect><rect class="maint" x="216" y="54" width="14" height="14"><title>hacs_waste_collection_schedule #8382: with maintainers</title></rect><rect class="merged" x="234" y="54" width="14" height="14"><title>SqlServerDsc #2499: merged</title></rect><rect class="merged" x="252" y="54" width="14" height="14"><title>bazel-lib #1324: merged</title></rect><rect class="merged" x="270" y="54" width="14" height="14"><title>SqlServerDsc #2500: merged</title></rect><rect class="merged" x="0" y="72" width="14" height="14"><title>hacs_waste_collection_schedule #8385: merged</title></rect><rect class="merged" x="18" y="72" width="14" height="14"><title>toolchains_llvm #972: merged</title></rect><rect class="maint" x="36" y="72" width="14" height="14"><title>linq2db #6623: with maintainers</title></rect><rect class="merged" x="54" y="72" width="14" height="14"><title>SqlServerDsc #2501: merged</title></rect><rect class="maint" x="72" y="72" width="14" height="14"><title>rules_oci #924: with maintainers</title></rect><rect class="maint" x="90" y="72" width="14" height="14"><title>terrazzo #912: with maintainers</title></rect><rect class="maint" x="108" y="72" width="14" height="14"><title>mssql-django #641: with maintainers</title></rect><rect class="maint" x="126" y="72" width="14" height="14"><title>lore #312: with maintainers</title></rect><rect class="maint" x="144" y="72" width="14" height="14"><title>linq2db #6624: with maintainers</title></rect><rect class="maint" x="162" y="72" width="14" height="14"><title>vscode #352522: with maintainers</title></rect><rect class="maint" x="180" y="72" width="14" height="14"><title>linq2db #6625: with maintainers</title></rect><rect class="merged" x="198" y="72" width="14" height="14"><title>toolchains_llvm #973: merged</title></rect><rect class="maint" x="216" y="72" width="14" height="14"><title>rules_js #3110: with maintainers</title></rect><rect class="merged" x="234" y="72" width="14" height="14"><title>rules_py #1727: merged</title></rect><rect class="maint" x="252" y="72" width="14" height="14"><title>rules_esbuild #304: with maintainers</title></rect><rect class="merged" x="270" y="72" width="14" height="14"><title>silverbullet #2344: merged</title></rect><rect class="maint" x="0" y="90" width="14" height="14"><title>core #197265: with maintainers</title></rect><rect class="maint" x="18" y="90" width="14" height="14"><title>silverbullet #2345: with maintainers</title></rect><rect class="maint" x="36" y="90" width="14" height="14"><title>linq2db #6626: with maintainers</title></rect><rect class="maint" x="54" y="90" width="14" height="14"><title>linq2db #6627: with maintainers</title></rect><rect class="maint" x="72" y="90" width="14" height="14"><title>linq2db #6630: with maintainers</title></rect><rect class="miss" x="90" y="90" width="14" height="14"><title>dspace-angular #6643: closed unmerged</title></rect><rect class="miss" x="108" y="90" width="14" height="14"><title>dspace-angular #6644: closed unmerged</title></rect><rect class="miss" x="126" y="90" width="14" height="14"><title>dspace-angular #6645: closed unmerged</title></rect><rect class="merged" x="144" y="90" width="14" height="14"><title>OrchardCore #20444: merged</title></rect><rect class="merged" x="162" y="90" width="14" height="14"><title>SqlServerDsc #2502: merged</title></rect><rect class="maint" x="180" y="90" width="14" height="14"><title>OrchardCore #20445: with maintainers</title></rect><rect class="maint" x="198" y="90" width="14" height="14"><title>vscode-mssql #23367: with maintainers</title></rect><rect class="maint" x="216" y="90" width="14" height="14"><title>ComputerManagementDsc #468: with maintainers</title></rect><rect class="maint" x="234" y="90" width="14" height="14"><title>kia_uvo #2163: with maintainers</title></rect><rect class="maint" x="252" y="90" width="14" height="14"><title>Pester #3136: with maintainers</title></rect><rect class="merged" x="270" y="90" width="14" height="14"><title>radius #14143: merged</title></rect><rect class="maint" x="0" y="108" width="14" height="14"><title>core #197461: with maintainers</title></rect><rect class="merged" x="18" y="108" width="14" height="14"><title>octomind #361: merged</title></rect><rect class="merged" x="36" y="108" width="14" height="14"><title>featrs #466: merged</title></rect><rect class="merged" x="54" y="108" width="14" height="14"><title>SqlServerDsc #2507: merged</title></rect><rect class="maint" x="72" y="108" width="14" height="14"><title>icu4x #8885: with maintainers</title></rect><rect class="merged" x="90" y="108" width="14" height="14"><title>featrs #468: merged</title></rect><rect class="merged" x="108" y="108" width="14" height="14"><title>featrs #469: merged</title></rect><rect class="maint" x="126" y="108" width="14" height="14"><title>gitea #40735: with maintainers</title></rect><rect class="merged" x="144" y="108" width="14" height="14"><title>rules_python #4614: merged</title></rect><rect class="maint" x="162" y="108" width="14" height="14"><title>ruby-cloud-env #131: with maintainers</title></rect><rect class="maint" x="180" y="108" width="14" height="14"><title>ha-garmin #77: with maintainers</title></rect><rect class="merged" x="198" y="108" width="14" height="14"><title>featrs #471: merged</title></rect><rect class="maint" x="216" y="108" width="14" height="14"><title>hacs_waste_collection_schedule #8402: with maintainers</title></rect><rect class="merged" x="234" y="108" width="14" height="14"><title>featrs #473: merged</title></rect><rect class="miss" x="252" y="108" width="14" height="14"><title>rasterio #3691: closed unmerged</title></rect><rect class="maint" x="270" y="108" width="14" height="14"><title>mpdf #2273: with maintainers</title></rect><rect class="merged" x="0" y="126" width="14" height="14"><title>featrs #475: merged</title></rect><rect class="maint" x="18" y="126" width="14" height="14"><title>ruby-cloud-env #132: with maintainers</title></rect><rect class="maint" x="36" y="126" width="14" height="14"><title>rules_python #4616: with maintainers</title></rect><rect class="merged" x="54" y="126" width="14" height="14"><title>agda #9010: merged</title></rect><rect class="maint" x="72" y="126" width="14" height="14"><title>pest-plugin-browser #346: with maintainers</title></rect><rect class="merged" x="90" y="126" width="14" height="14"><title>Brighter #4825: merged</title></rect><rect class="maint" x="108" y="126" width="14" height="14"><title>dompdf #3837: with maintainers</title></rect><rect class="maint" x="126" y="126" width="14" height="14"><title>Hamlib #2388: with maintainers</title></rect><rect class="maint" x="144" y="126" width="14" height="14"><title>open-watcom-v2 #1712: with maintainers</title></rect><rect class="maint" x="162" y="126" width="14" height="14"><title>gitea #40745: with maintainers</title></rect><rect class="maint" x="180" y="126" width="14" height="14"><title>oneDNN #6774: with maintainers</title></rect><rect class="maint" x="198" y="126" width="14" height="14"><title>recorder #597: with maintainers</title></rect><rect class="maint" x="216" y="126" width="14" height="14"><title>bazel-lib #1328: with maintainers</title></rect><rect class="maint" x="234" y="126" width="14" height="14"><title>khal #1524: with maintainers</title></rect><rect class="maint" x="252" y="126" width="14" height="14"><title>hacs_waste_collection_schedule #8417: with maintainers</title></rect><rect class="miss" x="270" y="126" width="14" height="14"><title>open5gs #5294: closed unmerged</title></rect><rect class="merged" x="0" y="144" width="14" height="14"><title>agda #9014: merged</title></rect><rect class="merged" x="18" y="144" width="14" height="14"><title>rstr #54: merged</title></rect><rect class="maint" x="36" y="144" width="14" height="14"><title>rstr #55: with maintainers</title></rect><rect class="merged" x="54" y="144" width="14" height="14"><title>agda #9015: merged</title></rect><rect class="merged" x="72" y="144" width="14" height="14"><title>n42-gateway #1619: merged</title></rect><rect class="miss" x="90" y="144" width="14" height="14"><title>dependency-analysis-gradle-plugin #2007: closed unmerged</title></rect><rect class="maint" x="108" y="144" width="14" height="14"><title>extension-manager #1021: with maintainers</title></rect><rect class="maint" x="126" y="144" width="14" height="14"><title>openmc #4286: with maintainers</title></rect><rect class="maint" x="144" y="144" width="14" height="14"><title>matomo #26009: with maintainers</title></rect><rect class="maint" x="162" y="144" width="14" height="14"><title>select2 #6527: with maintainers</title></rect><rect class="maint" x="180" y="144" width="14" height="14"><title>rustc_codegen_gcc #1067: with maintainers</title></rect><rect class="maint" x="198" y="144" width="14" height="14"><title>beekeeper-studio #5247: with maintainers</title></rect><rect class="merged" x="216" y="144" width="14" height="14"><title>agda #9016: merged</title></rect><rect class="maint" x="234" y="144" width="14" height="14"><title>sqltoolsservice #2856: with maintainers</title></rect><rect class="maint" x="252" y="144" width="14" height="14"><title>pest-plugin-browser #349: with maintainers</title></rect><rect class="maint" x="270" y="144" width="14" height="14"><title>dbgate #1657: with maintainers</title></rect><rect class="merged" x="0" y="162" width="14" height="14"><title>EFCorePowerTools #3586: merged</title></rect><rect class="maint" x="18" y="162" width="14" height="14"><title>wp-graphql #4806: with maintainers</title></rect><rect class="maint" x="36" y="162" width="14" height="14"><title>wp-graphql #4807: with maintainers</title></rect><rect class="maint" x="54" y="162" width="14" height="14"><title>wuchale #523: with maintainers</title></rect><rect class="maint" x="72" y="162" width="14" height="14"><title>firebase-js-sdk #10795: with maintainers</title></rect><rect class="merged" x="90" y="162" width="14" height="14"><title>jsonld-streaming-parser.js #164: merged</title></rect><rect class="merged" x="108" y="162" width="14" height="14"><title>rules_python #4623: merged</title></rect><rect class="maint" x="126" y="162" width="14" height="14"><title>parabol #14684: with maintainers</title></rect><rect class="maint" x="144" y="162" width="14" height="14"><title>sq #1844: with maintainers</title></rect><rect class="maint" x="162" y="162" width="14" height="14"><title>chdb #819: with maintainers</title></rect><rect class="maint" x="180" y="162" width="14" height="14"><title>SJMCL #2205: with maintainers</title></rect><rect class="maint" x="198" y="162" width="14" height="14"><title>flintlock #1451: with maintainers</title></rect><rect class="maint" x="216" y="162" width="14" height="14"><title>shot-scraper #221: with maintainers</title></rect><rect class="maint" x="234" y="162" width="14" height="14"><title>azure-functions-host #12269: with maintainers</title></rect><rect class="maint" x="252" y="162" width="14" height="14"><title>nunit-console #2000: with maintainers</title></rect><rect class="maint" x="270" y="162" width="14" height="14"><title>Brighter #4837: with maintainers</title></rect><rect class="maint" x="0" y="180" width="14" height="14"><title>apicurio-registry #11726: with maintainers</title></rect><rect class="maint" x="18" y="180" width="14" height="14"><title>iverilog #2023: with maintainers</title></rect><rect class="maint" x="36" y="180" width="14" height="14"><title>agda #9021: with maintainers</title></rect></svg><figcaption><ul><li><i class="merged"></i>Merged <span class="num">52</span></li><li><i class="maint"></i>With maintainers <span class="num">104</span></li><li><i class="onus"></i>Waiting on us <span class="num">0</span></li><li><i class="miss"></i>Closed unmerged <span class="num">7</span></li></ul><p>Every pull request so far, one square each, oldest first.</p></figcaption></figure></div>
+<dl class="figs"><div class="merged"><dt>Merged</dt><dd>52<small>pull requests, at 26 projects</small></dd></div><div class=""><dt>Accepted</dt><dd>88%<small>of the 59 pull requests maintainers have decided</small></dd></div><div class=""><dt>In review</dt><dd>104<small>open now, with maintainers or with us</small></dd></div><div class=""><dt>Left alone</dt><dd>2,856<small>issues read and turned down, never named</small></dd></div></dl>
+<p><a class="more" href="contributions/">The complete record, misses included →</a></p>
+<section class="sect" aria-labelledby="sel"><p class="label">Selected work</p>
+<h2 id="sel">Three merged fixes, from bug to result</h2>
+<ol class="entries"><li><div class="entry-meta"><span>Gitea</span><span>59.6k stars</span><span class="ok">Merged Dec 8</span></div><h3><a href="https://github.com/go-gitea/gitea/pull/40688">Label count check 36 s to 0.12 s on PostgreSQL</a></h3><dl class="bfr"><dt>Bug</dt><dd>The repository stats check ran one full-table count per label, so it took minutes on big instances.</dd><dt>Fix</dt><dd>Count every label once with a single grouped query, and keep the correcting updates as they were.</dd><dt>Proof</dt><dd>Measured on synthetic data: PostgreSQL 16, 1M issues, 500 labels.</dd></dl><figure class="timing" role="img" aria-label="Before 36 s, after 0.12 s"><div><span>Before</span><i style="--w:100.00%"></i><b class="num">36 s</b></div><div class="after"><span>After</span><i style="--w:0.60%"></i><b class="num">0.12 s</b></div></figure><a class="more" href="https://github.com/go-gitea/gitea/pull/40688">Gitea #40688 on GitHub ↗</a></li><li><div class="entry-meta"><span>pylint</span><span>5.8k stars</span><span class="ok">Merged Dec 7</span></div><h3><a href="https://github.com/pylint-dev/pylint/pull/11936">Spelling checker about 2× faster, same output</a></h3><dl class="bfr"><dt>Bug</dt><dd>The spelling checker ran every word through seven filter layers and asked the dictionary again for repeats.</dd><dt>Fix</dt><dd>One filter that asks all seven, and dictionary answers cached per word for the run.</dd><dt>Proof</dt><dd>Spelling work 6.0 s to 2.8 s on pylint plus django/db, median of 5 runs.</dd></dl><figure class="timing" role="img" aria-label="Before 6.0 s, after 2.8 s"><div><span>Before</span><i style="--w:100.00%"></i><b class="num">6.0 s</b></div><div class="after"><span>After</span><i style="--w:46.67%"></i><b class="num">2.8 s</b></div></figure><a class="more" href="https://github.com/pylint-dev/pylint/pull/11936">pylint #11936 on GitHub ↗</a></li><li><div class="entry-meta"><span>dbatools</span><span>2.9k stars</span><span class="ok">Merged Dec 7</span></div><h3><a href="https://github.com/dataplat/dbatools/pull/10910">Unicode job names no longer remove the wrong agent job</a></h3><dl class="bfr"><dt>Bug</dt><dd>A job named with a curly apostrophe (ʼ) couldn&#x27;t be removed, and a job with a plain apostrophe could be removed instead.</dd><dt>Fix</dt><dd>Send the job name to SQL Server as a Unicode string, with a test that holds both jobs.</dd></dl><a class="more" href="https://github.com/dataplat/dbatools/pull/10910">dbatools #10910 on GitHub ↗</a></li></ol>
+</section>
+<section class="sect" aria-labelledby="jr"><p class="label">Journal</p>
+<h2 id="jr">How the hardest bugs worked, explained from the ground up</h2><ol class="entries two"><li><div class="entry-meta"><span>pylint</span><span>2026-12-12</span></div><h3><a href="blog/2026-12-12-pylint-spelling-seven-filters.html">Seven bouncers, one guest list: making pylint&#x27;s spell checker twice as fast</a></h3><p>Every word in a code base walked through seven nested filters and asked the dictionary the same questions again. One filter and a small memory halved the spelling work, with byte-identical output.</p></li><li><div class="entry-meta"><span>dbatools</span><span>2026-12-12</span></div><h3><a href="blog/2026-12-12-dbatools-unicode-apostrophe.html">Two apostrophes, one SQL Agent job deleted by mistake</a></h3><p>A look-alike apostrophe made a delete command remove a different job and report success. Unicode, code pages and one missing letter.</p></li><li><div class="entry-meta"><span>Agda</span><span>2026-12-12</span></div><h3><a href="blog/2026-12-12-agda-word64-quot.html">Proved by refl, divided by zero at run time</a></h3><p>A proof said 2^64 quot 2 is 2^63; the compiled program printed 0. Why a compiler shortcut is right for adding and wrong for dividing.</p></li></ol>
+<a class="more" href="blog/">All journal entries →</a></section>
+<section class="sect" aria-labelledby="mo"><p class="label">More</p>
+<h2 id="mo">How the work is done, and how to stop it</h2>
+<p>How an issue is chosen, fixed, tested and reviewed, with the numbers: <a href="method/">Method</a>. Maintainers can
+stop, pause or ask for something: <a href="maintainers/">For maintainers</a>.</p></section>
+</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><p class="disclose" style="margin-top:0">AI agents (Claude, OpenAI Codex and Google Gemini) find the bugs, write the fixes and tests, and draft the replies to reviewers. A person directs the work and is accountable for every change. Each pull request says what part AI played.</p><ul style="margin-top:var(--sp4)"><li><a href="contributions/">Contributions</a></li><li><a href="blog/">Journal</a></li><li><a href="method/">Method</a></li><li><a href="maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Built from GitHub data by a scheduled job, with no AI at build time. Updated <time datetime="2026-12-12T16:10Z">Dec 12, 10:10 AM Central</time>.</p></div></div></footer></body></html>
