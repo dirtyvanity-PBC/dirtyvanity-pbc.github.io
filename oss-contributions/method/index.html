@@ -145,6 +145,16 @@ html{scroll-padding-top:4.5rem}
 .figs dd{margin:var(--sp2) 0 0;font:400 var(--fs-figure)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .figs dd small{display:block;font:400 var(--fs-small)/1.35 var(--serif);letter-spacing:0;color:var(--ink-2);margin-top:var(--sp2)}
 .figs .merged dd{color:var(--merged)}
+/* forge 515: the home hook (two sentences, the setup quieter than the claim) and the proof strip (facts that link) */
+.head h1.hook{font-size:clamp(1.875rem,1.35rem + 2.2vw,3.25rem);max-width:21ch}
+.head h1.hook span{color:var(--ink-3)}
+.figs.proof dd{font-size:clamp(2rem,1.7rem + 1.4vw,2.75rem)}
+.figs.proof dd a{color:inherit;text-decoration:none;box-shadow:inset 0 -2px 0 var(--accent)}
+.figs.proof dd a:hover{color:var(--accent)}
+.figs.proof .big dd{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);letter-spacing:-.01em;line-height:1.35}
+.figs.proof .big .names a{white-space:nowrap}
+.figs.proof dd a{white-space:nowrap}
+@media (max-width:559px){.figs.proof{grid-template-columns:minmax(0,1fr)}.figs.proof>div,.figs.proof>div:nth-child(2n){padding-left:0;border-left:0}}
 
 /* Entries: the ledger's rows (stories, posts, projects) */
 .entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -283,27 +293,57 @@ svg text{font-family:var(--mono)}
 .clock td:nth-child(2){font-family:var(--mono);white-space:nowrap}
 .how-head{padding:var(--sp6) 0 var(--sp5)}
 .how-head h1{font-size:clamp(1.75rem,1.4rem + 1.8vw,2.75rem);max-width:24ch}
-.how-head .lede{font:400 var(--fs-small)/1.6 var(--mono);color:var(--ink-3)}
+.how-head .mission{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.55;color:var(--ink-2);max-width:var(--measure);margin:0;text-wrap:pretty}
+.live{font:400 var(--fs-small)/1.6 var(--mono);color:var(--ink-3)}
+.contract{list-style:none;margin:var(--sp4) 0 0;padding:0;display:grid;border-top:1px solid var(--rule)}
+.contract li{padding:var(--sp4) 0;border-bottom:1px solid var(--rule)}
+@media (min-width:760px){.contract{grid-template-columns:repeat(3,minmax(0,1fr))}.contract li{padding:var(--sp4) var(--sp4)}.contract li+li{border-left:1px solid var(--rule)}.contract li:first-child{padding-left:0}}
+.contract b{display:block;font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
+.contract .fig{display:block;margin:var(--sp2) 0;font:400 clamp(1.75rem,1.5rem + 1vw,2.25rem)/1.1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.contract p{margin:0 0 var(--sp2)}
+.named{margin:var(--sp4) 0 0;padding:0;list-style:none}.named li{padding:var(--sp3) 0;border-top:1px solid var(--rule)}
+.named .ref{font:500 var(--fs-small)/1.4 var(--mono)}.named p{margin:var(--sp1) 0 0}.named .after{color:var(--ink-2)}
 .key{white-space:nowrap;margin-left:var(--sp3)}
 .key::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;vertical-align:-.02em}
 .key.us::before{background:var(--onus-mark)}.key.them::before{background:var(--maint-mark)}
 .pipe-foot{font-size:var(--fs-small);color:var(--ink-3);margin:var(--sp4) 0 var(--sp7);max-width:var(--measure)}
 .sect .who{color:var(--ink-3);font-size:var(--fs-small);margin:0 0 var(--sp3)}
 .sources{font:400 var(--fs-label)/1.6 var(--mono);color:var(--ink-3)}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/" aria-current="page">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-17T02:13:14Z" data-agent="2026-12-17T02:30:09Z" data-built="2026-12-17T02:35:34Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"><p style="margin:0"><strong>Paused since <span data-since>2026-12-17</span>. Our automation has been quiet since then, so we are not opening new pull requests, and replies to maintainers and to requests may be slow. Everything we did stays on GitHub.</strong></p></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/" aria-current="page">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-17T02:13:14Z" data-agent="2026-12-17T02:47:08Z" data-built="2026-12-17T03:06:30Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"><p data-cause="watch" style="margin:0" hidden><strong>New pull requests are on hold. Our reply watch, which looks for maintainers&#x27; replies every 15 minutes, last ran <span data-when></span>. This notice clears itself when it runs again.</strong></p><p data-cause="unknown" style="margin:0" hidden><strong>New pull requests are on hold: we can&#x27;t confirm that our reply watch, which looks for maintainers&#x27; replies every 15 minutes, is running. This notice clears itself once it can.</strong></p><p data-cause="agents" style="margin:0" hidden><strong>New pull requests are on hold. Our agents last worked <span data-when></span>, so replies to maintainers may be slow. This notice clears itself when they resume.</strong></p><p data-cause="page" style="margin:0" hidden><strong>This page was last rebuilt <span data-when></span> and may be out of date. This notice clears itself on the next rebuild.</strong></p></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
-function show(w){var q=[],s=[[w,3],[t(d.agent),48],[t(d.built),48]];
-for(var i=0;i<s.length;i++){if(isNaN(s[i][0])||now-s[i][0]>s[i][1]*H)q.push(isNaN(s[i][0])?now:s[i][0]);}
-if(!q.length){b.hidden=true;return;}var m=new Date(Math.min.apply(null,q));
-b.querySelector("[data-since]").textContent=m.toISOString().slice(0,10);b.hidden=false;}
+function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
+catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
+function show(w){var s=[["watch",w,3],["agents",t(d.agent),48],["page",t(d.built),48]],hit=null;
+for(var i=0;i<s.length&&!hit;i++){if(isNaN(s[i][1]))hit=[i?s[i][0]:"unknown",NaN];else if(now-s[i][1]>s[i][2]*H)hit=s[i];}
+if(!hit){b.hidden=true;return;}
+[].forEach.call(b.querySelectorAll("[data-cause]"),function(p){p.hidden=p.dataset.cause!==hit[0];
+var w=p.querySelector("[data-when]");if(w&&!isNaN(hit[1]))w.textContent=fmt(hit[1]);});b.hidden=false;}
 var best=t(d.watch);show(best);
 ["repos/dirtyvanity-PBC/watch-runner/actions/workflows/reply-check.yml/runs?status=success&per_page=1"].forEach(function(u){try{fetch("https://api.github.com/"+u).then(function(r){return r.ok?r.json():null}).then(function(j){
 var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):NaN;if(!isNaN(w)&&!(w<=best)){best=w;show(w);}}).catch(function(){});}catch(e){}});
 })();</script><main id="main" class="frame">
 <div class="head how-head"><p class="label">How we work</p>
-<h1>Every open piece of work, where it sits, and what holds it.</h1>
-<p class="lede">Live from the ledger and GitHub, Dec 16, 8:34 PM CT. <span class="key us">ours to move</span>
-<span class="key them">waits on maintainers</span></p></div>
+<h1>The rules we follow, the promises we keep, and the misses we make.</h1>
+<p class="mission">dirtyvanity is a public benefit company that fixes bugs in open-source software with a team of AI agents, held to the standard of a careful outside contributor. We work only on problems a maintainer has confirmed or asked for. Every fix carries a test that fails without it, is checked by a second AI model before it opens, and says plainly what AI did. A person directs the work and answers for it. Any maintainer can pause or stop us with one form, and every rule we follow and every miss we make is published, so anyone can check the work or copy the method.</p></div>
+<section class="sect" aria-labelledby="mc"><p class="label">The maintainer contract</p><div>
+<h2 id="mc">What any maintainer can count on</h2>
+<ul class="contract">
+<li><b>Stop or pause us</b><span class="fig">One form</span><p>A project's maintainers can stop us for good, or pause
+us until a date they pick. In effect within an hour, and no reason needed.</p>
+<p><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=stop.yml">Stop</a> · <a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=pause.yml">Pause</a>
+· <a href="../maintainers/">All requests</a></p></li>
+<li><b>Nothing new, automatically</b><span class="fig">49 projects</span><p>get no new pull
+request from us right now, with no one asking: one of ours there was closed, a maintainer waits on our answer,
+3 of ours wait for a first review, or none has had a review in five days. Counted here, never named.</p></li>
+<li><b>Every miss, in public</b><span class="fig">9 of 87</span><p>decided pull requests
+were closed unmerged. All are on the <a href="../contributions/#record">record</a>; the ones that changed how we work
+are <a href="#mi">named below</a>.</p></li>
+</ul></div></section>
+
+<section class="sect" aria-labelledby="pl"><p class="label">The pipeline</p><div><h2 id="pl">Every open piece of work,
+where it sits, and what holds it</h2>
+<p class="live">Live from the ledger and GitHub, Dec 16, 9:05 PM CT. <span class="key us">ours to move</span>
+<span class="key them">waits on maintainers</span></p></div></section>
 <section aria-label="The pipeline now"><ol class="pipe"><li id="p-discover"><span class="ix">01</span><div><h3><a href="#s-discover">Discover</a></h3></div><div><span class="n">4,391</span><span class="u">issues read, all time</span></div><div class="detail"><p style=margin:0>4,073 turned down · 121 read in the last 24 h</p><p class="who" style="margin-top:var(--sp2)">Most of what is read is left alone, and never named.</p></div></li><li id="p-claim"><span class="ix">02</span><div><h3><a href="#s-claim">Claim</a></h3></div><div><span class="n">11</span><span class="u">vetted, not yet building</span></div><div class="detail"><p style=margin:0>5 ready for a builder · 6 asked first, waiting for a yes</p><p class="wait">10 d typical wait · oldest 10 d</p><ul class="why"><li><span class="us">Ready for a builder</span><b>5</b></li><li><span class="them">A maintainer&#x27;s go-ahead</span><b>6</b></li></ul></div></li><li id="p-build"><span class="ix">03</span><div><h3><a href="#s-build">Build</a></h3></div><div><span class="n">1</span><span class="u">being built</span></div><div class="detail"><p class="wait">15 h typical wait · oldest 15 h</p><ul class="why"><li><span class="us">Building</span><b>1</b></li></ul></div></li><li id="p-review"><span class="ix">04</span><div><h3><a href="#s-review">Review</a></h3></div><div><span class="n">17</span><span class="u">built, not yet sent</span></div><div class="detail"><p class="wait">39 h typical wait · oldest 4 d</p><ul class="why"><li><span class="us">Review evidence needs verification</span><b>8</b></li><li><span class="us">No independent review on record</span><b>2</b></li><li><span class="us">Reviewer identity unresolved, review on hold</span><b>2</b></li><li><span class="us">Reconnection requested, result unconfirmed</span><b>1</b></li><li><span class="us">Reviewer requested changes, no revision recorded</span><b>1</b></li><li><span class="us">Review assigned, no verified decision</span><b>1</b></li><li><span class="us">Safety hold on the current revision</span><b>1</b></li><li><span class="us">Possible overlapping fix</span><b>1</b></li></ul></div></li><li id="p-open"><span class="ix">05</span><div><h3><a href="#s-open">Open</a></h3></div><div><span class="n">0</span><span class="u">queued to open</span></div><div class="detail"></div></li><li id="p-reply" class="hot"><span class="ix">06</span><div><h3><a href="#s-reply">Maintainer reply</a></h3></div><div><span class="n">95</span><span class="u">open, before a verdict</span></div><div class="detail"><p style=margin:0>78 not yet looked at</p><p class="wait">8 d typical wait · oldest 11 d</p><ul class="why"><li><span class="us">Changes asked</span><b>8</b></li><li><span class="us">A reply we owe</span><b>1</b></li><li><span class="us">Red check, conflict or behind</span><b>10</b></li><li><span class="them">First review</span><b>78</b></li><li><span class="them">Reviewed, no verdict yet</span><b>9</b></li></ul></div></li><li id="p-merge"><span class="ix">07</span><div><h3><a href="#s-merge">Merge</a></h3></div><div><span class="n">7</span><span class="u">approved, not merged</span></div><div class="detail"><p class="wait">9 d typical wait · oldest 11 d</p><ul class="why"><li><span class="them">The merge itself</span><b>7</b></li></ul></div></li></ol></section>
 <p class="pipe-foot">Each stage name opens its rules below. Ended: 78 merged, 9 closed
 unmerged, all listed on <a href="../contributions/">Contributions</a>.</p>
@@ -336,7 +376,7 @@ an agent's lab is out for a day, the agent named under it carries the work.</p>
 to that project until its maintainers reply. When a close shows a project doesn't want AI-written work, the project
 is dropped for good and never checked again. If one of these pull requests
 wastes your time, say so on the pull request, and it will be withdrawn. To stop or pause all of them in your project,
-<a href="../maintainers/">ask here</a>.</p></section>
+<a href="../maintainers/">ask here</a>.</p><h3>Misses that changed how we work</h3><ul class="named"><li><a class="ref" href="https://github.com/DSpace/dspace-angular/pull/6643">DSpace/dspace-angular#6643</a> <span class="ref" style="color:var(--ink-3)">· closed Dec 9</span><p>DSpace accepts AI-assisted code but requires a person to submit each pull request and write its description. Ours, and two more sent the same day, were opened by an agent, so the maintainers closed them and invited a person to resubmit.</p><p class="after"><b>After:</b> Agents no longer send pull requests to DSpace; work there goes through a person, by hand.</p></li><li><a class="ref" href="https://github.com/rasterio/rasterio/pull/3691">rasterio/rasterio#3691</a> <span class="ref" style="color:var(--ink-3)">· closed Dec 9</span><p>The project closes pull requests written by AI.</p><p class="after"><b>After:</b> A policy gate now reads every project&#x27;s published AI policy before an issue is even screened. rasterio and its sister project are skipped for good.</p></li><li><a class="ref" href="https://github.com/open5gs/open5gs/pull/5294">open5gs/open5gs#5294</a> <span class="ref" style="color:var(--ink-3)">· closed Dec 11</span><p>The project&#x27;s policy declines AI-written implementations. The maintainers fixed the bug themselves the same day.</p><p class="after"><b>After:</b> The policy gate now also reads a project&#x27;s own contributing files, not only a public list of policies. Open5GS is skipped for good.</p></li></ul></section>
 
 <section class="sect" aria-labelledby="clk"><p class="label">Clock</p><div><h2 id="clk">What runs on a schedule</h2>
 <p>Free GitHub Actions runners, no model calls unless the run hands work to an agent.</p>
@@ -354,4 +394,4 @@ on it is typed by hand, and no AI runs at build time.</p></div></li></ol></secti
 <p>Rebuilt with the site by a script, with no AI at build time. Counts come from the contribution ledger and GitHub;
 each rule is the opening line of the rule the agents follow, without its worked examples.</p>
 <p class="sources">The rule files: screening gates, proof before a pull request, the scheduled runs.</p></div></section>
-</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><p class="disclose" style="margin-top:0">AI agents (Claude and OpenAI Codex) find the bugs, write the fixes and tests, and draft the replies to reviewers. A person directs the work and is accountable for every change. Each pull request says what part AI played.</p><ul style="margin-top:var(--sp4)"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Updated Dec 16, 8:34 PM Central.</p></div></div></footer></body></html>
+</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><p class="disclose" style="margin-top:0">AI agents (Claude and OpenAI Codex) find the bugs, write the fixes and tests, and draft the replies to reviewers. A person directs the work and is accountable for every change. Each pull request says what part AI played.</p><ul style="margin-top:var(--sp4)"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Updated Dec 16, 9:05 PM Central.</p></div></div></footer></body></html>
