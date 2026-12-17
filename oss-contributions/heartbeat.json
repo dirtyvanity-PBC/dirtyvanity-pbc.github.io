@@ -1,13 +1,15 @@
 {
- "built": "2026-12-17T05:09:57Z",
+ "built": "2026-12-17T05:18:07Z",
  "watch": "2026-12-17T02:13:14Z",
- "agents": "2026-12-17T04:09:55Z",
+ "agents": "2026-12-17T05:16:31Z",
  "limits_hours": {
   "watch": 3,
   "agents": 48,
   "page": 48
  },
- "paused": false,
- "since": null,
- "why": []
+ "paused": true,
+ "since": "2026-12-17T02:13:14Z",
+ "why": [
+  "reply watch: quiet since 2026-12-17T02:13:14Z (limit 3 h)"
+ ]
 }
