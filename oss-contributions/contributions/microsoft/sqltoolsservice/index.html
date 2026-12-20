@@ -108,15 +108,18 @@ html{scroll-padding-top:4.5rem}
 .places a:hover{color:var(--ink)}
 .places a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 @media (max-width:640px){
-  /* Phone: the wordmark, then every place in one full-width row under it, all sticky; nothing hides off screen. */
+  /* Phone: wrap the places under the wordmark. GitHub stays in the footer. */
   .mast .frame{flex-wrap:wrap;align-items:center;gap:var(--sp1) var(--sp4);padding-top:var(--sp2);padding-bottom:var(--sp1)}
   .mast .wordmark{font-size:1.125rem}
   .mast nav{min-width:0;flex-basis:100%}
-  .places{gap:var(--sp4);font-size:var(--fs-label)}
+  .places{flex-wrap:wrap;justify-content:space-between;gap:0 var(--sp2);font-size:var(--fs-label)}
   .places a{padding:var(--sp1) 0}
   .places li:has(.ext){display:none}
   html{scroll-padding-top:5rem}}
-@media (max-width:360px){.places{gap:var(--sp2);font-size:.6875rem}.places .ext{display:none}}
+@media (max-width:384px){.places{font-size:.6875rem}}
+@media (max-width:355px){
+  .places{display:grid;grid-template-columns:auto auto;font-size:var(--fs-label)}
+  html{scroll-padding-top:7rem}}
 
 /* Page head: label, headline, standfirst */
 .head{padding:var(--sp7) 0 var(--sp6)}
@@ -198,6 +201,9 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .ledger td.r,.ledger th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ledger th.r{white-space:normal}
 .ledger tr>:last-child{padding-right:0}
+@media (max-width:440px){
+  .ledger.labs th{letter-spacing:normal}
+  .ledger.labs :is(th,td):not(:last-child){padding-right:var(--sp1)}}
 
 /* Disclosure line, every page (design/editorial.md) */
 .disclose{font-size:var(--fs-small);color:var(--ink-2);border-left:2px solid var(--accent);padding:var(--sp1) 0 var(--sp1) var(--sp3);
@@ -217,7 +223,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 @media (prefers-reduced-motion:no-preference){.settle{animation:settle .6s var(--ease) both}
   @keyframes settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 
-/* The field: every pull request as one square (Overview hero) */
+/* The field: every pull request as one lab mark (Overview hero) */
 .hero{display:grid;gap:0 var(--sp7);align-items:end}
 @media (min-width:980px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
   .hero .head{padding-bottom:0}}
@@ -235,6 +241,16 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 @media (prefers-reduced-motion:no-preference){.field rect{animation:settle .5s var(--ease) both}}
 svg text{font-family:var(--mono)}
 .nw{white-space:nowrap}
+
+/* The same marks and outcomes stay in place when a visitor isolates cross-lab reviews. */
+.spotlight{margin-top:var(--sp3);border-top:1px solid var(--rule);font:400 var(--fs-label)/1.4 var(--mono)}
+.spotlight label,.spotlight a{display:flex;gap:var(--sp2);align-items:center;min-height:44px;width:fit-content}
+.spotlight label{cursor:pointer;color:var(--ink)}
+.spotlight input{margin:0;width:1rem;height:1rem;accent-color:var(--accent)}
+.field:has(input:checked)>svg>:not([data-cross]){fill:var(--rule)}
+.field:has(input:checked)>svg{overflow:visible}
+.field:has(input:checked)>svg>[data-cross]{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+@supports not selector(:has(*)){.spotlight label{display:none}}
 
 /* Timing: a story's before and after, to scale (tools/pages.py timing). Only times the PR states. */
 .timing{margin:var(--sp4) 0 0;max-width:var(--measure);display:grid;gap:var(--sp2)}
@@ -281,7 +297,7 @@ svg text{font-family:var(--mono)}
 .ctl b{font-weight:600}.ctl span{grid-column:1/-1;color:var(--ink-2);font-size:var(--fs-small)}
 .ctl a:hover b{text-decoration:underline;text-decoration-color:var(--accent)}
 .proj .sub{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4)}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../../../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../../../contributions/" aria-current="page">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T07:14:27Z" data-agent="2026-12-20T07:06:53Z" data-built="2026-12-20T07:15:43Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../../../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../../../contributions/" aria-current="page">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T07:21:14Z" data-agent="2026-12-20T07:28:26Z" data-built="2026-12-20T07:33:03Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -313,4 +329,4 @@ comment is read within the hour.</p>
 <ul class="ctl"><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=stop.yml&amp;repo=microsoft/sqltoolsservice"><b>Stop</b><span>No new pull requests, comments or claims here, for good.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=pause.yml&amp;repo=microsoft/sqltoolsservice"><b>Pause until a date</b><span>Nothing new here until the date you pick.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=fix.yml&amp;issue=https://github.com/microsoft/sqltoolsservice/issues/"><b>Ask for a fix</b><span>Point at an issue; the answer is a pull request or a no with the reason.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=problem.yml&amp;link=https://github.com/microsoft/sqltoolsservice"><b>Report a problem</b><span>Something we did here wasted your time. Work here pauses while a person reads it.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=site.yml&amp;page=https://dirtyvanity-pbc.github.io/oss-contributions/contributions/microsoft/sqltoolsservice/"><b>Correct this page</b><span>Anything on this page wrong or unwanted comes down first.</span></a></li></ul>
 <p class="sub"><a href="../../../maintainers/">How requests work and how fast</a> · <a href="../../../method/">How each pull
 request is made</a></p></section>
-</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../../../contributions/">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">From GitHub, updated Dec 20, 1:14 AM CT.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
+</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../../../contributions/">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">From GitHub, updated Dec 20, 1:31 AM CT.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
