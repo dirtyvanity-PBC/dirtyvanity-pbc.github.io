@@ -9,10 +9,7 @@
 <meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>/* dirtyvanity. design tokens: the only place a color, font or size is defined.
-   Every public page inlines this file through tools/design.py. tools/test_design.py checks the contrast of every
-   text pair below (WCAG AA), and fails a page whose CSS uses a hex color outside this file and the chart palette.
-   Read design/README.md before changing a value. */
+<style>/* Shared colors, fonts and sizes. */
 @font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
   font-weight:200 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
@@ -77,8 +74,7 @@
   --miss:#ff8a80;--miss-mark:#eb6263;
 }}
 @media (prefers-reduced-motion:reduce){:root{--dur:0s}}
-/* dirtyvanity. shared components: the masthead, the footer, the ledger section, type, links, tables, figures.
-   Values come from tokens.css only. Components are documented in design/README.md. */
+/* Shared typography, navigation, tables and figures. */
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--serif);
@@ -148,7 +144,7 @@ html{scroll-padding-top:4.5rem}
 .figs dd{margin:var(--sp2) 0 0;font:400 var(--fs-figure)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .figs dd small{display:block;font:400 var(--fs-small)/1.35 var(--serif);letter-spacing:0;color:var(--ink-2);margin-top:var(--sp2)}
 .figs .merged dd{color:var(--merged)}
-/* forge 515: the home hook (two sentences, the setup quieter than the claim) and the proof strip (facts that link) */
+/* Overview introduction and linked figures */
 .head h1.hook{font-size:clamp(1.875rem,1.35rem + 2.2vw,3.25rem);max-width:21ch}
 .head h1.hook span{color:var(--ink-3)}
 .figs.proof dd{font-size:clamp(2rem,1.7rem + 1.4vw,2.75rem)}
@@ -205,7 +201,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
   .ledger.labs th{letter-spacing:normal}
   .ledger.labs :is(th,td):not(:last-child){padding-right:var(--sp1)}}
 
-/* Disclosure line, every page (design/editorial.md) */
+/* Disclosure line on every page */
 .disclose{font-size:var(--fs-small);color:var(--ink-2);border-left:2px solid var(--accent);padding:var(--sp1) 0 var(--sp1) var(--sp3);
   max-width:var(--measure);margin:var(--sp5) 0 0}
 
@@ -257,7 +253,7 @@ svg text{font-family:var(--mono)}
 .field:has(input:checked)>svg>[data-cross]{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
 @supports not selector(:has(*)){.spotlight label{display:none}}
 
-/* Timing: a story's before and after, to scale (tools/pages.py timing). Only times the PR states. */
+/* Before and after, drawn to scale using the times in the pull request. */
 .timing{margin:var(--sp4) 0 0;max-width:var(--measure);display:grid;gap:var(--sp2)}
 .timing div{display:grid;grid-template-columns:3.75rem minmax(0,1fr) 4.5rem;align-items:center;gap:var(--sp3)}
 .timing span{font:500 var(--fs-label)/1 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
@@ -268,7 +264,7 @@ svg text{font-family:var(--mono)}
 @media (prefers-reduced-motion:no-preference){.timing i{transform-origin:left;animation:grow .8s var(--ease) both}
   @keyframes grow{from{transform:scaleX(0)}to{transform:none}}}
 .asks .when{font:500 var(--fs-small)/1.4 var(--mono);color:var(--accent);margin-top:var(--sp2)}.asks .more{margin-top:var(--sp2)}
-/* Journal article type. Tokens only (design/tokens.css). A reading column with marginal room on wide screens. */
+/* Journal articles leave room for margin notes on wide screens. */
 .post .head h1{max-width:22ch}
 .post .entry-meta{margin-top:var(--sp5)}
 .prose{max-width:var(--measure);font-size:1.125rem;line-height:1.65;padding-bottom:var(--sp6)}
@@ -290,7 +286,7 @@ svg text{font-family:var(--mono)}
 .prose .disclose{margin:0 0 2em}
 .post>.more{padding-top:var(--sp5);border-top:1px solid var(--rule);max-width:var(--measure)}
 .entries h3{font-size:1.5rem}
-/* Figures: original diagrams, inlined SVG drawn with the tokens (tools/blog.py figure()) */
+/* Inline SVG figures */
 .prose .fig{margin:2em 0 2.2em;padding:var(--sp5) 0 var(--sp3);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
 .fig svg{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto}
 .fig text{font-family:var(--mono);fill:var(--ink)}.fig .t2{fill:var(--ink-3)}.fig .big{font-size:22px}
@@ -299,7 +295,7 @@ svg text{font-family:var(--mono)}
 .fig .ok-box{fill:none;stroke:var(--merged-mark);stroke-width:1.5}.fig .bad-box{fill:none;stroke:var(--miss-mark);stroke-width:1.5}
 .fig .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}.fig .arrh{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-linejoin:round}
 .fig figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4);line-height:1.5}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T11:00:22Z" data-agent="2026-12-20T10:49:54Z" data-built="2026-12-20T11:09:14Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T11:31:20Z" data-agent="2026-12-20T11:11:09Z" data-built="2026-12-20T11:32:46Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
