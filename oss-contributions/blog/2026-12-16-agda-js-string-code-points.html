@@ -225,8 +225,13 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 
 /* The field: every pull request as one lab mark (Overview hero) */
 .hero{display:grid;gap:0 var(--sp7);align-items:end}
+.hero .lede a{display:inline-block}
 @media (min-width:980px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
   .hero .head{padding-bottom:0}}
+.team-note{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp2) var(--sp3);
+  border-top:1px solid var(--rule);margin:var(--sp4) 0 0;padding-top:var(--sp3);max-width:var(--measure)}
+.team-note dt{font:500 var(--fs-label)/1.75 var(--mono)}
+.team-note dd{font-size:var(--fs-small);color:var(--ink-2);margin:0;overflow-wrap:anywhere}
 .field{margin:0 0 var(--sp6)}
 .field svg{display:block;width:100%;max-width:26rem;height:auto}
 .field>svg>*{fill:var(--maint-mark)}.field>svg>.merged{fill:var(--merged-mark)}.field>svg>.onus{fill:var(--onus-mark)}
@@ -294,7 +299,7 @@ svg text{font-family:var(--mono)}
 .fig .ok-box{fill:none;stroke:var(--merged-mark);stroke-width:1.5}.fig .bad-box{fill:none;stroke:var(--miss-mark);stroke-width:1.5}
 .fig .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}.fig .arrh{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-linejoin:round}
 .fig figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4);line-height:1.5}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T09:53:46Z" data-agent="2026-12-20T10:04:07Z" data-built="2026-12-20T10:07:44Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T10:15:21Z" data-agent="2026-12-20T10:14:40Z" data-built="2026-12-20T10:27:45Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
