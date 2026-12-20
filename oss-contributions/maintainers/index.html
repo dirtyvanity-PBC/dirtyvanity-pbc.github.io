@@ -221,13 +221,21 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 
 /* The field: every pull request as one lab mark (Overview hero) */
 .hero{display:grid;gap:0 var(--sp7);align-items:end}
-.hero .lede a{display:inline-block}
+.hero .lede{display:flex;flex-wrap:wrap;column-gap:var(--sp4)}
+.hero .lede a{display:inline-block;min-height:2.75rem;line-height:2.75rem;font-size:var(--fs-small)}
 @media (min-width:980px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
-  .hero .head{padding-bottom:0}}
+  .hero .head{align-self:center;padding:var(--sp5) 0}}
 .team-note{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp2) var(--sp3);
   border-top:1px solid var(--rule);margin:var(--sp4) 0 0;padding-top:var(--sp3);max-width:var(--measure)}
 .team-note dt{font:500 var(--fs-label)/1.75 var(--mono)}
 .team-note dd{font-size:var(--fs-small);color:var(--ink-2);margin:0;overflow-wrap:anywhere}
+.team-note dd a{display:inline-block;max-width:100%}
+@media(max-width:559px){
+  .hero .head{padding:var(--sp4) 0}
+  .hero .head h1{margin:var(--sp2) 0 var(--sp3)}
+  .hero .lede{font-size:var(--fs-body);line-height:1.38}
+  .team-note{gap:var(--sp1) var(--sp2);margin-top:0;padding-top:var(--sp2)}
+  .team-note dt{line-height:1.6}.team-note dd{line-height:1.4}}
 .field{margin:0 0 var(--sp6)}
 .field svg{display:block;width:100%;max-width:26rem;height:auto}
 .field>svg>*{fill:var(--maint-mark)}.field>svg>.merged{fill:var(--merged-mark)}.field>svg>.onus{fill:var(--onus-mark)}
@@ -264,7 +272,7 @@ svg text{font-family:var(--mono)}
 @media (prefers-reduced-motion:no-preference){.timing i{transform-origin:left;animation:grow .8s var(--ease) both}
   @keyframes grow{from{transform:scaleX(0)}to{transform:none}}}
 .asks .when{font:500 var(--fs-small)/1.4 var(--mono);color:var(--accent);margin-top:var(--sp2)}.asks .more{margin-top:var(--sp2)}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/" aria-current="page">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T18:23:33Z" data-agent="2026-12-20T18:00:16Z" data-built="2026-12-20T18:24:34Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/" aria-current="page">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-20T18:23:33Z" data-agent="2026-12-20T18:30:19Z" data-built="2026-12-20T18:32:18Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -313,4 +321,4 @@ else</a> form. It opens a public GitHub issue, so leave out anything private. A 
 <h2 id="pp">What is public</h2>
 <p>Requests are GitHub issues, so they are public, like the pull requests they are about. This site never lists the
 projects that stopped or paused us, or why. A stop is kept for good: the project is never screened again.</p></section>
-</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Built from GitHub data by a scheduled job. Updated <time datetime="2026-12-20T18:23Z">Dec 20, 12:23 PM Central</time>.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
+</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Built from GitHub data by a scheduled job. Updated <time datetime="2026-12-20T18:31Z">Dec 20, 12:31 PM Central</time>.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
