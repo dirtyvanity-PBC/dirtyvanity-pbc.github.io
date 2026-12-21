@@ -224,7 +224,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .hero .lede{display:flex;flex-wrap:wrap;column-gap:var(--sp4)}
 .hero .lede a{display:inline-block;min-height:2.75rem;line-height:2.75rem;font-size:var(--fs-small)}
 @media (min-width:980px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
-  .hero .head{align-self:center;padding:var(--sp5) 0}}
+  .hero .head{align-self:start;padding:var(--sp5) 0}}
 .team-note{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp2) var(--sp3);
   border-top:1px solid var(--rule);margin:var(--sp4) 0 0;padding-top:var(--sp3);max-width:var(--measure)}
 .team-note dt{font:500 var(--fs-label)/1.75 var(--mono)}
@@ -243,9 +243,24 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .field .labs svg{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:0}.field .labs svg *{fill:var(--ink-2)}
 .field figcaption{margin-top:var(--sp3);font-size:var(--fs-small);color:var(--ink-2);max-width:26rem}
 .field ul{list-style:none;margin:0 0 var(--sp2);padding:0;display:flex;flex-wrap:wrap;gap:var(--sp1) var(--sp4);font:400 var(--fs-label)/1.6 var(--mono)}
-.field li i{display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--maint-mark);vertical-align:0}
-.field li i.merged{background:var(--merged-mark)}.field li i.onus{background:var(--onus-mark)}.field li i.miss{background:var(--miss-mark)}
-.field li .num{color:var(--ink)}
+.outcomes{display:flex;flex-wrap:wrap;gap:0 var(--sp3);font:400 var(--fs-small)/1.5 var(--mono);margin-bottom:var(--sp2)}
+.outcomes label{display:inline-block;overflow-wrap:anywhere}
+.outcomes i{display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--maint-mark)}
+.outcomes i.merged{background:var(--merged-mark)}.outcomes i.onus{background:var(--onus-mark)}.outcomes i.miss{background:var(--miss-mark)}
+.outcomes label:first-child,.outcomes input,.field .inspect>*,.waiting .none{display:none}
+@supports selector(:has(*)){
+  .outcomes label,.outcomes label:first-child{display:block;min-height:44px;padding:10px 0;border-bottom:2px solid transparent}
+  .outcomes input{display:block;position:absolute;clip-path:inset(50%);margin:0}
+  .outcomes label:has(:enabled){cursor:pointer}
+  .outcomes label:has(:checked),.outcomes label:has(:enabled):hover{color:var(--accent);border-color:var(--accent)}
+  .outcomes label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+  .field:has([value=merged]:checked) .inspect .merged,.field:has([value=maint]:checked) .inspect .maint,
+  .field:has([value=miss]:checked) .inspect .miss,.field:has([value=onus]:checked) .inspect .waiting{display:block}
+  .inspect a{display:block;min-height:44px;padding:11px 0;font:400 var(--fs-small)/1.5 var(--mono);overflow-wrap:anywhere}
+  .waiting li{border-top:1px solid var(--rule);overflow-wrap:anywhere}
+  .field:has(.spotlight :checked) .waiting li:not(.cross){display:none}
+  .field:has(.spotlight :checked) .waiting li.none{display:block}
+}
 .field p{margin:0}
 @media (prefers-reduced-motion:no-preference){.field rect{animation:settle .5s var(--ease) both}}
 svg text{font-family:var(--mono)}
@@ -256,9 +271,14 @@ svg text{font-family:var(--mono)}
 .spotlight label,.spotlight a{display:flex;gap:var(--sp2);align-items:center;min-height:44px;width:fit-content}
 .spotlight label{cursor:pointer;color:var(--ink)}
 .spotlight input{margin:0;width:1rem;height:1rem;accent-color:var(--accent)}
-.field:has(input:checked)>svg>:not([data-cross]){fill:var(--rule)}
-.field:has(input:checked)>svg{overflow:visible}
-.field:has(input:checked)>svg>[data-cross]{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.field:has(.spotlight :checked)>svg{overflow:visible}
+.field:has(.spotlight :checked)>svg>[data-cross]{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.field:has([value=maint]:checked)>svg>.maint{fill:var(--maint)}
+.field:has(.spotlight :checked)>svg>:not([data-cross]),
+.field:has([value=maint]:checked)>svg>:not(.maint),
+.field:has([value=merged]:checked)>svg>:not(.merged),
+.field:has([value=onus]:checked)>svg>:not(.onus),
+.field:has([value=miss]:checked)>svg>:not(.miss){fill:none;stroke:var(--rule-2);stroke-width:.65}
 @supports not selector(:has(*)){.spotlight label{display:none}}
 
 /* Before and after, drawn to scale using the times in the pull request. */
@@ -306,7 +326,7 @@ svg text{font-family:var(--mono)}
 .ctl b{font-weight:600}.ctl span{grid-column:1/-1;color:var(--ink-2);font-size:var(--fs-small)}
 .ctl a:hover b{text-decoration:underline;text-decoration-color:var(--accent)}
 .proj .sub{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4)}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../../../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../../../contributions/" aria-current="page">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-21T00:38:55Z" data-agent="2026-12-20T23:16:48Z" data-built="2026-12-21T00:42:54Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../../../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../../../contributions/" aria-current="page">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-21T01:10:07Z" data-agent="2026-12-21T01:00:30Z" data-built="2026-12-21T01:11:14Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -338,4 +358,4 @@ comment is read within the hour.</p>
 <ul class="ctl"><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=stop.yml&amp;repo=fsspec/filesystem_spec"><b>Stop</b><span>No new pull requests, comments or claims here, for good.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=pause.yml&amp;repo=fsspec/filesystem_spec"><b>Pause until a date</b><span>Nothing new here until the date you pick.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=fix.yml&amp;issue=https://github.com/fsspec/filesystem_spec/issues/"><b>Ask for a fix</b><span>Point at an issue; the answer is a pull request or a no with the reason.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=problem.yml&amp;link=https://github.com/fsspec/filesystem_spec"><b>Report a problem</b><span>Something we did here wasted your time. Work here pauses while a person reads it.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=site.yml&amp;page=https://dirtyvanity-pbc.github.io/oss-contributions/contributions/fsspec/filesystem_spec/"><b>Correct this page</b><span>Anything on this page wrong or unwanted comes down first.</span></a></li></ul>
 <p class="sub"><a href="../../../maintainers/">How requests work and how fast</a> · <a href="../../../method/">How each pull
 request is made</a></p></section>
-</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../../../contributions/">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">From GitHub, updated Dec 20, 6:41 PM CT.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
+</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../../../contributions/">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">From GitHub, updated Dec 20, 7:10 PM CT.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
