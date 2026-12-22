@@ -323,7 +323,154 @@ svg text{font-family:var(--mono)}
 .fig .ok-box{fill:none;stroke:var(--merged-mark);stroke-width:1.5}.fig .bad-box{fill:none;stroke:var(--miss-mark);stroke-width:1.5}
 .fig .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}.fig .arrh{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-linejoin:round}
 .fig figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4);line-height:1.5}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T19:30:28Z" data-agent="2026-12-22T15:01:32Z" data-built="2026-12-22T19:39:28Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+
+/* The Journal is a visual index. A drawing goes to a figure, its title to the start of the post. */
+.illustrated{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.illustrated>li{padding:var(--sp6) 0;border-bottom:1px solid var(--rule);display:grid;align-items:center;
+  grid-template-columns:minmax(13rem,16rem) minmax(0,1fr);gap:var(--sp7)}
+.illustrated>li>div:only-child{grid-column:1/-1}
+.illustrated h2{margin:var(--sp2) 0;font:500 var(--fs-h2)/1.18 var(--serif);letter-spacing:-.022em;
+  max-width:36ch;text-wrap:pretty}
+.illustrated h2 a{color:inherit;text-decoration:none}
+.illustrated h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.illustrated p{margin:0;color:var(--ink-2);max-width:var(--measure)}
+.picture{display:grid;justify-items:center;gap:var(--sp2);font:500 var(--fs-label)/1.4 var(--mono);text-decoration:none}
+.picture:hover>span,.picture:focus-visible>span{text-decoration:underline;text-underline-offset:.25em}
+.sketch{display:block;width:100%;max-width:16.5rem;color:var(--ink)}
+.sketch text{stroke:none;fill:currentColor;text-anchor:middle;font:500 16px var(--mono)}
+.sketch .right{color:var(--accent)}.sketch .wrong{color:var(--miss)}.sketch .guide{color:var(--ink-3)}
+.sketch .tile{stroke:var(--ink-3);stroke-width:1.25}.sketch .fault{fill:var(--miss);stroke:var(--miss)}
+.sketch .reverse{color:var(--paper)}.sketch .letter{font:500 44px var(--serif)}
+.sketch .sum{font-size:24px}.sketch .quote{fill:currentColor}
+@media(max-width:44rem){
+ .illustrated>li{grid-template-columns:1fr;gap:var(--sp3);padding:var(--sp5) 0}
+ .picture{display:flex;justify-content:space-between;gap:var(--sp2)}
+ .picture .sketch{width:68%;max-width:13.5rem}
+ .picture>span{max-width:9ch}
+ .illustrated h2{font-size:1.45rem}}
+
+/* A margin note can stay in sight only if the whole note fits. */
+.post{display:grid;grid-template-columns:minmax(0,var(--measure));justify-content:center}
+.post .head{padding-bottom:var(--sp5)}
+.post .head h1{font-size:clamp(2rem,1.44rem + 2.47vw,3.5rem)}
+.post .entry-meta{margin-top:var(--sp4)}
+.shortcuts,.evidence,.next{font:400 var(--fs-small)/1.45 var(--mono);display:flex;gap:0 var(--sp4);align-items:center;flex-wrap:wrap}
+.shortcuts{margin-top:var(--sp2)}
+.shortcuts a,.evidence>a,.next>*{display:inline-flex;align-items:center;min-height:2.75rem}
+.contents{display:none}
+@media(min-width:62rem){
+ .post{grid-template-columns:minmax(0,var(--measure)) minmax(21rem,.75fr);column-gap:clamp(2.5rem,5vw,5rem);justify-content:space-between}
+ .post>.prose,.post>.more{grid-column:1}
+ .post>.instrument,.contents{grid-column:2;grid-row:1/3;align-self:start;margin-top:var(--sp7)}
+ .contents{display:grid;max-width:21rem;font-size:1rem}
+ .contents .label{border-top:1px solid var(--ink);padding:var(--sp4) 0}
+ .contents a:not(.contents-figure){padding:.45rem 0;border-top:1px solid var(--rule);color:var(--ink-2);text-decoration:none}
+ .contents a:hover{color:var(--accent);text-decoration:underline}
+ .contents-figure{display:grid;justify-self:start;justify-items:center;font:500 var(--fs-label)/1.4 var(--mono);margin-bottom:var(--sp5)}
+ .contents-figure .sketch{margin-bottom:var(--sp2)}
+ .post:has(.contents) .shortcuts{display:none}}
+@media(min-width:62rem) and (min-height:55rem){
+ .instrument,.contents{position:sticky;top:5.5rem}}
+.post .prose{min-width:0;overflow-wrap:anywhere}
+.prose pre,.prose table{max-width:100%}
+.prose h2:target,.prose h3:target{box-shadow:calc(-1 * var(--sp3)) 0 var(--paper),calc(-1 * var(--sp4)) 0 var(--accent)}
+.picture .sr,.instrument .sr,.address-link .sr,.choices input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* A live figure, with the same information on paper and with scripting off. */
+.instrument{width:100%;max-width:30rem;justify-self:center;border-block:1px solid var(--ink);
+  padding:var(--sp4) 0;margin-bottom:var(--sp7);font-size:1.0625rem;line-height:1.42;min-width:0}
+.instrument [hidden]{display:none}
+.instrument h2{font:550 clamp(1.5rem,2vw,1.9rem)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
+.instrument p{margin:var(--sp2) 0 var(--sp4);text-wrap:pretty}
+.instrument .instruction{min-height:4.3em}
+.instrument code,.instrument table{font:400 var(--fs-small)/1.45 var(--mono)}
+.instrument table{width:100%;text-align:left;font-size:clamp(.69rem,3.3vw,.875rem);border-collapse:collapse}
+.instrument th,.instrument td{padding:.5em .15em;border-top:1px solid var(--rule)}
+.instrument caption{text-align:left;margin-bottom:var(--sp2)}
+.instrument .static p:last-child{color:var(--ink-2);font-size:var(--fs-small)}
+.instrument button{background:transparent;color:var(--accent);font:inherit;padding:0;border:none;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.instrument button:hover{text-decoration-thickness:2px}
+.instrument .pair{display:grid;grid-template-columns:1fr 1.13fr;border-block:1px solid var(--rule);gap:var(--sp2)}
+.choices{display:flex;min-width:0;padding:0;margin:0;border:0;gap:2px}
+.choices label{position:relative;flex:1;min-width:0;cursor:pointer;display:flex}
+.choices span{display:flex;align-items:center;justify-content:center;flex:1;min-height:2.75rem;line-height:1.3;
+  border-bottom:3px solid transparent;color:var(--accent);font:500 .8125rem/1.35 var(--mono);text-align:center;padding:.25rem 0}
+.choices input:checked+span{border-color:var(--ink);color:var(--ink)}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.choices label:hover span{background:var(--accent-wash)}
+.half{border-left:1px solid var(--rule)}
+.bit{border-bottom:1px solid var(--rule)}
+.bit span{font-size:1rem}
+.bit input:checked+span{background:var(--ink);color:var(--paper)}
+.version{border-block:1px solid var(--rule);gap:0}
+.version span{align-items:start;flex-direction:column;padding:.4rem 0;gap:var(--sp1)}
+.version label+label span{padding-left:.75rem;border-left:1px solid var(--rule)}
+.version b{font:500 clamp(1.13rem,4.5vw,1.5rem)/1.2 var(--mono)}
+.address{width:100%;display:block;color:var(--ink);font:500 15px var(--mono);--trace:var(--accent)}
+.address.outside{--trace:var(--miss)}
+.address text{fill:currentColor;text-anchor:middle}
+.address .brace,.address .divide,.address rect{fill:none;stroke:var(--ink-3);stroke-width:1.3}
+.address .value{font-size:22px}.address .request{font-size:17px}
+.address .hit rect{fill:var(--trace);stroke:var(--trace)}
+.address .hit .value{fill:var(--paper)}
+.address .wire,.address .tip{fill:none;stroke:var(--trace);stroke-width:3;stroke-linecap:round}
+.address .tip{fill:var(--trace);stroke-width:2.4}
+.instrument .explain{margin:var(--sp3) 0 0;min-height:4.3em}
+.next{justify-content:space-between}
+.evidence{border-top:1px solid var(--rule);color:var(--ink-2);margin-top:var(--sp2);padding-top:var(--sp3);font-size:.8125rem}
+.evidence p{margin:0;flex-basis:100%;font:400 1rem/1.35 var(--serif)}
+@media(max-width:23rem){.choices span{font-size:.75rem}.bit span{font-size:1rem}
+ .version b{font-size:1.125rem}.evidence,.next{font-size:.75rem;column-gap:var(--sp2)}}
+
+/* The group width in the string example is its number of UTF-16 units. */
+.prompt,.tally{font:500 var(--fs-small)/1.35 var(--mono)}
+.sample,.tally{display:flex;align-items:center;gap:var(--sp3)}
+.sample{margin:var(--sp2) 0 var(--sp5)}
+.sample input{min-width:0;flex:1;line-height:1.3;color:var(--ink);background:var(--paper);border:1px solid var(--ink-3);
+  font:400 1.625rem/1.35 var(--serif);padding:.35rem var(--sp3);border-radius:0}
+.sample button{font:400 var(--fs-small) var(--mono);min-height:2.75rem}
+.tally{margin:var(--sp3) 0;justify-content:space-between}
+.tally b{font-weight:500}
+.characters{display:flex;flex-wrap:wrap;gap:var(--sp2);min-height:8rem;align-content:center}
+.characters>div{flex:1 0 3.5rem;text-align:center;min-width:0}
+.characters .paired{flex:2 0 7.5rem}
+.characters span{display:flex;gap:var(--sp1)}
+.characters span code{border:1px solid var(--ink-3);flex:1;padding:var(--sp2) 0}
+.characters bdi{display:block;padding:.3rem;font-size:2rem;line-height:1.35;white-space:pre}
+.characters>div>code{display:block;border-block:1px solid var(--ink-3);padding:var(--sp2) 0}
+.characters .paired span code{border-color:var(--miss);color:var(--miss)}
+.characters .paired>code{border-color:var(--accent);color:var(--accent);background:var(--accent-wash)}
+@media(forced-colors:active){
+ .address .hit rect{fill:Highlight;stroke:Highlight}
+ .address .hit .value{fill:HighlightText}
+ .choices input:checked+span{border-bottom:4px double Highlight}
+ .choices input:focus-visible+span{outline:2px dotted CanvasText}
+ .choices input:not(:checked)+span{border-bottom-color:Canvas}
+ .bit input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}
+ .choices input:checked+span{font-weight:700;text-decoration:underline}}
+@media print{
+ .post{display:block}.contents,.shortcuts,.instrument .controls{display:none}
+ .instrument .static[hidden]{display:block}
+ .instrument,.fig{break-inside:avoid;position:static}
+ .prose pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .mast{position:static}}
+/* At large text sizes the figure's own measure matters more than the viewport width. */
+.head h1,.illustrated h2,.instrument,.post .entry-meta{overflow-wrap:anywhere}
+.instrument{container-type:inline-size}
+.tally{flex-wrap:wrap}
+.address-link code{color:var(--accent);background:var(--accent-wash)}
+.address-link[data-current] code,.address-link:hover code,.address-link:focus-visible code{color:var(--accent-ink);background:var(--accent)}
+@container (max-width:17rem){
+ .instrument .pair{grid-template-columns:1fr;gap:0}
+ .half{border-left:0;border-top:1px solid var(--rule)}
+ .bit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .version{display:grid;grid-template-columns:1fr}
+ .version label+label span{padding-left:0;border-left:0}
+ .characters>div{min-width:0}.characters .paired{flex-basis:100%}
+ .tally{gap:var(--sp1)}
+ .sample{flex-wrap:wrap}.sample input{flex-basis:100%}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T20:01:26Z" data-agent="2026-12-22T19:59:51Z" data-built="2026-12-22T20:02:48Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -336,4 +483,17 @@ p.appendChild(g);b.textContent="";b.appendChild(p);b.hidden=false;}
 var best=t(d.watch);show(best);
 ["repos/dirtyvanity-PBC/watch-runner/actions/workflows/reply-check.yml/runs?status=success&per_page=1"].forEach(function(u){try{fetch("https://api.github.com/"+u).then(function(r){return r.ok?r.json():null}).then(function(j){
 var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):NaN;if(!isNaN(w)&&!(w<=best)){best=w;show(w);}}).catch(function(){});}catch(e){}});
-})();</script><main id="main" class="frame"><div class="head settle"><p class="label">Journal</p><h1>How the hardest bugs worked.</h1><p class="lede">Each entry takes one fix a project merged and explains it from the ground up: the setting, the symptom, the hunt, the root cause, the fix and the test, written so a careful reader with no background can follow every step. Every technical claim is checked against the pull request and the merged code.</p></div><ol class="entries"><li><div class="entry-meta"><span>ICU4X</span><span>2026-12-18</span></div><h3><a href="2026-12-18-icu4x-macau-locale-parent.html">Filed under the wrong name: how Macau lost its Hong Kong parent in ICU4X</a></h3><p>ICU4X&#x27;s data said Chinese as written in Macau should fall back to Hong Kong. The code that read that data looked it up under a shorter name, never found it, and went to the generic Traditional Chinese instead. The fix renames the entry when the data is built.</p></li><li><div class="entry-meta"><span>Icarus Verilog</span><span>2026-12-17</span></div><h3><a href="2026-12-17-iverilog-packed-index-neighbor.html">Bit 4 of a 4-bit box: how Icarus Verilog read the wrong element</a></h3><p>Asking for a bit that doesn&#x27;t exist should give you &#x27;unknown&#x27;. In Icarus Verilog, for arrays with more than one dimension, it gave you a bit from the element next door. How a range check lost track of the walls between elements, and the check that put them back.</p></li><li><div class="entry-meta"><span>Agda</span><span>2026-12-16</span></div><h3><a href="2026-12-16-agda-js-string-code-points.html">One emoji, two characters: how Agda&#x27;s JavaScript backend counted a smiley twice</a></h3><p>The type checker said the string 😀aé has 3 characters. The compiled JavaScript said 4. Why JavaScript strings count in halves, and the three lines that made them agree.</p></li><li><div class="entry-meta"><span>pylint</span><span>2026-12-12</span></div><h3><a href="2026-12-12-pylint-spelling-seven-filters.html">Seven bouncers, one guest list: making pylint&#x27;s spell checker twice as fast</a></h3><p>Every word in a code base walked through seven nested filters and asked the dictionary the same questions again. One filter and a small memory halved the spelling work, with byte-identical output.</p></li><li><div class="entry-meta"><span>dbatools</span><span>2026-12-12</span></div><h3><a href="2026-12-12-dbatools-unicode-apostrophe.html">Two apostrophes, one SQL Agent job deleted by mistake</a></h3><p>A look-alike apostrophe made a delete command remove a different job and report success. Unicode, code pages and one missing letter.</p></li><li><div class="entry-meta"><span>Agda</span><span>2026-12-12</span></div><h3><a href="2026-12-12-agda-word64-quot.html">Proved by refl, divided by zero at run time</a></h3><p>A proof said 2^64 quot 2 is 2^63; the compiled program printed 0. Why a compiler shortcut is right for adding and wrong for dividing.</p></li></ol></main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
+})();</script><main id="main" class="frame"><div class="head settle"><p class="label">Journal</p><h1>How the bugs worked.</h1><p class="lede">Choose a drawing to see the mechanism or a title to read the story. Each entry links to the fix the project merged.</p></div><ol class="illustrated"><li><a class="picture" href="2026-12-18-icu4x-macau-locale-parent.html#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="wrong" d="M34 44C52 1 196 1 224 44m-14-3 14 3 2-14" stroke-dasharray="5 4"/>
+        <path class="right" d="M34 73v11H224V73M121 84V73m-7 7 7-7 7 7m89 0 7-7 7 7"/>
+        <text x="34" y="63">zh-MO</text><text class="right" x="121" y="63">zh-HK</text>
+        <text x="224" y="63">zh-Hant</text></svg><span>See the figure<span class="sr"> · Filed under the wrong name: how Macau lost its Hong Kong parent in ICU4X</span> →</span></a><div><div class="entry-meta"><span>ICU4X</span><time>2026-12-18</time></div><h2><a href="2026-12-18-icu4x-macau-locale-parent.html">Filed under the wrong name: how Macau lost its Hong Kong parent in ICU4X</a></h2><p>Why did the lookup skip zh-HK when the table had the right parent?</p></div></li><li><a class="picture" href="2026-12-17-iverilog-packed-index-neighbor.html#try"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="guide" d="M132 5V101" stroke-dasharray="3 4"/><g transform="translate(12 21)"><rect width="26" height="34" class="tile"/><text x="13" y="23" class="">0</text></g><g transform="translate(42 21)"><rect width="26" height="34" class="tile"/><text x="13" y="23" class="">0</text></g><g transform="translate(72 21)"><rect width="26" height="34" class="tile"/><text x="13" y="23" class="">0</text></g><g transform="translate(102 21)"><rect width="26" height="34" class="fault"/><text x="13" y="23" class="reverse">1</text></g><g transform="translate(140 21)"><rect width="26" height="34" class="tile"/><text x="13" y="23" class="">0</text></g><g transform="translate(170 21)"><rect width="26" height="34" class="tile"/><text x="13" y="23" class="">0</text></g><g transform="translate(200 21)"><rect width="26" height="34" class="tile"/><text x="13" y="23" class="">0</text></g><g transform="translate(230 21)"><rect width="26" height="34" class="tile"/><text x="13" y="23" class="">0</text></g><path class="wrong" d="M157 83C124 83 115 84 115 61m-7 8 7-8 7 8"/><text x="199" y="89">m[0][4]</text></svg><span>Try it<span class="sr"> · Bit 4 of a 4-bit box: how Icarus Verilog read the wrong element</span> →</span></a><div><div class="entry-meta"><span>Icarus Verilog</span><time>2026-12-17</time></div><h2><a href="2026-12-17-iverilog-packed-index-neighbor.html">Bit 4 of a 4-bit box: how Icarus Verilog read the wrong element</a></h2><p>Which bit will the compiler read when bit 4 doesn’t exist?</p></div></li><li><a class="picture" href="2026-12-16-agda-js-string-code-points.html#try"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="right" d="M20 24v-9h106v9m10 0v-9h49v9m10 0v-9h49v9"/>
+        <g transform="translate(73 51)"><circle r="26"/><path d="M-10-10v6M10-10v6M-13 6Q0 23 13 6"/></g>
+        <text class="letter" x="160" y="65">a</text><text class="letter" x="219" y="65">é</text>
+        <path class="wrong" stroke-dasharray="3 4" d="M73 22V89"/>
+        <path class="wrong" d="M20 82v9h48v-9m10 0v9h48v-9m10 0v9h49v-9m10 0v9h49v-9"/></svg><span>Try it<span class="sr"> · One emoji, two characters: how Agda&#x27;s JavaScript backend counted a smiley twice</span> →</span></a><div><div class="entry-meta"><span>Agda</span><time>2026-12-16</time></div><h2><a href="2026-12-16-agda-js-string-code-points.html">One emoji, two characters: how Agda&#x27;s JavaScript backend counted a smiley twice</a></h2><p>Where do four UTF-16 code units turn into three code points?</p></div></li><li><a class="picture" href="2026-12-12-pylint-spelling-seven-filters.html#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="10" width="92" height="86"/><rect x="19" y="16" width="80" height="74"/><rect x="25" y="22" width="68" height="62"/><rect x="31" y="28" width="56" height="50"/><rect x="37" y="34" width="44" height="38"/><rect x="43" y="40" width="32" height="26"/><rect x="49" y="46" width="20" height="14"/><path d="M116 53h31m-9-9 9 9-9 9"/><rect class="right" x="159" y="10" width="92" height="86"/><path class="right" d="M175 37v32"/><path class="right" d="M185 37v32"/><path class="right" d="M195 37v32"/><path class="right" d="M205 37v32"/><path class="right" d="M215 37v32"/><path class="right" d="M225 37v32"/><path class="right" d="M235 37v32"/></svg><span>See the figure<span class="sr"> · Seven bouncers, one guest list: making pylint&#x27;s spell checker twice as fast</span> →</span></a><div><div class="entry-meta"><span>pylint</span><time>2026-12-12</time></div><h2><a href="2026-12-12-pylint-spelling-seven-filters.html">Seven bouncers, one guest list: making pylint&#x27;s spell checker twice as fast</a></h2><p>Can one pass skip exactly the same words as seven nested filters?</p></div></li><li><a class="picture" href="2026-12-12-dbatools-unicode-apostrophe.html#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="quote" d="M49 63C64 48 66 37 54 33C37 23 58 2 70 17Q86 34 52 67Z"/>
+        <path class="wrong" d="M116 35h32M116 47h32M121 58l22-34"/>
+        <path class="quote" d="M198 14h14l-4 40h-6Z"/>
+        <text x="59" y="92">U+02BC</text><text x="205" y="92">U+0027</text></svg><span>See the figure<span class="sr"> · Two apostrophes, one SQL Agent job deleted by mistake</span> →</span></a><div><div class="entry-meta"><span>dbatools</span><time>2026-12-12</time></div><h2><a href="2026-12-12-dbatools-unicode-apostrophe.html">Two apostrophes, one SQL Agent job deleted by mistake</a></h2><p>What happens when a job name changes on its way to SQL Server?</p></div></li><li><a class="picture" href="2026-12-12-agda-word64-quot.html#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="wrong" d="M25 12l22 32M47 12 25 44"/>
+        <text x="94" y="36" class="sum">100 ÷ 2 =</text><text class="sum wrong" x="216" y="36">00</text>
+        <text x="94" y="87" class="sum">100 ÷ 2 =</text><text class="sum right" x="216" y="87">50</text>
+        <path class="right" d="M193 61h48v35h-48Z"/></svg><span>See the figure<span class="sr"> · Proved by refl, divided by zero at run time</span> →</span></a><div><div class="entry-meta"><span>Agda</span><time>2026-12-12</time></div><h2><a href="2026-12-12-agda-word64-quot.html">Proved by refl, divided by zero at run time</a></h2><p>What changes if the counter rolls over before the division?</p></div></li></ol></main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>

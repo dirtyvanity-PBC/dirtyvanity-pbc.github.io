@@ -323,7 +323,154 @@ svg text{font-family:var(--mono)}
 .fig .ok-box{fill:none;stroke:var(--merged-mark);stroke-width:1.5}.fig .bad-box{fill:none;stroke:var(--miss-mark);stroke-width:1.5}
 .fig .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}.fig .arrh{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-linejoin:round}
 .fig figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4);line-height:1.5}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T19:30:28Z" data-agent="2026-12-22T15:01:32Z" data-built="2026-12-22T19:39:28Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+
+/* The Journal is a visual index. A drawing goes to a figure, its title to the start of the post. */
+.illustrated{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.illustrated>li{padding:var(--sp6) 0;border-bottom:1px solid var(--rule);display:grid;align-items:center;
+  grid-template-columns:minmax(13rem,16rem) minmax(0,1fr);gap:var(--sp7)}
+.illustrated>li>div:only-child{grid-column:1/-1}
+.illustrated h2{margin:var(--sp2) 0;font:500 var(--fs-h2)/1.18 var(--serif);letter-spacing:-.022em;
+  max-width:36ch;text-wrap:pretty}
+.illustrated h2 a{color:inherit;text-decoration:none}
+.illustrated h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.illustrated p{margin:0;color:var(--ink-2);max-width:var(--measure)}
+.picture{display:grid;justify-items:center;gap:var(--sp2);font:500 var(--fs-label)/1.4 var(--mono);text-decoration:none}
+.picture:hover>span,.picture:focus-visible>span{text-decoration:underline;text-underline-offset:.25em}
+.sketch{display:block;width:100%;max-width:16.5rem;color:var(--ink)}
+.sketch text{stroke:none;fill:currentColor;text-anchor:middle;font:500 16px var(--mono)}
+.sketch .right{color:var(--accent)}.sketch .wrong{color:var(--miss)}.sketch .guide{color:var(--ink-3)}
+.sketch .tile{stroke:var(--ink-3);stroke-width:1.25}.sketch .fault{fill:var(--miss);stroke:var(--miss)}
+.sketch .reverse{color:var(--paper)}.sketch .letter{font:500 44px var(--serif)}
+.sketch .sum{font-size:24px}.sketch .quote{fill:currentColor}
+@media(max-width:44rem){
+ .illustrated>li{grid-template-columns:1fr;gap:var(--sp3);padding:var(--sp5) 0}
+ .picture{display:flex;justify-content:space-between;gap:var(--sp2)}
+ .picture .sketch{width:68%;max-width:13.5rem}
+ .picture>span{max-width:9ch}
+ .illustrated h2{font-size:1.45rem}}
+
+/* A margin note can stay in sight only if the whole note fits. */
+.post{display:grid;grid-template-columns:minmax(0,var(--measure));justify-content:center}
+.post .head{padding-bottom:var(--sp5)}
+.post .head h1{font-size:clamp(2rem,1.44rem + 2.47vw,3.5rem)}
+.post .entry-meta{margin-top:var(--sp4)}
+.shortcuts,.evidence,.next{font:400 var(--fs-small)/1.45 var(--mono);display:flex;gap:0 var(--sp4);align-items:center;flex-wrap:wrap}
+.shortcuts{margin-top:var(--sp2)}
+.shortcuts a,.evidence>a,.next>*{display:inline-flex;align-items:center;min-height:2.75rem}
+.contents{display:none}
+@media(min-width:62rem){
+ .post{grid-template-columns:minmax(0,var(--measure)) minmax(21rem,.75fr);column-gap:clamp(2.5rem,5vw,5rem);justify-content:space-between}
+ .post>.prose,.post>.more{grid-column:1}
+ .post>.instrument,.contents{grid-column:2;grid-row:1/3;align-self:start;margin-top:var(--sp7)}
+ .contents{display:grid;max-width:21rem;font-size:1rem}
+ .contents .label{border-top:1px solid var(--ink);padding:var(--sp4) 0}
+ .contents a:not(.contents-figure){padding:.45rem 0;border-top:1px solid var(--rule);color:var(--ink-2);text-decoration:none}
+ .contents a:hover{color:var(--accent);text-decoration:underline}
+ .contents-figure{display:grid;justify-self:start;justify-items:center;font:500 var(--fs-label)/1.4 var(--mono);margin-bottom:var(--sp5)}
+ .contents-figure .sketch{margin-bottom:var(--sp2)}
+ .post:has(.contents) .shortcuts{display:none}}
+@media(min-width:62rem) and (min-height:55rem){
+ .instrument,.contents{position:sticky;top:5.5rem}}
+.post .prose{min-width:0;overflow-wrap:anywhere}
+.prose pre,.prose table{max-width:100%}
+.prose h2:target,.prose h3:target{box-shadow:calc(-1 * var(--sp3)) 0 var(--paper),calc(-1 * var(--sp4)) 0 var(--accent)}
+.picture .sr,.instrument .sr,.address-link .sr,.choices input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* A live figure, with the same information on paper and with scripting off. */
+.instrument{width:100%;max-width:30rem;justify-self:center;border-block:1px solid var(--ink);
+  padding:var(--sp4) 0;margin-bottom:var(--sp7);font-size:1.0625rem;line-height:1.42;min-width:0}
+.instrument [hidden]{display:none}
+.instrument h2{font:550 clamp(1.5rem,2vw,1.9rem)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
+.instrument p{margin:var(--sp2) 0 var(--sp4);text-wrap:pretty}
+.instrument .instruction{min-height:4.3em}
+.instrument code,.instrument table{font:400 var(--fs-small)/1.45 var(--mono)}
+.instrument table{width:100%;text-align:left;font-size:clamp(.69rem,3.3vw,.875rem);border-collapse:collapse}
+.instrument th,.instrument td{padding:.5em .15em;border-top:1px solid var(--rule)}
+.instrument caption{text-align:left;margin-bottom:var(--sp2)}
+.instrument .static p:last-child{color:var(--ink-2);font-size:var(--fs-small)}
+.instrument button{background:transparent;color:var(--accent);font:inherit;padding:0;border:none;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.instrument button:hover{text-decoration-thickness:2px}
+.instrument .pair{display:grid;grid-template-columns:1fr 1.13fr;border-block:1px solid var(--rule);gap:var(--sp2)}
+.choices{display:flex;min-width:0;padding:0;margin:0;border:0;gap:2px}
+.choices label{position:relative;flex:1;min-width:0;cursor:pointer;display:flex}
+.choices span{display:flex;align-items:center;justify-content:center;flex:1;min-height:2.75rem;line-height:1.3;
+  border-bottom:3px solid transparent;color:var(--accent);font:500 .8125rem/1.35 var(--mono);text-align:center;padding:.25rem 0}
+.choices input:checked+span{border-color:var(--ink);color:var(--ink)}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.choices label:hover span{background:var(--accent-wash)}
+.half{border-left:1px solid var(--rule)}
+.bit{border-bottom:1px solid var(--rule)}
+.bit span{font-size:1rem}
+.bit input:checked+span{background:var(--ink);color:var(--paper)}
+.version{border-block:1px solid var(--rule);gap:0}
+.version span{align-items:start;flex-direction:column;padding:.4rem 0;gap:var(--sp1)}
+.version label+label span{padding-left:.75rem;border-left:1px solid var(--rule)}
+.version b{font:500 clamp(1.13rem,4.5vw,1.5rem)/1.2 var(--mono)}
+.address{width:100%;display:block;color:var(--ink);font:500 15px var(--mono);--trace:var(--accent)}
+.address.outside{--trace:var(--miss)}
+.address text{fill:currentColor;text-anchor:middle}
+.address .brace,.address .divide,.address rect{fill:none;stroke:var(--ink-3);stroke-width:1.3}
+.address .value{font-size:22px}.address .request{font-size:17px}
+.address .hit rect{fill:var(--trace);stroke:var(--trace)}
+.address .hit .value{fill:var(--paper)}
+.address .wire,.address .tip{fill:none;stroke:var(--trace);stroke-width:3;stroke-linecap:round}
+.address .tip{fill:var(--trace);stroke-width:2.4}
+.instrument .explain{margin:var(--sp3) 0 0;min-height:4.3em}
+.next{justify-content:space-between}
+.evidence{border-top:1px solid var(--rule);color:var(--ink-2);margin-top:var(--sp2);padding-top:var(--sp3);font-size:.8125rem}
+.evidence p{margin:0;flex-basis:100%;font:400 1rem/1.35 var(--serif)}
+@media(max-width:23rem){.choices span{font-size:.75rem}.bit span{font-size:1rem}
+ .version b{font-size:1.125rem}.evidence,.next{font-size:.75rem;column-gap:var(--sp2)}}
+
+/* The group width in the string example is its number of UTF-16 units. */
+.prompt,.tally{font:500 var(--fs-small)/1.35 var(--mono)}
+.sample,.tally{display:flex;align-items:center;gap:var(--sp3)}
+.sample{margin:var(--sp2) 0 var(--sp5)}
+.sample input{min-width:0;flex:1;line-height:1.3;color:var(--ink);background:var(--paper);border:1px solid var(--ink-3);
+  font:400 1.625rem/1.35 var(--serif);padding:.35rem var(--sp3);border-radius:0}
+.sample button{font:400 var(--fs-small) var(--mono);min-height:2.75rem}
+.tally{margin:var(--sp3) 0;justify-content:space-between}
+.tally b{font-weight:500}
+.characters{display:flex;flex-wrap:wrap;gap:var(--sp2);min-height:8rem;align-content:center}
+.characters>div{flex:1 0 3.5rem;text-align:center;min-width:0}
+.characters .paired{flex:2 0 7.5rem}
+.characters span{display:flex;gap:var(--sp1)}
+.characters span code{border:1px solid var(--ink-3);flex:1;padding:var(--sp2) 0}
+.characters bdi{display:block;padding:.3rem;font-size:2rem;line-height:1.35;white-space:pre}
+.characters>div>code{display:block;border-block:1px solid var(--ink-3);padding:var(--sp2) 0}
+.characters .paired span code{border-color:var(--miss);color:var(--miss)}
+.characters .paired>code{border-color:var(--accent);color:var(--accent);background:var(--accent-wash)}
+@media(forced-colors:active){
+ .address .hit rect{fill:Highlight;stroke:Highlight}
+ .address .hit .value{fill:HighlightText}
+ .choices input:checked+span{border-bottom:4px double Highlight}
+ .choices input:focus-visible+span{outline:2px dotted CanvasText}
+ .choices input:not(:checked)+span{border-bottom-color:Canvas}
+ .bit input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}
+ .choices input:checked+span{font-weight:700;text-decoration:underline}}
+@media print{
+ .post{display:block}.contents,.shortcuts,.instrument .controls{display:none}
+ .instrument .static[hidden]{display:block}
+ .instrument,.fig{break-inside:avoid;position:static}
+ .prose pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .mast{position:static}}
+/* At large text sizes the figure's own measure matters more than the viewport width. */
+.head h1,.illustrated h2,.instrument,.post .entry-meta{overflow-wrap:anywhere}
+.instrument{container-type:inline-size}
+.tally{flex-wrap:wrap}
+.address-link code{color:var(--accent);background:var(--accent-wash)}
+.address-link[data-current] code,.address-link:hover code,.address-link:focus-visible code{color:var(--accent-ink);background:var(--accent)}
+@container (max-width:17rem){
+ .instrument .pair{grid-template-columns:1fr;gap:0}
+ .half{border-left:0;border-top:1px solid var(--rule)}
+ .bit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .version{display:grid;grid-template-columns:1fr}
+ .version label+label span{padding-left:0;border-left:0}
+ .characters>div{min-width:0}.characters .paired{flex-basis:100%}
+ .tally{gap:var(--sp1)}
+ .sample{flex-wrap:wrap}.sample input{flex-basis:100%}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T20:01:26Z" data-agent="2026-12-22T19:59:51Z" data-built="2026-12-22T20:02:48Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -336,20 +483,20 @@ p.appendChild(g);b.textContent="";b.appendChild(p);b.hidden=false;}
 var best=t(d.watch);show(best);
 ["repos/dirtyvanity-PBC/watch-runner/actions/workflows/reply-check.yml/runs?status=success&per_page=1"].forEach(function(u){try{fetch("https://api.github.com/"+u).then(function(r){return r.ok?r.json():null}).then(function(j){
 var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):NaN;if(!isNaN(w)&&!(w<=best)){best=w;show(w);}}).catch(function(){});}catch(e){}});
-})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Seven bouncers, one guest list: making pylint&#x27;s spell checker twice as fast</h1><p class="lede">Every word in a code base walked through seven nested filters and asked the dictionary the same questions again. One filter and a small memory halved the spelling work, with byte-identical output.</p><div class="entry-meta"><span>pylint</span><span>2026-12-12</span><span><a href="https://github.com/pylint-dev/pylint/pull/11936">Merged pull request #11936 ↗</a></span></div></header><div class="prose"><p>This is the story of a slow check that nobody had to rewrite. The code that checked spelling was correct. It was just asking every word the same questions over and over, through seven doors in a row. You don't need to know Python well to follow it. If you know what a loop and a function call are, the rest is explained as we go.</p>
-<h2>The setting: a linter that also proofreads</h2>
+})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Seven bouncers, one guest list: making pylint&#x27;s spell checker twice as fast</h1><p class="lede">Every word in a code base walked through seven nested filters and asked the dictionary the same questions again. One filter and a small memory halved the spelling work, with byte-identical output.</p><div class="entry-meta"><span>pylint</span><span>2026-12-12</span><span><a href="https://github.com/pylint-dev/pylint/pull/11936">Merged pull request #11936 ↗</a></span></div><nav class="shortcuts" aria-label="Jump to a section"><a href="#proving-nothing-changed">Proving nothing changed ↓</a></nav></header><nav aria-label="In this article" class="contents"><a class="contents-figure" href="#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="10" width="92" height="86"/><rect x="19" y="16" width="80" height="74"/><rect x="25" y="22" width="68" height="62"/><rect x="31" y="28" width="56" height="50"/><rect x="37" y="34" width="44" height="38"/><rect x="43" y="40" width="32" height="26"/><rect x="49" y="46" width="20" height="14"/><path d="M116 53h31m-9-9 9 9-9 9"/><rect class="right" x="159" y="10" width="92" height="86"/><path class="right" d="M175 37v32"/><path class="right" d="M185 37v32"/><path class="right" d="M195 37v32"/><path class="right" d="M205 37v32"/><path class="right" d="M215 37v32"/><path class="right" d="M225 37v32"/><path class="right" d="M235 37v32"/></svg><span>See the figure ↓</span></a><p class="label">In this article</p><a href="#the-setting-a-linter-that-also-proofreads">The setting: a linter that also proofreads</a><a href="#the-bug-report">The bug report</a><a href="#measuring-before-guessing">Measuring before guessing</a><a href="#seven-doors-in-a-row">Seven doors in a row</a><a href="#the-observation-that-makes-it-safe">The observation that makes it safe</a><a href="#asking-the-dictionary-once">Asking the dictionary once</a><a href="#proving-nothing-changed">Proving nothing changed</a><a href="#the-result">The result</a><a href="#what-to-take-away">What to take away</a></nav><div class="prose"><p>This is the story of a slow check that nobody had to rewrite. The code that checked spelling was correct. It was just asking every word the same questions over and over, through seven doors in a row. You don't need to know Python well to follow it. If you know what a loop and a function call are, the rest is explained as we go.</p>
+<h2 id="the-setting-a-linter-that-also-proofreads">The setting: a linter that also proofreads</h2>
 <p><strong>pylint</strong> is a linter for Python: a program that reads your code without running it and points out problems, from real bugs to style. One of its optional checks proofreads the English in your <strong>comments</strong> (the <code># notes</code> beside code) and <strong>docstrings</strong> (the text at the top of a function that says what it does). Turn it on with a dictionary, for example <code>--spelling-dict=en_US</code>, and pylint reports <code>wrong-spelling-in-comment</code> for a typo like <code>coment</code>, with suggestions.</p>
 <p>To know what's a word, pylint uses <strong>pyenchant</strong>, a Python library that wraps the Enchant spell-checking engine. pyenchant does two jobs here. Its <strong>tokenizer</strong> cuts text into words. Its <strong>dictionary</strong> answers two questions: <code>check(word)</code> (is this spelled right?) and <code>suggest(word)</code> (what might you have meant?).</p>
 <p>Code comments are full of things that aren't English words: <code>snake_case_names</code>, <code>camelCase</code>, URLs, email addresses, <code>word2vec</code>, Sphinx markup like `<code> :class:</code>Foo<code> </code>`. Flagging all of those would make the check useless, so pylint gives the tokenizer <strong>filters</strong>: small rules that say "skip this one". It used seven.</p>
-<h2>The bug report</h2>
+<h2 id="the-bug-report">The bug report</h2>
 <p>The issue, <a href="https://github.com/pylint-dev/pylint/issues/2249">#2249</a>, was filed in 2018 with a blunt title: investigate why the spelling checks are slow. It quoted a report that turning them off had taken a pylint run from half an hour to about ten minutes, and suggested switching the checks off by default or moving them to an optional extension.</p>
 <p>The check already runs only when you set a dictionary, and the issue stayed open for eight years. We wanted to know where the time went.</p>
-<h2>Measuring before guessing</h2>
+<h2 id="measuring-before-guessing">Measuring before guessing</h2>
 <p>A benchmark only means something if it measures one thing. We linted pylint's own source plus Django's database package (<code>django/db</code>), with every check off except the two spelling ones, one process (<code>-j1</code>), and took the median of five runs. Then we ran it a second way: spelling checks on, but no dictionary set, so pylint reads and walks the code and never spells anything.</p>
-<table><thead><tr><th>Run</th><th>Time</th></tr></thead><tbody><tr><td>no <code>--spelling-dict</code> (reading and walking only)</td><td>10.4 s</td></tr><tr><td><code>--spelling-dict=en_US</code>, before the fix</td><td>16.4 s</td></tr></tbody></table>
+<table tabindex="0"><thead><tr><th>Run</th><th>Time</th></tr></thead><tbody><tr><td>no <code>--spelling-dict</code> (reading and walking only)</td><td>10.4 s</td></tr><tr><td><code>--spelling-dict=en_US</code>, before the fix</td><td>16.4 s</td></tr></tbody></table>
 <p>The difference, about 6.0 seconds, is the spelling work itself. That's the number to shrink, and it's the honest one: a headline of "the whole run got 20% faster" would hide that most of the run isn't spelling at all.</p>
 <p>Then a profiler. Python's built-in <code>cProfile</code> records how long every function takes. The answer was not where you'd guess. The dictionary itself, the part written in C that knows English, was not the main cost. Most of the time was spent in pyenchant's own Python code, moving each word from one filter to the next.</p>
-<h2>Seven doors in a row</h2>
+<h2 id="seven-doors-in-a-row">Seven doors in a row</h2>
 <p>Here's how pylint asked for its tokenizer, slightly trimmed:</p>
 <pre tabindex="0"><code>self.tokenizer = get_tokenizer(
     dict_name,
@@ -384,9 +531,9 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
             self._curtok = self._split(word)</code></pre>
 <p>Read it as: "give me the next piece of the current word; when there are no pieces left, fetch the next word from the layer below, skip it if my rule says so, and otherwise split it into pieces." A filter is allowed to split a word, so every layer keeps a small <strong>sub-tokenizer</strong> (<code>_curtok</code>) for the word it's holding. When a filter doesn't split, that sub-tokenizer is a <code>unit_tokenize</code>: an object whose whole job is to hand back the word once and then say "done".</p>
 <p>In Python, "done" is spelled by raising an exception, <code>StopIteration</code>, and catching it. So for every word, at every one of the seven layers, Python creates a <code>unit_tokenize</code> object, calls into it, raises an exception, catches it, asks the layer below for a word, and runs the rule. Seven times per word. None of it is slow on its own. All of it, for every word in every comment in a large code base, adds up to seconds.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 344" role="img" aria-labelledby="t d">
-<title id="t">Seven filter layers, or one</title>
-<desc id="d">Before: a word passes up through seven nested layers, one per filter: email, URL, wiki word, digits, underscores, camel case, Sphinx directive. Each layer makes a sub-tokenizer and catches a StopIteration, so seven of each per word. After: the word passes through one layer that asks the same seven questions, so one of each per word.</desc>
+<figure class="fig"><svg id="figure-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 344" role="img" aria-labelledby="figure-1-t figure-1-d">
+<title id="figure-1-t">Seven filter layers, or one</title>
+<desc id="figure-1-d">Before: a word passes up through seven nested layers, one per filter: email, URL, wiki word, digits, underscores, camel case, Sphinx directive. Each layer makes a sub-tokenizer and catches a StopIteration, so seven of each per word. After: the word passes through one layer that asks the same seven questions, so one of each per word.</desc>
 <g class="t2" font-size="11"><text x="0" y="14">Before: seven layers</text><text x="200" y="14">After: one layer</text></g>
 <g font-size="11">
 <rect class="bad-box" x="0" y="26" width="168" height="252" rx="4"/>
@@ -409,7 +556,7 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <text class="bad" x="0" y="324">7 sub-tokenizers, 7 caught</text><text class="bad" x="0" y="340">exceptions per word</text>
 <text class="ok" x="192" y="324">1 sub-tokenizer, 1 caught</text><text class="ok" x="192" y="340">exception per word</text>
 </g></svg><figcaption>Before, each filter wrapped the tokenizer in its own layer, and every word passed through all seven, with a sub-tokenizer and a caught exception at each. After, one layer asks the same seven questions.</figcaption></figure>
-<h2>The observation that makes it safe</h2>
+<h2 id="the-observation-that-makes-it-safe">The observation that makes it safe</h2>
 <p>Here's the property that turns this from a risky rewrite into a small one: <strong>none of pylint's seven filters ever splits a word.</strong> Each one only decides "skip" or "keep". Look at any of them and <code>_split</code> is the default, which hands the word back whole.</p>
 <p>If no layer splits, then stacking seven "skip or keep" layers is the same as one layer that skips a word when any of the seven would. One bouncer with the whole checklist lets in exactly the same guests as seven bouncers with one rule each. So that's the fix:</p>
 <pre tabindex="0"><code>class _AnyWordFilter(Filter):
@@ -422,7 +569,7 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
     def _skip(self, word):
         return any(skip(word) for skip in self._skips)</code></pre>
 <p>It borrows each existing filter's own <code>_skip</code> rule rather than copying it, so if pyenchant ever changes what <code>URLFilter</code> considers a URL, the combined filter changes with it. And <code>get_tokenizer</code> now gets <code>filters=[_AnyWordFilter]</code>: one layer, one sub-tokenizer, one caught exception per word instead of seven.</p>
-<h2>Asking the dictionary once</h2>
+<h2 id="asking-the-dictionary-once">Asking the dictionary once</h2>
 <p>The profile had a second, smaller finding. After the filters, pylint asks the dictionary about each word, sometimes twice (once lowercased, and again as written, because "unicode" is a typo to <code>en_US</code> but "Unicode" isn't). For a misspelled word it also asks <code>suggest()</code> for corrections, and suggestions are the expensive question: the dictionary has to search for near matches.</p>
 <p>Code repeats itself. The same identifiers, the same jargon and the same typos show up in comment after comment. A project that writes <code>coment</code> once tends to write it again. Before the fix, every repeat paid full price.</p>
 <p>So the checker now remembers each answer for the rest of the run:</p>
@@ -435,7 +582,7 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <p><strong>Errors aren't remembered.</strong> If the dictionary raises an error for a word, the assignment never happens, so the next occurrence asks again and reports the error again, exactly as before.</p>
 <p><strong>The cached list is never edited.</strong> The old code trimmed the suggestion list in place to the configured maximum: <code>del suggestions[n:]</code>. That was fine when every call got a fresh list. With a cache, it would trim the stored copy. The new code takes a slice instead, <code>suggestions[:n]</code>, which leaves the cache untouched. It's the kind of line that works today and bites whoever changes the setting tomorrow.</p>
 <p><strong>The dictionary doesn't change during a run.</strong> pylint has an option, <code>--spelling-store-unknown-words</code>, that collects unknown words into your private word list. It writes them to the file but never adds them to the dictionary that's already loaded, so a remembered "not a word" stays true until the run ends.</p>
-<h2>Proving nothing changed</h2>
+<h2 id="proving-nothing-changed">Proving nothing changed</h2>
 <p>A speedup that changes results is a bug with good numbers. So the bar was: the same messages, in the same order, with the same suggestions.</p>
 <p>The first check is the plainest: run both versions over the benchmark code and compare the output files. They were byte-for-byte identical.</p>
 <p>The second is a test that pins the core claim, that one combined filter yields exactly the words the seven separate filters did. It feeds both tokenizers sentences built to poke at every rule at once:</p>
@@ -451,11 +598,11 @@ def test_any_word_filter_matches_individual_filters(text):
     combined = get_tokenizer(spell_dict, chunkers=chunkers, filters=[spelling._AnyWordFilter])
     assert list(combined(text)) == list(separate(text))</code></pre>
 <p>The third guards the cache: a comment with the same typo on two lines must produce two messages, each with the same suggestions. A cache that swallowed repeats, or returned a trimmed list the second time, would fail it. During review we added two more tests, for a word on the ignore list and for a word the dictionary knows only capitalized, to cover lines the coverage report showed as only partly tested.</p>
-<h2>The result</h2>
-<table><thead><tr><th>Run</th><th>Time</th></tr></thead><tbody><tr><td>no <code>--spelling-dict</code> (reading and walking only)</td><td>10.4 s</td></tr><tr><td>before the fix</td><td>16.4 s</td></tr><tr><td>after the fix</td><td>13.2 s</td></tr></tbody></table>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 196" role="img" aria-labelledby="t d">
-<title id="t">Where the time goes</title>
-<desc id="d">Bars to scale. Before the fix: 10.4 seconds of reading and walking the code, plus about 6.0 seconds of spelling work, 16.4 seconds in all. After: the same 10.4 seconds, plus 2.8 seconds of spelling work, 13.2 seconds in all.</desc>
+<h2 id="the-result">The result</h2>
+<table tabindex="0"><thead><tr><th>Run</th><th>Time</th></tr></thead><tbody><tr><td>no <code>--spelling-dict</code> (reading and walking only)</td><td>10.4 s</td></tr><tr><td>before the fix</td><td>16.4 s</td></tr><tr><td>after the fix</td><td>13.2 s</td></tr></tbody></table>
+<figure class="fig"><svg id="figure-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 196" role="img" aria-labelledby="figure-2-t figure-2-d">
+<title id="figure-2-t">Where the time goes</title>
+<desc id="figure-2-d">Bars to scale. Before the fix: 10.4 seconds of reading and walking the code, plus about 6.0 seconds of spelling work, 16.4 seconds in all. After: the same 10.4 seconds, plus 2.8 seconds of spelling work, 13.2 seconds in all.</desc>
 <g font-size="11">
 <g class="t2"><text x="0" y="14">Seconds, to scale</text></g>
 <text class="t" x="0" y="44">Before</text><text class="t mono" x="360" y="44" text-anchor="end">16.4 s</text>
@@ -472,7 +619,7 @@ def test_any_word_filter_matches_individual_filters(text):
 </g></svg><figcaption>The same run, split into the part every pylint run pays and the spelling work. The spelling work drops from about 6.0 s to 2.8 s.</figcaption></figure>
 <p>The spelling work goes from about 6.0 seconds to 2.8, a little over twice as fast, with identical output and no new options to learn. Nobody's settings change: the check stays opt-in, exactly as it was, just cheaper to opt into.</p>
 <p>Who did what: a pylint maintainer filed the issue in 2018, quoting a report of the slowdown from a comment on astroid, pylint's sister project. We profiled it, proposed the change on the issue with numbers from an earlier run of the same benchmark (5.6 s of spelling work down to 2.6 s), and wrote it once a maintainer said yes. During review a maintainer pushed a commit of their own that made the filter tuple private (<code>_WORD_FILTERS</code>, as shown above) so it wouldn't become public API, and tidied an import in the test.</p>
-<h2>What to take away</h2>
+<h2 id="what-to-take-away">What to take away</h2>
 <p><strong>Measure the part you're changing, not the whole.</strong> "The run got 20% faster" and "the spelling work got twice as fast" describe the same change. Only the second tells you whether the fix worked. A baseline with the expensive part switched off is often the cheapest way to get that number.</p>
 <p><strong>Composition has a price per item.</strong> Seven small, tidy wrappers are good design until each one runs for every word in a code base. When a pipeline handles millions of items, count what each layer costs per item, including the invisible parts: objects created, exceptions raised, function calls.</p>
 <p><strong>Know what makes a rewrite equivalent before you write it.</strong> "These filters only skip, never split" is the whole proof. Find the one property that makes the shortcut correct, write it down, and write the test that would fail if it ever stops being true.</p>

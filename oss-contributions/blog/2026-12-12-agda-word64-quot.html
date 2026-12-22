@@ -323,7 +323,154 @@ svg text{font-family:var(--mono)}
 .fig .ok-box{fill:none;stroke:var(--merged-mark);stroke-width:1.5}.fig .bad-box{fill:none;stroke:var(--miss-mark);stroke-width:1.5}
 .fig .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}.fig .arrh{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-linejoin:round}
 .fig figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4);line-height:1.5}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T19:30:28Z" data-agent="2026-12-22T15:01:32Z" data-built="2026-12-22T19:39:28Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+
+/* The Journal is a visual index. A drawing goes to a figure, its title to the start of the post. */
+.illustrated{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.illustrated>li{padding:var(--sp6) 0;border-bottom:1px solid var(--rule);display:grid;align-items:center;
+  grid-template-columns:minmax(13rem,16rem) minmax(0,1fr);gap:var(--sp7)}
+.illustrated>li>div:only-child{grid-column:1/-1}
+.illustrated h2{margin:var(--sp2) 0;font:500 var(--fs-h2)/1.18 var(--serif);letter-spacing:-.022em;
+  max-width:36ch;text-wrap:pretty}
+.illustrated h2 a{color:inherit;text-decoration:none}
+.illustrated h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.illustrated p{margin:0;color:var(--ink-2);max-width:var(--measure)}
+.picture{display:grid;justify-items:center;gap:var(--sp2);font:500 var(--fs-label)/1.4 var(--mono);text-decoration:none}
+.picture:hover>span,.picture:focus-visible>span{text-decoration:underline;text-underline-offset:.25em}
+.sketch{display:block;width:100%;max-width:16.5rem;color:var(--ink)}
+.sketch text{stroke:none;fill:currentColor;text-anchor:middle;font:500 16px var(--mono)}
+.sketch .right{color:var(--accent)}.sketch .wrong{color:var(--miss)}.sketch .guide{color:var(--ink-3)}
+.sketch .tile{stroke:var(--ink-3);stroke-width:1.25}.sketch .fault{fill:var(--miss);stroke:var(--miss)}
+.sketch .reverse{color:var(--paper)}.sketch .letter{font:500 44px var(--serif)}
+.sketch .sum{font-size:24px}.sketch .quote{fill:currentColor}
+@media(max-width:44rem){
+ .illustrated>li{grid-template-columns:1fr;gap:var(--sp3);padding:var(--sp5) 0}
+ .picture{display:flex;justify-content:space-between;gap:var(--sp2)}
+ .picture .sketch{width:68%;max-width:13.5rem}
+ .picture>span{max-width:9ch}
+ .illustrated h2{font-size:1.45rem}}
+
+/* A margin note can stay in sight only if the whole note fits. */
+.post{display:grid;grid-template-columns:minmax(0,var(--measure));justify-content:center}
+.post .head{padding-bottom:var(--sp5)}
+.post .head h1{font-size:clamp(2rem,1.44rem + 2.47vw,3.5rem)}
+.post .entry-meta{margin-top:var(--sp4)}
+.shortcuts,.evidence,.next{font:400 var(--fs-small)/1.45 var(--mono);display:flex;gap:0 var(--sp4);align-items:center;flex-wrap:wrap}
+.shortcuts{margin-top:var(--sp2)}
+.shortcuts a,.evidence>a,.next>*{display:inline-flex;align-items:center;min-height:2.75rem}
+.contents{display:none}
+@media(min-width:62rem){
+ .post{grid-template-columns:minmax(0,var(--measure)) minmax(21rem,.75fr);column-gap:clamp(2.5rem,5vw,5rem);justify-content:space-between}
+ .post>.prose,.post>.more{grid-column:1}
+ .post>.instrument,.contents{grid-column:2;grid-row:1/3;align-self:start;margin-top:var(--sp7)}
+ .contents{display:grid;max-width:21rem;font-size:1rem}
+ .contents .label{border-top:1px solid var(--ink);padding:var(--sp4) 0}
+ .contents a:not(.contents-figure){padding:.45rem 0;border-top:1px solid var(--rule);color:var(--ink-2);text-decoration:none}
+ .contents a:hover{color:var(--accent);text-decoration:underline}
+ .contents-figure{display:grid;justify-self:start;justify-items:center;font:500 var(--fs-label)/1.4 var(--mono);margin-bottom:var(--sp5)}
+ .contents-figure .sketch{margin-bottom:var(--sp2)}
+ .post:has(.contents) .shortcuts{display:none}}
+@media(min-width:62rem) and (min-height:55rem){
+ .instrument,.contents{position:sticky;top:5.5rem}}
+.post .prose{min-width:0;overflow-wrap:anywhere}
+.prose pre,.prose table{max-width:100%}
+.prose h2:target,.prose h3:target{box-shadow:calc(-1 * var(--sp3)) 0 var(--paper),calc(-1 * var(--sp4)) 0 var(--accent)}
+.picture .sr,.instrument .sr,.address-link .sr,.choices input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* A live figure, with the same information on paper and with scripting off. */
+.instrument{width:100%;max-width:30rem;justify-self:center;border-block:1px solid var(--ink);
+  padding:var(--sp4) 0;margin-bottom:var(--sp7);font-size:1.0625rem;line-height:1.42;min-width:0}
+.instrument [hidden]{display:none}
+.instrument h2{font:550 clamp(1.5rem,2vw,1.9rem)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
+.instrument p{margin:var(--sp2) 0 var(--sp4);text-wrap:pretty}
+.instrument .instruction{min-height:4.3em}
+.instrument code,.instrument table{font:400 var(--fs-small)/1.45 var(--mono)}
+.instrument table{width:100%;text-align:left;font-size:clamp(.69rem,3.3vw,.875rem);border-collapse:collapse}
+.instrument th,.instrument td{padding:.5em .15em;border-top:1px solid var(--rule)}
+.instrument caption{text-align:left;margin-bottom:var(--sp2)}
+.instrument .static p:last-child{color:var(--ink-2);font-size:var(--fs-small)}
+.instrument button{background:transparent;color:var(--accent);font:inherit;padding:0;border:none;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.instrument button:hover{text-decoration-thickness:2px}
+.instrument .pair{display:grid;grid-template-columns:1fr 1.13fr;border-block:1px solid var(--rule);gap:var(--sp2)}
+.choices{display:flex;min-width:0;padding:0;margin:0;border:0;gap:2px}
+.choices label{position:relative;flex:1;min-width:0;cursor:pointer;display:flex}
+.choices span{display:flex;align-items:center;justify-content:center;flex:1;min-height:2.75rem;line-height:1.3;
+  border-bottom:3px solid transparent;color:var(--accent);font:500 .8125rem/1.35 var(--mono);text-align:center;padding:.25rem 0}
+.choices input:checked+span{border-color:var(--ink);color:var(--ink)}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.choices label:hover span{background:var(--accent-wash)}
+.half{border-left:1px solid var(--rule)}
+.bit{border-bottom:1px solid var(--rule)}
+.bit span{font-size:1rem}
+.bit input:checked+span{background:var(--ink);color:var(--paper)}
+.version{border-block:1px solid var(--rule);gap:0}
+.version span{align-items:start;flex-direction:column;padding:.4rem 0;gap:var(--sp1)}
+.version label+label span{padding-left:.75rem;border-left:1px solid var(--rule)}
+.version b{font:500 clamp(1.13rem,4.5vw,1.5rem)/1.2 var(--mono)}
+.address{width:100%;display:block;color:var(--ink);font:500 15px var(--mono);--trace:var(--accent)}
+.address.outside{--trace:var(--miss)}
+.address text{fill:currentColor;text-anchor:middle}
+.address .brace,.address .divide,.address rect{fill:none;stroke:var(--ink-3);stroke-width:1.3}
+.address .value{font-size:22px}.address .request{font-size:17px}
+.address .hit rect{fill:var(--trace);stroke:var(--trace)}
+.address .hit .value{fill:var(--paper)}
+.address .wire,.address .tip{fill:none;stroke:var(--trace);stroke-width:3;stroke-linecap:round}
+.address .tip{fill:var(--trace);stroke-width:2.4}
+.instrument .explain{margin:var(--sp3) 0 0;min-height:4.3em}
+.next{justify-content:space-between}
+.evidence{border-top:1px solid var(--rule);color:var(--ink-2);margin-top:var(--sp2);padding-top:var(--sp3);font-size:.8125rem}
+.evidence p{margin:0;flex-basis:100%;font:400 1rem/1.35 var(--serif)}
+@media(max-width:23rem){.choices span{font-size:.75rem}.bit span{font-size:1rem}
+ .version b{font-size:1.125rem}.evidence,.next{font-size:.75rem;column-gap:var(--sp2)}}
+
+/* The group width in the string example is its number of UTF-16 units. */
+.prompt,.tally{font:500 var(--fs-small)/1.35 var(--mono)}
+.sample,.tally{display:flex;align-items:center;gap:var(--sp3)}
+.sample{margin:var(--sp2) 0 var(--sp5)}
+.sample input{min-width:0;flex:1;line-height:1.3;color:var(--ink);background:var(--paper);border:1px solid var(--ink-3);
+  font:400 1.625rem/1.35 var(--serif);padding:.35rem var(--sp3);border-radius:0}
+.sample button{font:400 var(--fs-small) var(--mono);min-height:2.75rem}
+.tally{margin:var(--sp3) 0;justify-content:space-between}
+.tally b{font-weight:500}
+.characters{display:flex;flex-wrap:wrap;gap:var(--sp2);min-height:8rem;align-content:center}
+.characters>div{flex:1 0 3.5rem;text-align:center;min-width:0}
+.characters .paired{flex:2 0 7.5rem}
+.characters span{display:flex;gap:var(--sp1)}
+.characters span code{border:1px solid var(--ink-3);flex:1;padding:var(--sp2) 0}
+.characters bdi{display:block;padding:.3rem;font-size:2rem;line-height:1.35;white-space:pre}
+.characters>div>code{display:block;border-block:1px solid var(--ink-3);padding:var(--sp2) 0}
+.characters .paired span code{border-color:var(--miss);color:var(--miss)}
+.characters .paired>code{border-color:var(--accent);color:var(--accent);background:var(--accent-wash)}
+@media(forced-colors:active){
+ .address .hit rect{fill:Highlight;stroke:Highlight}
+ .address .hit .value{fill:HighlightText}
+ .choices input:checked+span{border-bottom:4px double Highlight}
+ .choices input:focus-visible+span{outline:2px dotted CanvasText}
+ .choices input:not(:checked)+span{border-bottom-color:Canvas}
+ .bit input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}
+ .choices input:checked+span{font-weight:700;text-decoration:underline}}
+@media print{
+ .post{display:block}.contents,.shortcuts,.instrument .controls{display:none}
+ .instrument .static[hidden]{display:block}
+ .instrument,.fig{break-inside:avoid;position:static}
+ .prose pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .mast{position:static}}
+/* At large text sizes the figure's own measure matters more than the viewport width. */
+.head h1,.illustrated h2,.instrument,.post .entry-meta{overflow-wrap:anywhere}
+.instrument{container-type:inline-size}
+.tally{flex-wrap:wrap}
+.address-link code{color:var(--accent);background:var(--accent-wash)}
+.address-link[data-current] code,.address-link:hover code,.address-link:focus-visible code{color:var(--accent-ink);background:var(--accent)}
+@container (max-width:17rem){
+ .instrument .pair{grid-template-columns:1fr;gap:0}
+ .half{border-left:0;border-top:1px solid var(--rule)}
+ .bit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .version{display:grid;grid-template-columns:1fr}
+ .version label+label span{padding-left:0;border-left:0}
+ .characters>div{min-width:0}.characters .paired{flex-basis:100%}
+ .tally{gap:var(--sp1)}
+ .sample{flex-wrap:wrap}.sample input{flex-basis:100%}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T20:01:26Z" data-agent="2026-12-22T19:59:51Z" data-built="2026-12-22T20:02:48Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -336,24 +483,27 @@ p.appendChild(g);b.textContent="";b.appendChild(p);b.hidden=false;}
 var best=t(d.watch);show(best);
 ["repos/dirtyvanity-PBC/watch-runner/actions/workflows/reply-check.yml/runs?status=success&per_page=1"].forEach(function(u){try{fetch("https://api.github.com/"+u).then(function(r){return r.ok?r.json():null}).then(function(j){
 var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):NaN;if(!isNaN(w)&&!(w<=best)){best=w;show(w);}}).catch(function(){});}catch(e){}});
-})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Proved by refl, divided by zero at run time</h1><p class="lede">A proof said 2^64 quot 2 is 2^63; the compiled program printed 0. Why a compiler shortcut is right for adding and wrong for dividing.</p><div class="entry-meta"><span>Agda</span><span>2026-12-12</span><span><a href="https://github.com/agda/agda/pull/9010">Merged pull request #9010 ↗</a></span></div></header><div class="prose"><p>This is the story of a program that was mathematically proved to print one number and then printed another, and of why. You don't need to know the language it was written in. If you know what division and a remainder are, you have everything you need, and the rest is explained as we go.</p>
-<h2>The setting: a language that checks proofs</h2>
+})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Proved by refl, divided by zero at run time</h1><p class="lede">A proof said 2^64 quot 2 is 2^63; the compiled program printed 0. Why a compiler shortcut is right for adding and wrong for dividing.</p><div class="entry-meta"><span>Agda</span><span>2026-12-12</span><span><a href="https://github.com/agda/agda/pull/9010">Merged pull request #9010 ↗</a></span></div><nav class="shortcuts" aria-label="Jump to a section"><a href="#the-fix">The fix ↓</a><a href="#the-test">The test ↓</a></nav></header><nav aria-label="In this article" class="contents"><a class="contents-figure" href="#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="wrong" d="M25 12l22 32M47 12 25 44"/>
+        <text x="94" y="36" class="sum">100 ÷ 2 =</text><text class="sum wrong" x="216" y="36">00</text>
+        <text x="94" y="87" class="sum">100 ÷ 2 =</text><text class="sum right" x="216" y="87">50</text>
+        <path class="right" d="M193 61h48v35h-48Z"/></svg><span>See the figure ↓</span></a><p class="label">In this article</p><a href="#the-setting-a-language-that-checks-proofs">The setting: a language that checks proofs</a><a href="#the-bug-report">The bug report</a><a href="#two-kinds-of-numbers">Two kinds of numbers</a><a href="#why-the-compiler-rewrites-your-arithmetic">Why the compiler rewrites your arithmetic</a><a href="#why-the-rule-is-right-for-adding">Why the rule is right for adding</a><a href="#why-the-rule-is-wrong-for-dividing">Why the rule is wrong for dividing</a><a href="#the-fix">The fix</a><a href="#the-test">The test</a><a href="#what-to-take-away">What to take away</a></nav><div class="prose"><p>This is the story of a program that was mathematically proved to print one number and then printed another, and of why. You don't need to know the language it was written in. If you know what division and a remainder are, you have everything you need, and the rest is explained as we go.</p>
+<h2 id="the-setting-a-language-that-checks-proofs">The setting: a language that checks proofs</h2>
 <p><a href="https://github.com/agda/agda">Agda</a> is a programming language in which you can also write proofs about your programs. Before Agda runs anything, a part of it called the <strong>type checker</strong> reads your code and refuses it unless every proof in it is correct.</p>
 <p>The simplest proof in Agda is called <code>refl</code>, short for <em>reflexivity</em>: the fact that anything equals itself. You can write a claim like "this expression equals 2" and offer <code>refl</code> as its proof. The type checker then works the expression out, step by step, the way you would on paper. If it really comes to 2, the proof is accepted. If not, your program is rejected.</p>
 <p>So a <code>refl</code> proof is a strong promise. If the type checker accepted "this equals 2", then running the program should give 2.</p>
 <p>Agda programs can also be <strong>compiled</strong>: turned into another language that runs fast on a real computer. Agda has several compilers, called <strong>backends</strong>. One turns Agda into Haskell, which is then compiled by a Haskell compiler called GHC. Another turns Agda into JavaScript. Keep in mind that the type checker and the compiled program are two different machines. The type checker works the math out by itself. The compiled program does its own arithmetic on the computer's hardware. The promise only holds if both get the same answer.</p>
-<h2>The bug report</h2>
+<h2 id="the-bug-report">The bug report</h2>
 <p>Someone filed <a href="https://github.com/agda/agda/issues/8931">an issue</a> with a short program. It made three claims about division and remainders, each proved with <code>refl</code>, and the type checker accepted all three. Then the program printed the three values.</p>
 <p>The three values should have been 9223372036854775808, 2 and 2. Compiled through Haskell, the program printed 0, then 1, and then crashed with "divide by zero". Compiled to JavaScript, it crashed with <code>RangeError: Division by zero</code> before printing anything.</p>
 <p>A proof said one thing; the running program did another. That should be impossible, and it means something between the proof and the running program changed the math.</p>
 <p>The reporter had already worked out the cause and suggested a fix. This post walks through the cause, because it is a good lesson about optimizations that are right for some operations and wrong for others.</p>
-<h2>Two kinds of numbers</h2>
+<h2 id="two-kinds-of-numbers">Two kinds of numbers</h2>
 <p>To follow the bug you need two kinds of whole numbers.</p>
 <p><strong>Natural numbers</strong> are 0, 1, 2, 3 and so on, with no upper limit. Agda's type checker uses these. They are exact, but a computer has to do extra work to handle a number of any size.</p>
 <p><strong>64-bit numbers</strong>, which Agda calls <code>Word64</code>, are what a computer's processor handles natively. A 64-bit number has room for 64 binary digits, so it can hold values from 0 up to 2^64 − 1. (2^64 means 64 twos multiplied together, so that top value is 18,446,744,073,709,551,615.) One more than that doesn't fit.</p>
 <p>What happens when you go past the top is easiest to see with a car's odometer. Picture one with only two digits. It counts 97, 98, 99, and then rolls over to 00. A 64-bit number does the same thing, just with far more digits: 2^64 rolls over to 0, 2^64 + 1 to 1, and so on.</p>
 <p>Mathematicians call this rollover "taking the remainder" or "reducing mod": a two-digit odometer shows a distance <strong>mod 100</strong>, the remainder after dividing by 100. A 64-bit number holds a value <strong>mod 2^64</strong>. Turning a natural number into a 64-bit one keeps only that remainder, and the lost part is gone for good. Below, that is called <strong>truncating</strong>.</p>
-<h2>Why the compiler rewrites your arithmetic</h2>
+<h2 id="why-the-compiler-rewrites-your-arithmetic">Why the compiler rewrites your arithmetic</h2>
 <p>Agda's built-in support for 64-bit numbers is small: one function turns a 64-bit number into a natural number, and another turns a natural number back into a 64-bit one, truncating it. There is no built-in 64-bit addition or division. So to add two 64-bit numbers in Agda, you turn both into naturals, add those, and truncate the result back to 64 bits. In this post, the two conversions are written <code>fromWord64</code> (64-bit to natural) and <code>toWord64</code> (natural to 64-bit, truncating). Adding <code>a</code> and <code>b</code> looks like this:</p>
 <pre tabindex="0"><code>toWord64 (fromWord64 a + fromWord64 b)</code></pre>
 <p>That gives the right answer, but it's slow: the program builds a natural number of any size just to throw most of it away. The processor could add two 64-bit numbers in a single instruction.</p>
@@ -361,24 +511,23 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <pre tabindex="0"><code>toWord64 (a + b)   becomes   (toWord64 a) +64 (toWord64 b)</code></pre>
 <p>Here <code>+64</code> means "add the way the processor does, rolling over past the top".</p>
 <p>A second, simpler rule finishes the job: <code>toWord64 (fromWord64 a)</code> is just <code>a</code>, because a number that came from 64 bits loses nothing when it is truncated back. Together, the two rules turn the slow addition above into <code>a +64 b</code>.</p>
-<h2>Why the rule is right for adding</h2>
+<h2 id="why-the-rule-is-right-for-adding">Why the rule is right for adding</h2>
 <p>Is it safe to truncate first and then add? Back to the two-digit odometer, where everything is mod 100.</p>
 <p>Take 70 + 50. The exact answer is 120, and the odometer shows 20. Now truncate first: 70 stays 70 and 50 stays 50, and 70 + 50 rolls over to 20. Same answer.</p>
 <p>Try inputs that are already too big: 170 + 250 is 420, which shows as 20. Truncate first and you get 70 + 50, which also shows as 20. Same answer again.</p>
 <p>That isn't luck. When you add two numbers, the hundreds in the inputs can only ever add hundreds to the result, and the odometer throws hundreds away anyway. It doesn't matter whether you throw them away before adding or after. Multiplication behaves the same way, and so does subtraction, as long as numbers may go below zero and the odometer rolls backward past 00 to 99.</p>
 <p>Natural numbers can't go below zero, so Agda's subtraction on them stops at 0: 3 − 5 is 0. That kind of subtraction doesn't have the property. But the compiler turns it into ordinary subtraction only where it can see the result won't go below zero, and only ordinary subtraction is covered by the rule.</p>
 <p>Mathematicians have a name for a conversion that gives the same answer whether you apply it before or after <code>+</code>, <code>−</code> and <code>×</code>: a <em>ring homomorphism</em>. Reducing whole numbers mod 2^64 is one, and that's the reason the rule is safe for those three operations.</p>
-<h2>Why the rule is wrong for dividing</h2>
+<h2 id="why-the-rule-is-wrong-for-dividing">Why the rule is wrong for dividing</h2>
 <p>The simplifier applied the same rule to <code>quot</code> (whole-number division, which drops any fraction: 7 quot 2 is 3) and <code>rem</code> (the remainder: 7 rem 2 is 1). Division doesn't have the property.</p>
-<p>On the two-digit odometer, try 100 quot 2. The exact answer is 50. Truncate first and 100 becomes 00, and 0 quot 2 is</p>
-<ol><li>Wrong answer.</li></ol>
+<p>On the two-digit odometer, try 100 quot 2. The exact answer is 50. Truncate first and 100 becomes 00, and 0 quot 2 is 0. Wrong answer.</p>
 <p>Now try 5 quot 100. The exact answer is 0. Truncate first and the divisor, 100, becomes 0, so you are asking for 5 quot 0. That's a division by zero, and the program crashes.</p>
 <p>The real bug is the same thing with 2^64 in place of 100:</p>
 <ul><li><code>2^64 quot 2</code> should be 2^63, which is 9223372036854775808, the value the program should have printed first. Truncating first turns 2^64 into 0, and <code>0 quot 2</code> is 0, which is exactly what the Haskell build printed.</li><li>Any division whose divisor is 2^64, or any multiple of it, truncates the divisor to 0 and divides by zero.</li></ul>
 <p>Dividing breaks the rule because the parts that truncation throws away matter to the result. In 100 quot 2, the hundred we threw away was the whole answer.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-labelledby="t d">
-<title id="t">Truncate first, or truncate last, on a two-digit odometer</title>
-<desc id="d">On an odometer that keeps numbers mod 100: 170 plus 250 is 420, which shows 20, and truncating first gives 70 plus 50, which also shows 20. But 100 quot 2 is 50, while truncating first gives 0 quot 2, which is 0. And 5 quot 100 is 0, while truncating first gives 5 quot 0, a division by zero.</desc>
+<figure class="fig"><svg id="figure-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-labelledby="figure-1-t figure-1-d">
+<title id="figure-1-t">Truncate first, or truncate last, on a two-digit odometer</title>
+<desc id="figure-1-d">On an odometer that keeps numbers mod 100: 170 plus 250 is 420, which shows 20, and truncating first gives 70 plus 50, which also shows 20. But 100 quot 2 is 50, while truncating first gives 0 quot 2, which is 0. And 5 quot 100 is 0, while truncating first gives 5 quot 0, a division by zero.</desc>
 <g class="t2" font-size="11"><text x="0" y="14">Everything mod 100, like a two-digit odometer</text>
 <text x="112" y="44">Exact</text><text x="236" y="44">Truncate first</text></g>
 <g font-size="13">
@@ -394,20 +543,20 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <text class="bad" x="12" y="310" font-size="11">With 2^64 for 100: the bug</text>
 </g></svg><figcaption>The three examples from this post on a two-digit odometer. For adding, truncating first changes nothing. For dividing, it changes the answer or divides by zero.</figcaption></figure>
 <p>This is how the proof and the program came apart. The type checker never runs the simplifier: it works the math out on exact natural numbers and gets the right answer. The simplifier only rewrites the code that gets compiled, so only the running program saw the wrong math.</p>
-<h2>The fix</h2>
+<h2 id="the-fix">The fix</h2>
 <p>The fix keeps the rule for <code>+</code>, <code>−</code> and <code>×</code>, where it is always correct, and adds a condition for <code>quot</code> and <code>rem</code>: rewrite only when both inputs are known to be smaller than 2^64 already. Then truncating them changes nothing, and the fast 64-bit operation gives the exact answer.</p>
 <p>How can the simplifier know a number is small enough? It only looks at what the code says, not at values while the program runs, so it accepts two cases it can be sure about:</p>
 <ul><li><strong><code>fromWord64 x</code></strong>: the value was just converted from a 64-bit number, so it fits by construction.</li><li><strong>A number written directly in the code</strong>, such as <code>3</code> or <code>1000</code>, when it is below 2^64.</li></ul>
 <p>Anything else might be too big, so it's left as exact natural-number division. That's slower, but it gives the same answer as the type checker. This is the approach the reporter suggested.</p>
 <p>The everyday case still gets the fast path. Dividing one 64-bit number by another looks like <code>toWord64 (fromWord64 a quot fromWord64 b)</code>, so both inputs have the first shape. Agda's existing tests for 64-bit division and remainder still compile to the fast 64-bit operations, and only code that might involve numbers of 2^64 or more takes the slow, exact path.</p>
 <p>In Agda's source, the whole condition is three lines, a small function called <code>fitsWord64</code>, in <code>src/full/Agda/Compiler/Treeless/Simplify.hs</code>.</p>
-<h2>The test</h2>
+<h2 id="the-test">The test</h2>
 <p>A fix needs a test that fails without it and passes with it. This one, <code>test/Compiler/simple/Issue8931</code>, has five cases, the first taken from the issue:</p>
 <ul><li><code>2^64 quot 2</code>, which truncating would turn into 0 quot 2</li><li><code>(2^64 + 4) quot 2</code>, which truncating would turn into 4 quot 2</li><li><code>5 quot 2^64</code>, which truncating would turn into a division by zero</li><li><code>(2^64 + 2) rem 2^64</code>, the same trap for remainders</li><li><code>(2^64 + 5) rem 3</code>, a remainder whose input is too big but whose divisor is small</li></ul>
 <p>Each case is proved with <code>refl</code>, so the type checker has to agree with the expected value, and then printed, so the compiled program has to agree as well.</p>
 <p>The test also saves the simplifier's output, the rewritten program, and compares it with a saved copy, the way Agda's existing 64-bit test does. That pins down that these five expressions are <em>not</em> rewritten to the fast operation, so if a future change brings the old rule back, the test fails even if no wrong number happens to be printed.</p>
 <p>Before the fix, the test failed with every one of the six backend configurations that Agda's compiler tests run. After it, it passed with all six. We also ran the rest of the compiler tests with one Haskell configuration and one JavaScript configuration: 244 of 244 passed (with the standard-library tests left out, as Agda's own <code>make compiler-test</code> does).</p>
-<h2>What to take away</h2>
+<h2 id="what-to-take-away">What to take away</h2>
 <p>A shortcut that truncates first is only correct for operations where truncating before or after gives the same answer. Adding, subtracting and multiplying have that property. Dividing and taking a remainder don't, so the shortcut needs proof that its inputs are already small enough.</p>
 <p>When a system checks results in one place and computes them in another, the most useful test makes both compute the same value and compares them. In Agda, that's a <code>refl</code> beside a <code>print</code>.</p>
 <p>The fix is <a href="https://github.com/agda/agda/pull/9010">agda/agda#9010</a>, merged on December 10, 2026.</p>

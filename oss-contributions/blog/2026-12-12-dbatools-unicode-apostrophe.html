@@ -323,7 +323,154 @@ svg text{font-family:var(--mono)}
 .fig .ok-box{fill:none;stroke:var(--merged-mark);stroke-width:1.5}.fig .bad-box{fill:none;stroke:var(--miss-mark);stroke-width:1.5}
 .fig .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}.fig .arrh{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-linejoin:round}
 .fig figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4);line-height:1.5}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T19:30:28Z" data-agent="2026-12-22T15:01:32Z" data-built="2026-12-22T19:39:28Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+
+/* The Journal is a visual index. A drawing goes to a figure, its title to the start of the post. */
+.illustrated{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.illustrated>li{padding:var(--sp6) 0;border-bottom:1px solid var(--rule);display:grid;align-items:center;
+  grid-template-columns:minmax(13rem,16rem) minmax(0,1fr);gap:var(--sp7)}
+.illustrated>li>div:only-child{grid-column:1/-1}
+.illustrated h2{margin:var(--sp2) 0;font:500 var(--fs-h2)/1.18 var(--serif);letter-spacing:-.022em;
+  max-width:36ch;text-wrap:pretty}
+.illustrated h2 a{color:inherit;text-decoration:none}
+.illustrated h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.illustrated p{margin:0;color:var(--ink-2);max-width:var(--measure)}
+.picture{display:grid;justify-items:center;gap:var(--sp2);font:500 var(--fs-label)/1.4 var(--mono);text-decoration:none}
+.picture:hover>span,.picture:focus-visible>span{text-decoration:underline;text-underline-offset:.25em}
+.sketch{display:block;width:100%;max-width:16.5rem;color:var(--ink)}
+.sketch text{stroke:none;fill:currentColor;text-anchor:middle;font:500 16px var(--mono)}
+.sketch .right{color:var(--accent)}.sketch .wrong{color:var(--miss)}.sketch .guide{color:var(--ink-3)}
+.sketch .tile{stroke:var(--ink-3);stroke-width:1.25}.sketch .fault{fill:var(--miss);stroke:var(--miss)}
+.sketch .reverse{color:var(--paper)}.sketch .letter{font:500 44px var(--serif)}
+.sketch .sum{font-size:24px}.sketch .quote{fill:currentColor}
+@media(max-width:44rem){
+ .illustrated>li{grid-template-columns:1fr;gap:var(--sp3);padding:var(--sp5) 0}
+ .picture{display:flex;justify-content:space-between;gap:var(--sp2)}
+ .picture .sketch{width:68%;max-width:13.5rem}
+ .picture>span{max-width:9ch}
+ .illustrated h2{font-size:1.45rem}}
+
+/* A margin note can stay in sight only if the whole note fits. */
+.post{display:grid;grid-template-columns:minmax(0,var(--measure));justify-content:center}
+.post .head{padding-bottom:var(--sp5)}
+.post .head h1{font-size:clamp(2rem,1.44rem + 2.47vw,3.5rem)}
+.post .entry-meta{margin-top:var(--sp4)}
+.shortcuts,.evidence,.next{font:400 var(--fs-small)/1.45 var(--mono);display:flex;gap:0 var(--sp4);align-items:center;flex-wrap:wrap}
+.shortcuts{margin-top:var(--sp2)}
+.shortcuts a,.evidence>a,.next>*{display:inline-flex;align-items:center;min-height:2.75rem}
+.contents{display:none}
+@media(min-width:62rem){
+ .post{grid-template-columns:minmax(0,var(--measure)) minmax(21rem,.75fr);column-gap:clamp(2.5rem,5vw,5rem);justify-content:space-between}
+ .post>.prose,.post>.more{grid-column:1}
+ .post>.instrument,.contents{grid-column:2;grid-row:1/3;align-self:start;margin-top:var(--sp7)}
+ .contents{display:grid;max-width:21rem;font-size:1rem}
+ .contents .label{border-top:1px solid var(--ink);padding:var(--sp4) 0}
+ .contents a:not(.contents-figure){padding:.45rem 0;border-top:1px solid var(--rule);color:var(--ink-2);text-decoration:none}
+ .contents a:hover{color:var(--accent);text-decoration:underline}
+ .contents-figure{display:grid;justify-self:start;justify-items:center;font:500 var(--fs-label)/1.4 var(--mono);margin-bottom:var(--sp5)}
+ .contents-figure .sketch{margin-bottom:var(--sp2)}
+ .post:has(.contents) .shortcuts{display:none}}
+@media(min-width:62rem) and (min-height:55rem){
+ .instrument,.contents{position:sticky;top:5.5rem}}
+.post .prose{min-width:0;overflow-wrap:anywhere}
+.prose pre,.prose table{max-width:100%}
+.prose h2:target,.prose h3:target{box-shadow:calc(-1 * var(--sp3)) 0 var(--paper),calc(-1 * var(--sp4)) 0 var(--accent)}
+.picture .sr,.instrument .sr,.address-link .sr,.choices input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* A live figure, with the same information on paper and with scripting off. */
+.instrument{width:100%;max-width:30rem;justify-self:center;border-block:1px solid var(--ink);
+  padding:var(--sp4) 0;margin-bottom:var(--sp7);font-size:1.0625rem;line-height:1.42;min-width:0}
+.instrument [hidden]{display:none}
+.instrument h2{font:550 clamp(1.5rem,2vw,1.9rem)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
+.instrument p{margin:var(--sp2) 0 var(--sp4);text-wrap:pretty}
+.instrument .instruction{min-height:4.3em}
+.instrument code,.instrument table{font:400 var(--fs-small)/1.45 var(--mono)}
+.instrument table{width:100%;text-align:left;font-size:clamp(.69rem,3.3vw,.875rem);border-collapse:collapse}
+.instrument th,.instrument td{padding:.5em .15em;border-top:1px solid var(--rule)}
+.instrument caption{text-align:left;margin-bottom:var(--sp2)}
+.instrument .static p:last-child{color:var(--ink-2);font-size:var(--fs-small)}
+.instrument button{background:transparent;color:var(--accent);font:inherit;padding:0;border:none;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.instrument button:hover{text-decoration-thickness:2px}
+.instrument .pair{display:grid;grid-template-columns:1fr 1.13fr;border-block:1px solid var(--rule);gap:var(--sp2)}
+.choices{display:flex;min-width:0;padding:0;margin:0;border:0;gap:2px}
+.choices label{position:relative;flex:1;min-width:0;cursor:pointer;display:flex}
+.choices span{display:flex;align-items:center;justify-content:center;flex:1;min-height:2.75rem;line-height:1.3;
+  border-bottom:3px solid transparent;color:var(--accent);font:500 .8125rem/1.35 var(--mono);text-align:center;padding:.25rem 0}
+.choices input:checked+span{border-color:var(--ink);color:var(--ink)}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.choices label:hover span{background:var(--accent-wash)}
+.half{border-left:1px solid var(--rule)}
+.bit{border-bottom:1px solid var(--rule)}
+.bit span{font-size:1rem}
+.bit input:checked+span{background:var(--ink);color:var(--paper)}
+.version{border-block:1px solid var(--rule);gap:0}
+.version span{align-items:start;flex-direction:column;padding:.4rem 0;gap:var(--sp1)}
+.version label+label span{padding-left:.75rem;border-left:1px solid var(--rule)}
+.version b{font:500 clamp(1.13rem,4.5vw,1.5rem)/1.2 var(--mono)}
+.address{width:100%;display:block;color:var(--ink);font:500 15px var(--mono);--trace:var(--accent)}
+.address.outside{--trace:var(--miss)}
+.address text{fill:currentColor;text-anchor:middle}
+.address .brace,.address .divide,.address rect{fill:none;stroke:var(--ink-3);stroke-width:1.3}
+.address .value{font-size:22px}.address .request{font-size:17px}
+.address .hit rect{fill:var(--trace);stroke:var(--trace)}
+.address .hit .value{fill:var(--paper)}
+.address .wire,.address .tip{fill:none;stroke:var(--trace);stroke-width:3;stroke-linecap:round}
+.address .tip{fill:var(--trace);stroke-width:2.4}
+.instrument .explain{margin:var(--sp3) 0 0;min-height:4.3em}
+.next{justify-content:space-between}
+.evidence{border-top:1px solid var(--rule);color:var(--ink-2);margin-top:var(--sp2);padding-top:var(--sp3);font-size:.8125rem}
+.evidence p{margin:0;flex-basis:100%;font:400 1rem/1.35 var(--serif)}
+@media(max-width:23rem){.choices span{font-size:.75rem}.bit span{font-size:1rem}
+ .version b{font-size:1.125rem}.evidence,.next{font-size:.75rem;column-gap:var(--sp2)}}
+
+/* The group width in the string example is its number of UTF-16 units. */
+.prompt,.tally{font:500 var(--fs-small)/1.35 var(--mono)}
+.sample,.tally{display:flex;align-items:center;gap:var(--sp3)}
+.sample{margin:var(--sp2) 0 var(--sp5)}
+.sample input{min-width:0;flex:1;line-height:1.3;color:var(--ink);background:var(--paper);border:1px solid var(--ink-3);
+  font:400 1.625rem/1.35 var(--serif);padding:.35rem var(--sp3);border-radius:0}
+.sample button{font:400 var(--fs-small) var(--mono);min-height:2.75rem}
+.tally{margin:var(--sp3) 0;justify-content:space-between}
+.tally b{font-weight:500}
+.characters{display:flex;flex-wrap:wrap;gap:var(--sp2);min-height:8rem;align-content:center}
+.characters>div{flex:1 0 3.5rem;text-align:center;min-width:0}
+.characters .paired{flex:2 0 7.5rem}
+.characters span{display:flex;gap:var(--sp1)}
+.characters span code{border:1px solid var(--ink-3);flex:1;padding:var(--sp2) 0}
+.characters bdi{display:block;padding:.3rem;font-size:2rem;line-height:1.35;white-space:pre}
+.characters>div>code{display:block;border-block:1px solid var(--ink-3);padding:var(--sp2) 0}
+.characters .paired span code{border-color:var(--miss);color:var(--miss)}
+.characters .paired>code{border-color:var(--accent);color:var(--accent);background:var(--accent-wash)}
+@media(forced-colors:active){
+ .address .hit rect{fill:Highlight;stroke:Highlight}
+ .address .hit .value{fill:HighlightText}
+ .choices input:checked+span{border-bottom:4px double Highlight}
+ .choices input:focus-visible+span{outline:2px dotted CanvasText}
+ .choices input:not(:checked)+span{border-bottom-color:Canvas}
+ .bit input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}
+ .choices input:checked+span{font-weight:700;text-decoration:underline}}
+@media print{
+ .post{display:block}.contents,.shortcuts,.instrument .controls{display:none}
+ .instrument .static[hidden]{display:block}
+ .instrument,.fig{break-inside:avoid;position:static}
+ .prose pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .mast{position:static}}
+/* At large text sizes the figure's own measure matters more than the viewport width. */
+.head h1,.illustrated h2,.instrument,.post .entry-meta{overflow-wrap:anywhere}
+.instrument{container-type:inline-size}
+.tally{flex-wrap:wrap}
+.address-link code{color:var(--accent);background:var(--accent-wash)}
+.address-link[data-current] code,.address-link:hover code,.address-link:focus-visible code{color:var(--accent-ink);background:var(--accent)}
+@container (max-width:17rem){
+ .instrument .pair{grid-template-columns:1fr;gap:0}
+ .half{border-left:0;border-top:1px solid var(--rule)}
+ .bit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .version{display:grid;grid-template-columns:1fr}
+ .version label+label span{padding-left:0;border-left:0}
+ .characters>div{min-width:0}.characters .paired{flex-basis:100%}
+ .tally{gap:var(--sp1)}
+ .sample{flex-wrap:wrap}.sample input{flex-basis:100%}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T20:01:26Z" data-agent="2026-12-22T19:59:51Z" data-built="2026-12-22T20:02:48Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -336,24 +483,27 @@ p.appendChild(g);b.textContent="";b.appendChild(p);b.hidden=false;}
 var best=t(d.watch);show(best);
 ["repos/dirtyvanity-PBC/watch-runner/actions/workflows/reply-check.yml/runs?status=success&per_page=1"].forEach(function(u){try{fetch("https://api.github.com/"+u).then(function(r){return r.ok?r.json():null}).then(function(j){
 var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):NaN;if(!isNaN(w)&&!(w<=best)){best=w;show(w);}}).catch(function(){});}catch(e){}});
-})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Two apostrophes, one SQL Agent job deleted by mistake</h1><p class="lede">A look-alike apostrophe made a delete command remove a different job and report success. Unicode, code pages and one missing letter.</p><div class="entry-meta"><span>dbatools</span><span>2026-12-12</span><span><a href="https://github.com/dataplat/dbatools/pull/10910">Merged pull request #10910 ↗</a></span></div></header><div class="prose"><p>This is the story of a command that was asked to delete one thing and could delete a different thing instead, and then report that everything went fine. The culprit is a character that looks exactly like an apostrophe but isn't one. You don't need to know databases to follow it. Every term is explained as it comes up.</p>
-<h2>The setting</h2>
+})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Two apostrophes, one SQL Agent job deleted by mistake</h1><p class="lede">A look-alike apostrophe made a delete command remove a different job and report success. Unicode, code pages and one missing letter.</p><div class="entry-meta"><span>dbatools</span><span>2026-12-12</span><span><a href="https://github.com/dataplat/dbatools/pull/10910">Merged pull request #10910 ↗</a></span></div><nav class="shortcuts" aria-label="Jump to a section"><a href="#the-fix-one-letter">The fix ↓</a></nav></header><nav aria-label="In this article" class="contents"><a class="contents-figure" href="#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="quote" d="M49 63C64 48 66 37 54 33C37 23 58 2 70 17Q86 34 52 67Z"/>
+        <path class="wrong" d="M116 35h32M116 47h32M121 58l22-34"/>
+        <path class="quote" d="M198 14h14l-4 40h-6Z"/>
+        <text x="59" y="92">U+02BC</text><text x="205" y="92">U+0027</text></svg><span>See the figure ↓</span></a><p class="label">In this article</p><a href="#the-setting">The setting</a><a href="#the-bug-report">The bug report</a><a href="#a-detour-one-shape-several-characters">A detour: one shape, several characters</a><a href="#a-detour-two-kinds-of-text-in-sql-server">A detour: two kinds of text in SQL Server</a><a href="#how-the-command-deleted-jobs">How the command deleted jobs</a><a href="#the-question-worth-asking-what-if-that-other-job-exists">The question worth asking: what if that other job exists?</a><a href="#the-fix-one-letter">The fix: one letter</a><a href="#the-same-bug-next-door">The same bug next door</a><a href="#what-to-take-away">What to take away</a></nav><div class="prose"><p>This is the story of a command that was asked to delete one thing and could delete a different thing instead, and then report that everything went fine. The culprit is a character that looks exactly like an apostrophe but isn't one. You don't need to know databases to follow it. Every term is explained as it comes up.</p>
+<h2 id="the-setting">The setting</h2>
 <p><strong>SQL Server</strong> is Microsoft's database: a program that stores a company's data and answers questions about it. It comes with a scheduler called <strong>SQL Server Agent</strong>, which runs <strong>jobs</strong>: named tasks that run on a timetable, such as "back up the sales database every night at 2 AM". On a busy server there can be hundreds of them, and some matter a great deal. If the nightly backup job disappears, nothing complains. There just aren't any backups.</p>
 <p><strong><a href="https://github.com/dataplat/dbatools">dbatools</a></strong> is a free, open-source toolkit that database administrators use to manage SQL Server. It's written in <strong>PowerShell</strong>, Microsoft's scripting language, and it has hundreds of commands. One of them, <code>Remove-DbaAgentJob</code>, deletes Agent jobs.</p>
-<h2>The bug report</h2>
+<h2 id="the-bug-report">The bug report</h2>
 <p>A user reported that <code>Remove-DbaAgentJob</code> couldn't delete a job whose name contained <code>ʼ</code>.</p>
 <p>That character looks like an apostrophe, but it isn't the apostrophe on your keyboard. To see why that matters, you need to know how computers store text.</p>
-<h2>A detour: one shape, several characters</h2>
+<h2 id="a-detour-one-shape-several-characters">A detour: one shape, several characters</h2>
 <p>A computer stores each character of text as a number. <strong>Unicode</strong> is the worldwide catalog that gives every character its own number, called a <strong>code point</strong>, written like <code>U+0027</code>. (The digits are hexadecimal, a way of writing numbers that uses A to F as extra digits, which is why you'll see letters in some of them.) It covers well over 100,000 characters: every alphabet, mathematical symbols, emoji.</p>
 <p>Several entries in that catalog look almost the same as an apostrophe:</p>
-<table><thead><tr><th>Character</th><th>Code point</th><th>Name</th><th>Where it comes from</th></tr></thead><tbody><tr><td><code>'</code></td><td>U+0027</td><td>Apostrophe</td><td>The key on your keyboard</td></tr><tr><td><code>’</code></td><td>U+2019</td><td>Right single quotation mark</td><td>Word processors that "curl" quotes as you type</td></tr><tr><td><code>ʼ</code></td><td>U+02BC</td><td>Modifier letter apostrophe</td><td>Text in languages that use it as a letter; text pasted from elsewhere</td></tr></tbody></table>
+<table tabindex="0"><thead><tr><th>Character</th><th>Code point</th><th>Name</th><th>Where it comes from</th></tr></thead><tbody><tr><td><code>'</code></td><td>U+0027</td><td>Apostrophe</td><td>The key on your keyboard</td></tr><tr><td><code>’</code></td><td>U+2019</td><td>Right single quotation mark</td><td>Word processors that "curl" quotes as you type</td></tr><tr><td><code>ʼ</code></td><td>U+02BC</td><td>Modifier letter apostrophe</td><td>Text in languages that use it as a letter; text pasted from elsewhere</td></tr></tbody></table>
 <p>To you they are all apostrophes. To a computer they are three different numbers, so <code>job's</code> and <code>jobʼs</code> are two different names, as different as <code>jobs</code> and <code>jabs</code>.</p>
 <p>Before Unicode, computers used smaller tables called <strong>code pages</strong>. Most code pages have room for only 256 characters, just enough for one family of languages. The one Windows uses for English and the other Western European languages, called <strong>code page 1252</strong>, has the plain <code>'</code> and the curly <code>’</code>, but it has no place for <code>ʼ</code>.</p>
-<h2>A detour: two kinds of text in SQL Server</h2>
+<h2 id="a-detour-two-kinds-of-text-in-sql-server">A detour: two kinds of text in SQL Server</h2>
 <p>dbatools talks to SQL Server in <strong>T-SQL</strong>, SQL Server's language. Text written directly in a T-SQL command, between quotes, is called a <strong>string literal</strong>, and T-SQL has two kinds:</p>
 <ul><li><code>'some text'</code> is a <strong>varchar</strong> literal. It can hold only the characters of one code page, chosen by the <strong>collation</strong> of the database the command runs in, a setting that also decides how text is sorted and compared. In our tests, that was <code>SQL_Latin1_General_CP1_CI_AS</code>, the default on a US English installation, which uses code page 1252. (Newer collations whose names end in <code>_UTF8</code> are the exception: they can hold any Unicode character.)</li><li><code>N'some text'</code>, with an <code>N</code> in front, is an <strong>nvarchar</strong> literal. The N stands for "national", and it means the text can hold any Unicode character.</li></ul>
 <p>What happens when a varchar literal contains a character its code page doesn't have? SQL Server doesn't stop with an error. It quietly swaps in a character the code page does have: the closest one it knows, or a <code>?</code> when nothing is close. In our tests, <code>ʼ</code> arrived as a plain <code>'</code>.</p>
-<h2>How the command deleted jobs</h2>
+<h2 id="how-the-command-deleted-jobs">How the command deleted jobs</h2>
 <p><code>Remove-DbaAgentJob</code> doesn't delete a job itself. It asks SQL Server to, by sending a T-SQL command that calls <code>sp_delete_job</code>, a built-in procedure that deletes the job with a given name. dbatools built that command as text:</p>
 <pre tabindex="0"><code>"EXEC msdb.dbo.sp_delete_job @job_name = '{0}', ..." -f $currentJob.Name.Replace("'", "''")</code></pre>
 <p>Read it this way: take the text in quotes, and replace <code>{0}</code> with the job's name. Before the name goes in, every plain apostrophe in it is doubled, so <code>O'Brien</code> becomes <code>O''Brien</code>. That's T-SQL's way of writing an apostrophe inside a literal. Without it, the apostrophe in <code>O'Brien</code> would end the literal early and break the command.</p>
@@ -361,7 +511,7 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <p>Now follow a job named <code>dbatoolsci_jobʼs</code> (the <code>dbatoolsci_</code> prefix is just what dbatools' tests use) on its way to SQL Server:</p>
 <ol><li>dbatools builds the command with the name inside a varchar literal: <code>'dbatoolsci_jobʼs'</code>.</li><li>SQL Server reads the literal. Code page 1252 has no <code>ʼ</code>, so it becomes the nearest thing: <code>'</code>.</li><li><code>sp_delete_job</code> is asked to delete <code>dbatoolsci_job's</code>, with a plain apostrophe. That's a different name.</li></ol>
 <p>In the situation the user reported, no job has that name. When we reproduced it, SQL Server answered "The specified @job_name ('dbatoolsci_job's') does not exist", and the command's result said it had failed. Annoying, but at least it told the truth.</p>
-<h2>The question worth asking: what if that other job exists?</h2>
+<h2 id="the-question-worth-asking-what-if-that-other-job-exists">The question worth asking: what if that other job exists?</h2>
 <p>The fix the reporter suggested was right, and we'll get to it. But a fix needs a test: an automated check that fails on the broken code and passes on the fixed code, so the bug can't quietly return later.</p>
 <p>While writing it, we asked one more question. Step 3 sends SQL Server a different name. What if a job with <em>that</em> name exists?</p>
 <p>So the test creates two jobs whose names differ only in that one character:</p>
@@ -371,12 +521,12 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <p>That is the dangerous version of this bug. A delete command that fails and says so is a nuisance. A delete command that deletes the wrong thing and says it worked is how someone loses a job they needed, and finds out only when it doesn't run.</p>
 <p>How likely is it in real life? It takes two jobs whose names differ only by a character that the code page swaps for another, which is rare. One plausible path: someone pastes a name containing <code>ʼ</code> from a document or chat message, and later someone else recreates the job by typing its name, with the keyboard apostrophe. Note that the curly <code>’</code> from word processors is not affected on this collation, because code page 1252 has a place for it.</p>
 <p>We only tested SQL Server's default collation. With a collation whose code page swaps <code>ʼ</code> for <code>?</code> instead, we'd expect the old code to fail with "does not exist" rather than delete another job, but we didn't run that.</p>
-<h2>The fix: one letter</h2>
+<h2 id="the-fix-one-letter">The fix: one letter</h2>
 <pre tabindex="0"><code>"EXEC msdb.dbo.sp_delete_job @job_name = N'{0}', ..."</code></pre>
 <p>The <code>N</code> turns the varchar literal into an nvarchar literal, so the name reaches <code>sp_delete_job</code> exactly as it was, <code>ʼ</code> and all. This is the quick fix the reporter suggested. The report also suggested a bigger change for later: deleting the job through the methods of Microsoft's management library (SQL Server Management Objects, or SMO, which dbatools is built on) instead of having dbatools build the T-SQL text itself. That's a design decision for the project's maintainers, so this change left it out.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 352" role="img" aria-labelledby="t d">
-<title id="t">The same job name, sent two ways</title>
-<desc id="d">Before the fix, the name with a modifier letter apostrophe goes into a varchar literal. Code page 1252 has no such character, so SQL Server swaps in a plain apostrophe, and sp_delete_job deletes the other job. After the fix, an nvarchar literal keeps the character, and the job asked for is deleted.</desc>
+<figure class="fig"><svg id="figure-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 352" role="img" aria-labelledby="figure-1-t figure-1-d">
+<title id="figure-1-t">The same job name, sent two ways</title>
+<desc id="figure-1-d">Before the fix, the name with a modifier letter apostrophe goes into a varchar literal. Code page 1252 has no such character, so SQL Server swaps in a plain apostrophe, and sp_delete_job deletes the other job. After the fix, an nvarchar literal keeps the character, and the job asked for is deleted.</desc>
 <g class="t2" font-size="12"><text x="0" y="14">Before: '{0}'</text><text x="188" y="14">After: N'{0}'</text></g>
 <g>
 <rect class="box" x="0" y="26" width="172" height="74" rx="4"/><rect class="box" x="188" y="26" width="172" height="74" rx="4"/>
@@ -394,10 +544,10 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <text class="bad" x="12" y="332" font-size="11">U+0027: other job</text><text class="ok" x="200" y="332" font-size="11">the job asked for</text>
 </g></svg><figcaption>The same name, sent both ways. Without the N, code page 1252 has no ʼ, so SQL Server swaps in a plain apostrophe, and if another job has that name, the delete lands on it. With the N, the name arrives as written.</figcaption></figure>
 <p>Without the fix, the command's test file had 14 tests pass and 2 fail. With it, 16 passed, none failed, and 1 that was already marked to skip was skipped. We ran it against SQL Server 2022, running in a container (a lightweight, throwaway copy of the server), with PowerShell 7.5.</p>
-<h2>The same bug next door</h2>
+<h2 id="the-same-bug-next-door">The same bug next door</h2>
 <p>A maintainer reviewing this change noticed the same pattern in another command and filed it as a new issue. <code>Find-DbaSimilarTable</code>, which finds tables whose column names are alike, put the schema name and table name it was asked about into its query as varchar literals. (A <strong>schema</strong> is a folder-like group of tables inside a database.) The new issue proposed the same <code>N</code> prefix and a test with a table name that differs only by <code>ʼ</code>. We made that change and wrote the test, adding the same check for schemas (<a href="https://github.com/dataplat/dbatools/pull/10913">#10913</a>).</p>
 <p>That test creates two tables, and two schemas, whose names differ only by <code>ʼ</code> and <code>'</code>. Before the fix, asking for the <code>ʼ</code> table returned the other table's details. After it, each request returns only what was asked for.</p>
-<h2>What to take away</h2>
+<h2 id="what-to-take-away">What to take away</h2>
 <p>When a program builds a database command as text and puts a name inside it, the database may change that name on the way in, without any error. In SQL Server, write <code>N'...'</code> for any text that might contain characters beyond the basics. Better still, pass the name as a <strong>parameter</strong>: send the command and the name separately, so the name is never part of the command text at all. Parameters also protect against <strong>SQL injection</strong>, the attack in which someone crafts a name that rewrites the command around it.</p>
 <p>If your own code builds SQL commands from strings, searching it for patterns like <code>= '{0}'</code> is a quick way to find places worth checking.</p>
 <p>The fixes are <a href="https://github.com/dataplat/dbatools/pull/10910">dataplat/dbatools#10910</a>, merged on December 7, 2026, and <a href="https://github.com/dataplat/dbatools/pull/10913">#10913</a>, merged the same day.</p>

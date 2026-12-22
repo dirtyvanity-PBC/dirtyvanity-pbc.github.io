@@ -323,7 +323,154 @@ svg text{font-family:var(--mono)}
 .fig .ok-box{fill:none;stroke:var(--merged-mark);stroke-width:1.5}.fig .bad-box{fill:none;stroke:var(--miss-mark);stroke-width:1.5}
 .fig .arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}.fig .arrh{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-linejoin:round}
 .fig figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4);line-height:1.5}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T19:30:28Z" data-agent="2026-12-22T15:01:32Z" data-built="2026-12-22T19:39:28Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+
+/* The Journal is a visual index. A drawing goes to a figure, its title to the start of the post. */
+.illustrated{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.illustrated>li{padding:var(--sp6) 0;border-bottom:1px solid var(--rule);display:grid;align-items:center;
+  grid-template-columns:minmax(13rem,16rem) minmax(0,1fr);gap:var(--sp7)}
+.illustrated>li>div:only-child{grid-column:1/-1}
+.illustrated h2{margin:var(--sp2) 0;font:500 var(--fs-h2)/1.18 var(--serif);letter-spacing:-.022em;
+  max-width:36ch;text-wrap:pretty}
+.illustrated h2 a{color:inherit;text-decoration:none}
+.illustrated h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.illustrated p{margin:0;color:var(--ink-2);max-width:var(--measure)}
+.picture{display:grid;justify-items:center;gap:var(--sp2);font:500 var(--fs-label)/1.4 var(--mono);text-decoration:none}
+.picture:hover>span,.picture:focus-visible>span{text-decoration:underline;text-underline-offset:.25em}
+.sketch{display:block;width:100%;max-width:16.5rem;color:var(--ink)}
+.sketch text{stroke:none;fill:currentColor;text-anchor:middle;font:500 16px var(--mono)}
+.sketch .right{color:var(--accent)}.sketch .wrong{color:var(--miss)}.sketch .guide{color:var(--ink-3)}
+.sketch .tile{stroke:var(--ink-3);stroke-width:1.25}.sketch .fault{fill:var(--miss);stroke:var(--miss)}
+.sketch .reverse{color:var(--paper)}.sketch .letter{font:500 44px var(--serif)}
+.sketch .sum{font-size:24px}.sketch .quote{fill:currentColor}
+@media(max-width:44rem){
+ .illustrated>li{grid-template-columns:1fr;gap:var(--sp3);padding:var(--sp5) 0}
+ .picture{display:flex;justify-content:space-between;gap:var(--sp2)}
+ .picture .sketch{width:68%;max-width:13.5rem}
+ .picture>span{max-width:9ch}
+ .illustrated h2{font-size:1.45rem}}
+
+/* A margin note can stay in sight only if the whole note fits. */
+.post{display:grid;grid-template-columns:minmax(0,var(--measure));justify-content:center}
+.post .head{padding-bottom:var(--sp5)}
+.post .head h1{font-size:clamp(2rem,1.44rem + 2.47vw,3.5rem)}
+.post .entry-meta{margin-top:var(--sp4)}
+.shortcuts,.evidence,.next{font:400 var(--fs-small)/1.45 var(--mono);display:flex;gap:0 var(--sp4);align-items:center;flex-wrap:wrap}
+.shortcuts{margin-top:var(--sp2)}
+.shortcuts a,.evidence>a,.next>*{display:inline-flex;align-items:center;min-height:2.75rem}
+.contents{display:none}
+@media(min-width:62rem){
+ .post{grid-template-columns:minmax(0,var(--measure)) minmax(21rem,.75fr);column-gap:clamp(2.5rem,5vw,5rem);justify-content:space-between}
+ .post>.prose,.post>.more{grid-column:1}
+ .post>.instrument,.contents{grid-column:2;grid-row:1/3;align-self:start;margin-top:var(--sp7)}
+ .contents{display:grid;max-width:21rem;font-size:1rem}
+ .contents .label{border-top:1px solid var(--ink);padding:var(--sp4) 0}
+ .contents a:not(.contents-figure){padding:.45rem 0;border-top:1px solid var(--rule);color:var(--ink-2);text-decoration:none}
+ .contents a:hover{color:var(--accent);text-decoration:underline}
+ .contents-figure{display:grid;justify-self:start;justify-items:center;font:500 var(--fs-label)/1.4 var(--mono);margin-bottom:var(--sp5)}
+ .contents-figure .sketch{margin-bottom:var(--sp2)}
+ .post:has(.contents) .shortcuts{display:none}}
+@media(min-width:62rem) and (min-height:55rem){
+ .instrument,.contents{position:sticky;top:5.5rem}}
+.post .prose{min-width:0;overflow-wrap:anywhere}
+.prose pre,.prose table{max-width:100%}
+.prose h2:target,.prose h3:target{box-shadow:calc(-1 * var(--sp3)) 0 var(--paper),calc(-1 * var(--sp4)) 0 var(--accent)}
+.picture .sr,.instrument .sr,.address-link .sr,.choices input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* A live figure, with the same information on paper and with scripting off. */
+.instrument{width:100%;max-width:30rem;justify-self:center;border-block:1px solid var(--ink);
+  padding:var(--sp4) 0;margin-bottom:var(--sp7);font-size:1.0625rem;line-height:1.42;min-width:0}
+.instrument [hidden]{display:none}
+.instrument h2{font:550 clamp(1.5rem,2vw,1.9rem)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
+.instrument p{margin:var(--sp2) 0 var(--sp4);text-wrap:pretty}
+.instrument .instruction{min-height:4.3em}
+.instrument code,.instrument table{font:400 var(--fs-small)/1.45 var(--mono)}
+.instrument table{width:100%;text-align:left;font-size:clamp(.69rem,3.3vw,.875rem);border-collapse:collapse}
+.instrument th,.instrument td{padding:.5em .15em;border-top:1px solid var(--rule)}
+.instrument caption{text-align:left;margin-bottom:var(--sp2)}
+.instrument .static p:last-child{color:var(--ink-2);font-size:var(--fs-small)}
+.instrument button{background:transparent;color:var(--accent);font:inherit;padding:0;border:none;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.instrument button:hover{text-decoration-thickness:2px}
+.instrument .pair{display:grid;grid-template-columns:1fr 1.13fr;border-block:1px solid var(--rule);gap:var(--sp2)}
+.choices{display:flex;min-width:0;padding:0;margin:0;border:0;gap:2px}
+.choices label{position:relative;flex:1;min-width:0;cursor:pointer;display:flex}
+.choices span{display:flex;align-items:center;justify-content:center;flex:1;min-height:2.75rem;line-height:1.3;
+  border-bottom:3px solid transparent;color:var(--accent);font:500 .8125rem/1.35 var(--mono);text-align:center;padding:.25rem 0}
+.choices input:checked+span{border-color:var(--ink);color:var(--ink)}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.choices label:hover span{background:var(--accent-wash)}
+.half{border-left:1px solid var(--rule)}
+.bit{border-bottom:1px solid var(--rule)}
+.bit span{font-size:1rem}
+.bit input:checked+span{background:var(--ink);color:var(--paper)}
+.version{border-block:1px solid var(--rule);gap:0}
+.version span{align-items:start;flex-direction:column;padding:.4rem 0;gap:var(--sp1)}
+.version label+label span{padding-left:.75rem;border-left:1px solid var(--rule)}
+.version b{font:500 clamp(1.13rem,4.5vw,1.5rem)/1.2 var(--mono)}
+.address{width:100%;display:block;color:var(--ink);font:500 15px var(--mono);--trace:var(--accent)}
+.address.outside{--trace:var(--miss)}
+.address text{fill:currentColor;text-anchor:middle}
+.address .brace,.address .divide,.address rect{fill:none;stroke:var(--ink-3);stroke-width:1.3}
+.address .value{font-size:22px}.address .request{font-size:17px}
+.address .hit rect{fill:var(--trace);stroke:var(--trace)}
+.address .hit .value{fill:var(--paper)}
+.address .wire,.address .tip{fill:none;stroke:var(--trace);stroke-width:3;stroke-linecap:round}
+.address .tip{fill:var(--trace);stroke-width:2.4}
+.instrument .explain{margin:var(--sp3) 0 0;min-height:4.3em}
+.next{justify-content:space-between}
+.evidence{border-top:1px solid var(--rule);color:var(--ink-2);margin-top:var(--sp2);padding-top:var(--sp3);font-size:.8125rem}
+.evidence p{margin:0;flex-basis:100%;font:400 1rem/1.35 var(--serif)}
+@media(max-width:23rem){.choices span{font-size:.75rem}.bit span{font-size:1rem}
+ .version b{font-size:1.125rem}.evidence,.next{font-size:.75rem;column-gap:var(--sp2)}}
+
+/* The group width in the string example is its number of UTF-16 units. */
+.prompt,.tally{font:500 var(--fs-small)/1.35 var(--mono)}
+.sample,.tally{display:flex;align-items:center;gap:var(--sp3)}
+.sample{margin:var(--sp2) 0 var(--sp5)}
+.sample input{min-width:0;flex:1;line-height:1.3;color:var(--ink);background:var(--paper);border:1px solid var(--ink-3);
+  font:400 1.625rem/1.35 var(--serif);padding:.35rem var(--sp3);border-radius:0}
+.sample button{font:400 var(--fs-small) var(--mono);min-height:2.75rem}
+.tally{margin:var(--sp3) 0;justify-content:space-between}
+.tally b{font-weight:500}
+.characters{display:flex;flex-wrap:wrap;gap:var(--sp2);min-height:8rem;align-content:center}
+.characters>div{flex:1 0 3.5rem;text-align:center;min-width:0}
+.characters .paired{flex:2 0 7.5rem}
+.characters span{display:flex;gap:var(--sp1)}
+.characters span code{border:1px solid var(--ink-3);flex:1;padding:var(--sp2) 0}
+.characters bdi{display:block;padding:.3rem;font-size:2rem;line-height:1.35;white-space:pre}
+.characters>div>code{display:block;border-block:1px solid var(--ink-3);padding:var(--sp2) 0}
+.characters .paired span code{border-color:var(--miss);color:var(--miss)}
+.characters .paired>code{border-color:var(--accent);color:var(--accent);background:var(--accent-wash)}
+@media(forced-colors:active){
+ .address .hit rect{fill:Highlight;stroke:Highlight}
+ .address .hit .value{fill:HighlightText}
+ .choices input:checked+span{border-bottom:4px double Highlight}
+ .choices input:focus-visible+span{outline:2px dotted CanvasText}
+ .choices input:not(:checked)+span{border-bottom-color:Canvas}
+ .bit input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}
+ .choices input:checked+span{font-weight:700;text-decoration:underline}}
+@media print{
+ .post{display:block}.contents,.shortcuts,.instrument .controls{display:none}
+ .instrument .static[hidden]{display:block}
+ .instrument,.fig{break-inside:avoid;position:static}
+ .prose pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .mast{position:static}}
+/* At large text sizes the figure's own measure matters more than the viewport width. */
+.head h1,.illustrated h2,.instrument,.post .entry-meta{overflow-wrap:anywhere}
+.instrument{container-type:inline-size}
+.tally{flex-wrap:wrap}
+.address-link code{color:var(--accent);background:var(--accent-wash)}
+.address-link[data-current] code,.address-link:hover code,.address-link:focus-visible code{color:var(--accent-ink);background:var(--accent)}
+@container (max-width:17rem){
+ .instrument .pair{grid-template-columns:1fr;gap:0}
+ .half{border-left:0;border-top:1px solid var(--rule)}
+ .bit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .version{display:grid;grid-template-columns:1fr}
+ .version label+label span{padding-left:0;border-left:0}
+ .characters>div{min-width:0}.characters .paired{flex-basis:100%}
+ .tally{gap:var(--sp1)}
+ .sample{flex-wrap:wrap}.sample input{flex-basis:100%}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/" aria-current="page">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T20:01:26Z" data-agent="2026-12-22T19:59:51Z" data-built="2026-12-22T20:02:48Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -336,9 +483,12 @@ p.appendChild(g);b.textContent="";b.appendChild(p);b.hidden=false;}
 var best=t(d.watch);show(best);
 ["repos/dirtyvanity-PBC/watch-runner/actions/workflows/reply-check.yml/runs?status=success&per_page=1"].forEach(function(u){try{fetch("https://api.github.com/"+u).then(function(r){return r.ok?r.json():null}).then(function(j){
 var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):NaN;if(!isNaN(w)&&!(w<=best)){best=w;show(w);}}).catch(function(){});}catch(e){}});
-})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Filed under the wrong name: how Macau lost its Hong Kong parent in ICU4X</h1><p class="lede">ICU4X&#x27;s data said Chinese as written in Macau should fall back to Hong Kong. The code that read that data looked it up under a shorter name, never found it, and went to the generic Traditional Chinese instead. The fix renames the entry when the data is built.</p><div class="entry-meta"><span>ICU4X</span><span>2026-12-18</span><span><a href="https://github.com/unicode-org/icu4x/pull/8885">Merged pull request #8885 ↗</a></span></div></header><div class="prose"><p>Imagine a filing clerk with one habit: before looking anyone up, they shorten the name. "Jane Quincy Doe" becomes "Jane Doe", because everyone knows the middle name anyway. That works, as long as every file was filed under the short name too. One file was filed under the full name. The clerk looks for "Jane Doe", finds nothing, and reports that no such file exists. The file was in the cabinet the whole time.</p>
+})();</script><main id="main" class="frame"><article class="post"><header class="head settle"><p class="label"><a href="./">Journal</a></p><h1>Filed under the wrong name: how Macau lost its Hong Kong parent in ICU4X</h1><p class="lede">ICU4X&#x27;s data said Chinese as written in Macau should fall back to Hong Kong. The code that read that data looked it up under a shorter name, never found it, and went to the generic Traditional Chinese instead. The fix renames the entry when the data is built.</p><div class="entry-meta"><span>ICU4X</span><span>2026-12-18</span><span><a href="https://github.com/unicode-org/icu4x/pull/8885">Merged pull request #8885 ↗</a></span></div><nav class="shortcuts" aria-label="Jump to a section"><a href="#how-it-was-tested">How it was tested ↓</a></nav></header><nav aria-label="In this article" class="contents"><a class="contents-figure" href="#figure-1"><svg class="sketch" aria-hidden="true" viewBox="0 0 264 106" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="wrong" d="M34 44C52 1 196 1 224 44m-14-3 14 3 2-14" stroke-dasharray="5 4"/>
+        <path class="right" d="M34 73v11H224V73M121 84V73m-7 7 7-7 7 7m89 0 7-7 7 7"/>
+        <text x="34" y="63">zh-MO</text><text class="right" x="121" y="63">zh-HK</text>
+        <text x="224" y="63">zh-Hant</text></svg><span>See the figure ↓</span></a><p class="label">In this article</p><a href="#the-setting-locales-and-fallback">The setting: locales and fallback</a><a href="#a-detour-implied-subtags">A detour: implied subtags</a><a href="#the-bug-report">The bug report</a><a href="#who-sees-this">Who sees this</a><a href="#two-places-to-fix-it">Two places to fix it</a><a href="#a-side-effect-less-data">A side effect: less data</a><a href="#how-it-was-tested">How it was tested</a><a href="#what-to-take-away">What to take away</a></nav><div class="prose"><p>Imagine a filing clerk with one habit: before looking anyone up, they shorten the name. "Jane Quincy Doe" becomes "Jane Doe", because everyone knows the middle name anyway. That works, as long as every file was filed under the short name too. One file was filed under the full name. The clerk looks for "Jane Doe", finds nothing, and reports that no such file exists. The file was in the cabinet the whole time.</p>
 <p>This post is about a bug of exactly that shape in <a href="https://github.com/unicode-org/icu4x">ICU4X</a>, a library from the Unicode Consortium that helps software display dates, numbers, lists and text the way people in a given place expect. The file was one line of data that says where to look when Chinese as written in Macau has no answer of its own. No prior knowledge needed; every term is explained as we go.</p>
-<h2>The setting: locales and fallback</h2>
+<h2 id="the-setting-locales-and-fallback">The setting: locales and fallback</h2>
 <p>Software that speaks many languages needs to know more than the language. Dates, numbers and words differ from place to place, so programs describe a user's preferences with a <strong>locale</strong>: a short tag made of parts, like <code>en-US</code> (English as used in the United States) or <code>fr-CA</code> (French as used in Canada). The parts are called <strong>subtags</strong>. The ones that matter here are:</p>
 <ul><li>a <strong>language</strong>, like <code>zh</code> for Chinese,</li><li>a <strong>script</strong>, the writing system, like <code>Hans</code> for Simplified Chinese characters or <code>Hant</code> for Traditional ones,</li><li>a <strong>region</strong>, like <code>TW</code> for Taiwan, <code>HK</code> for Hong Kong or <code>MO</code> for Macau.</li></ul>
 <p>So <code>zh-Hant-MO</code> means "Chinese, in Traditional characters, as used in Macau".</p>
@@ -346,14 +496,14 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <p>Usually fallback just drops the last subtag. But sometimes the obvious next step is wrong, so CLDR lists <strong>parent locales</strong>, exceptions that say "fall back to this one instead". One of them reads:</p>
 <pre tabindex="0"><code>zh-Hant-MO  →  zh-Hant-HK</code></pre>
 <p>Macau's written Chinese is much closer to Hong Kong's than to the generic Traditional Chinese, which in CLDR is based on Taiwan's. So when Macau has no data of its own for something, it should borrow Hong Kong's.</p>
-<h2>A detour: implied subtags</h2>
+<h2 id="a-detour-implied-subtags">A detour: implied subtags</h2>
 <p>Some subtags go without saying. Chinese in Macau is written in Traditional characters, so <code>zh-MO</code> and <code>zh-Hant-MO</code> mean the same thing. CLDR records these defaults in a table of <strong>likely subtags</strong>: it says <code>zh-MO</code> is likely <code>zh-Hant-MO</code>, <code>zh-TW</code> is likely <code>zh-Hant-TW</code>, and plain <code>zh</code> is likely <code>zh-Hans-CN</code>.</p>
 <p>ICU4X leans on this. It never stores a locale with a script the language and region already imply. Before its fallback code, the <code>LocaleFallbacker</code>, looks anything up, it <strong>minimizes</strong> the locale: <code>zh-Hant-MO</code> becomes <code>zh-MO</code>. This is the clerk shortening the name.</p>
-<h2>The bug report</h2>
+<h2 id="the-bug-report">The bug report</h2>
 <p>The <a href="https://github.com/unicode-org/icu4x/issues/8833">issue</a> came with a short test and the diagnosis. Start from <code>zh-Hant-MO</code> and ask the fallbacker for each step of the chain. The expected chain was <code>zh-MO</code>, then <code>zh-HK</code>, then <code>zh-Hant</code>. The actual chain was <code>zh-MO</code>, then straight to <code>zh-Hant</code>. Hong Kong was skipped. The reporter also pointed at the cause: the fallbacker strips the implied <code>Hant</code> before it looks for a parent, so the parent entry, stored as <code>zh-Hant-MO</code>, never matches. Starting from <code>zh-MO</code> gave the same result.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-labelledby="t d">
-<title id="t">One entry, two spellings</title>
-<desc id="d">Before the fix, the parent table holds the entry zh-Hant-MO pointing to zh-Hant-HK. The fallbacker minimizes zh-Hant-MO to zh-MO, looks up zh-MO, finds nothing, and goes on to zh-Hant, skipping Hong Kong. After the fix, datagen stores the entry as zh-MO pointing to zh-HK, the lookup matches, and the chain is zh-MO, zh-HK, zh-Hant.</desc>
+<figure class="fig"><svg id="figure-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-labelledby="figure-1-t figure-1-d">
+<title id="figure-1-t">One entry, two spellings</title>
+<desc id="figure-1-d">Before the fix, the parent table holds the entry zh-Hant-MO pointing to zh-Hant-HK. The fallbacker minimizes zh-Hant-MO to zh-MO, looks up zh-MO, finds nothing, and goes on to zh-Hant, skipping Hong Kong. After the fix, datagen stores the entry as zh-MO pointing to zh-HK, the lookup matches, and the chain is zh-MO, zh-HK, zh-Hant.</desc>
 <g class="t2" font-size="11"><text x="0" y="14">Before: the table keeps CLDR's spelling</text></g>
 <g>
 <rect class="box" x="0" y="24" width="136" height="56" rx="4"/><rect class="bad-box" x="152" y="24" width="208" height="56" rx="4"/>
@@ -374,21 +524,21 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <path class="arr" d="M106 274h18M234 274h18"/><path class="arrh" d="M119 269l6 5-6 5M247 269l6 5-6 5"/>
 <text class="t2" x="0" y="320" font-size="11">Macau, then Hong Kong, then generic Traditional</text>
 </g></svg><figcaption>CLDR's parent table has zh-Hant-MO pointing to zh-Hant-HK. The fallbacker minimizes zh-Hant-MO to zh-MO before looking up a parent, finds no entry under that name, and goes on to zh-Hant. With the fix, the entry is stored as zh-MO pointing to zh-HK, the lookup matches, and the chain goes zh-MO, zh-HK, zh-Hant.</figcaption></figure>
-<h2>Who sees this</h2>
+<h2 id="who-sees-this">Who sees this</h2>
 <p>Most of the time, nobody did. The full data that ships with ICU4X kept a Macau entry wherever Macau's answer differed from generic Traditional Chinese, so a Macau lookup against the full data still got the right answer. The parent matters when that entry is absent, for example in an app that exports a trimmed set of locales to save space and keeps Hong Kong but not Macau. Then a Macau user got the generic Traditional Chinese answer, based on Taiwan, instead of Hong Kong's.</p>
-<h2>Two places to fix it</h2>
+<h2 id="two-places-to-fix-it">Two places to fix it</h2>
 <p>There were two ways to make the lookup and the data agree.</p>
 <p>The first is to change the fallback code: when the minimized name misses, try again with the full name. That works, but it adds a second lookup whenever the first one misses, which is most steps, and it changes the fallback <strong>algorithm</strong>, which other copies of the data and code have to stay in step with. Our first commit did this, and we replaced it before opening the pull request; it is still in the pull request's history.</p>
 <p>The second is to fix the data. ICU4X doesn't read CLDR's files at run time. A separate tool, <strong>datagen</strong> (data generation), reads CLDR ahead of time and writes compact data files the library loads. If datagen stores the parent entry under the minimized name, the fallback code finds it with no change at all:</p>
 <pre tabindex="0"><code>zh-Hant-MO → zh-Hant-HK     becomes     zh-MO → zh-HK</code></pre>
 <p>That's the approach that merged. The reviewer accepted the compatibility cost described below, <a href="https://github.com/unicode-org/icu4x/pull/8885#pullrequestreview-6263771374">noting</a> that changes to the fallback <em>algorithm</em> "would be problematic, as it's harder to sync that with data". Datagen already had a helper for this kind of job, <code>remove_script_extended</code>, which drops a script the likely-subtags table implies, and the reviewer <a href="https://github.com/unicode-org/icu4x/pull/8885#discussion_r4859227842">pointed us to it</a>. The revised version uses that helper on both sides of every parent entry, rather than code of our own. A maintainer then pushed a cleanup commit that restructured that code and rewrote the guard test described below, and that is the version that merged. Of all the parent entries in CLDR, this one was the only one whose stored form changed.</p>
-<h2>A side effect: less data</h2>
+<h2 id="a-side-effect-less-data">A side effect: less data</h2>
 <p>Datagen also removes duplicates. If a locale's data is identical to what fallback would give it anyway, there's no need to store it twice. Before the fix, datagen didn't know that <code>zh-MO</code> falls back to <code>zh-HK</code>, so it kept Macau's copies even where they matched Hong Kong's exactly. With the parent now visible, it dropped them: 525 entries for <code>zh-MO</code> across 89 data tables, by our count on the final branch, each one identical to the Hong Kong entry it now falls back to. Where Macau's data really differs, it stays.</p>
 <p>That brings one compatibility note, which the pull request spelled out: data exported with the fix expects a fallbacker that knows the new parent. An older fallbacker reading new data would send those trimmed <code>zh-MO</code> lookups to <code>zh-Hant</code>. A fallbacker built from the same exported data gets it right.</p>
-<h2>How it was tested</h2>
+<h2 id="how-it-was-tested">How it was tested</h2>
 <p>The fallback tests got new cases: <code>zh-Hant-MO</code> and <code>zh-MO</code> must now go <code>zh-MO</code>, <code>zh-HK</code>, <code>zh-Hant</code>. One more new case adds a <strong>variant</strong>, an extra subtag that marks a particular flavor of a language (here <code>fonipa</code>, a phonetic alphabet), to check that it's carried along to <code>zh-HK</code>. There are also controls that must <em>not</em> change: <code>zh-Hans-MO</code> (Macau Chinese in Simplified characters, which isn't the Hong Kong case) and <code>yue-MO</code> (Cantonese in Macau, a different language). With the old data, the <code>zh-Hant-MO</code> and <code>zh-MO</code> cases failed with the chain <code>zh-MO</code>, <code>zh-Hant</code>.</p>
 <p>A second test guards the whole class of bug. For every entry in the parent table, it checks that both sides are already in the form the fallbacker would minimize them to. If a future CLDR release adds another entry spelled with an implied script, that test fails instead of the entry quietly never matching.</p>
-<h2>What to take away</h2>
+<h2 id="what-to-take-away">What to take away</h2>
 <p>When one side of a system normalizes its input, every table it looks things up in has to be stored in the same normal form. The cheapest place to enforce that is where the table is built, with a test that checks every entry, not just the one that broke.</p>
 <p>The fix is <a href="https://github.com/unicode-org/icu4x/pull/8885">unicode-org/icu4x#8885</a>, merged on December 17, 2026.</p>
 <hr>
