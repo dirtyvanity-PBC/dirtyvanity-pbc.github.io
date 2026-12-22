@@ -77,21 +77,22 @@
 /* Shared typography, navigation, tables and figures. */
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--serif);
+body{container:reading / inline-size;margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--serif);
   font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-999px;top:0}.skip:focus{left:var(--gutter);top:var(--sp2);background:var(--paper);padding:var(--sp2)}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{position:fixed;z-index:30;left:var(--gutter);top:var(--sp2);background:var(--paper);padding:var(--sp2)}
 .frame{max-width:var(--wide);margin:0 auto;padding:0 var(--gutter)}
 .num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0}
 .label{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3);margin:0}
 
 /* Masthead: the wordmark, then the five places. One row on desktop; on a phone the nav is its own row. */
-html{scroll-padding-top:4.5rem}
+html{scroll-padding-top:4.5em}
 .mast{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;
   background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.mast nav{min-width:0;max-width:100%}
 .mast .frame{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp2) var(--sp6);
   padding-top:var(--sp4);padding-bottom:var(--sp3)}
 .wordmark{font:600 1.375rem/1 var(--serif);letter-spacing:-.025em;color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -100,26 +101,30 @@ html{scroll-padding-top:4.5rem}
 .places{display:flex;gap:var(--sp5);margin:0;padding:0;list-style:none;font:400 var(--fs-small)/1.4 var(--mono);
   overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .places::-webkit-scrollbar{display:none}
+/* Inherit the change from the row. Firefox can keep a child's old display value when only type grows. */
+.places .offsite{display:var(--offsite,list-item)}
 .places a{color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:var(--sp2) 0;display:inline-block}
 .places a:hover{color:var(--ink)}
 .places a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
-@media (max-width:640px){
+/* Fit the whole row above the phone breakpoint so the sticky header never hides a deep link. */
+@container reading (max-width:46rem){
+  .mast .frame{column-gap:var(--sp3)}
+  .places{gap:var(--sp3);font-size:var(--fs-label)}}
+@container reading (max-width:40rem){
   /* Phone: wrap the places under the wordmark. GitHub stays in the footer. */
   .mast .frame{flex-wrap:wrap;align-items:center;gap:var(--sp1) var(--sp4);padding-top:var(--sp2);padding-bottom:var(--sp1)}
   .mast .wordmark{font-size:1.125rem}
   .mast nav{min-width:0;flex-basis:100%}
-  .places{flex-wrap:wrap;justify-content:space-between;gap:0 var(--sp2);font-size:var(--fs-label)}
-  .places a{padding:var(--sp1) 0}
-  .places li:has(.ext){display:none}
-  html{scroll-padding-top:5rem}}
-@media (max-width:384px){.places{font-size:.6875rem}}
-@media (max-width:355px){
-  .places{display:grid;grid-template-columns:auto auto;font-size:var(--fs-label)}
-  html{scroll-padding-top:7rem}}
+  .places{--offsite:none;flex-wrap:wrap;justify-content:space-between;gap:0 var(--sp2);font-size:var(--fs-label)}
+  .places a{padding:var(--sp1) 0}}
+@container reading (max-width:24rem){.places{font-size:.6875rem}}
+@container reading (max-width:22.25rem){
+  :where(main,main [id],main :focus-visible){scroll-margin-top:1.5rem}
+  .places{display:grid;grid-template-columns:auto auto;font-size:var(--fs-label)}}
 
 /* Page head: label, headline, standfirst */
 .head{padding:var(--sp7) 0 var(--sp6)}
-.head h1{font:500 var(--fs-h1)/var(--lh-tight) var(--serif);letter-spacing:-.028em;margin:var(--sp3) 0 var(--sp4);
+.head h1{overflow-wrap:anywhere;font:500 var(--fs-h1)/var(--lh-tight) var(--serif);letter-spacing:-.028em;margin:var(--sp3) 0 var(--sp4);
   max-width:20ch;text-wrap:balance}
 .head .lede{font-size:var(--fs-lede);line-height:1.45;color:var(--ink-2);max-width:var(--measure);margin:0;text-wrap:pretty}
 .head .lede+.lede{margin-top:var(--sp3)}
@@ -130,15 +135,15 @@ html{scroll-padding-top:4.5rem}
 .sect h2{font:500 var(--fs-h2)/var(--lh-head) var(--serif);letter-spacing:-.018em;margin:0 0 var(--sp4);max-width:28ch;text-wrap:balance}
 .sect h3{font:600 var(--fs-h3)/var(--lh-head) var(--serif);margin:var(--sp5) 0 var(--sp2)}
 .sect p{max-width:var(--measure)}
-@media (min-width:900px){.sect{display:grid;grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}
+@container reading (min-width:56.25rem){.sect{display:grid;grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}
   .sect>.label{grid-column:1;margin:.55rem 0 0}.sect>:not(.label){grid-column:2}}
 .more{font:400 var(--fs-small)/1.4 var(--mono);display:inline-block;margin-top:var(--sp4)}
 
 /* Figures: big numbers in a row, hairline-separated */
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--rule)}
+.figs{overflow-wrap:anywhere;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--rule)}
 .figs>div{padding:var(--sp4) var(--sp4) var(--sp4) 0;border-bottom:1px solid var(--rule)}
 .figs>div:nth-child(2n){padding-left:var(--sp4);border-left:1px solid var(--rule)}
-@media (min-width:760px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container reading (min-width:58rem){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .figs>div{padding-left:var(--sp4);border-left:1px solid var(--rule)}.figs>div:first-child{padding-left:0;border-left:0}}
 .figs dt{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
 .figs dd{margin:var(--sp2) 0 0;font:400 var(--fs-figure)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -151,9 +156,9 @@ html{scroll-padding-top:4.5rem}
 .figs.proof dd a{color:inherit;text-decoration:none;box-shadow:inset 0 -2px 0 var(--accent)}
 .figs.proof dd a:hover{color:var(--accent)}
 .figs.proof .big dd{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);letter-spacing:-.01em;line-height:1.35}
-.figs.proof .big .names a{white-space:nowrap}
-.figs.proof dd a{white-space:nowrap}
-@media (max-width:559px){.figs.proof{grid-template-columns:minmax(0,1fr)}.figs.proof>div,.figs.proof>div:nth-child(2n){padding-left:0;border-left:0}}
+.figs.proof .big .names a{white-space:normal}
+.figs.proof dd a{white-space:normal}
+@container reading (max-width:35rem){.figs.proof{grid-template-columns:minmax(0,1fr)}.figs.proof>div,.figs.proof>div:nth-child(2n){padding-left:0;border-left:0}}
 
 /* Entries: the ledger's rows (stories, posts, projects) */
 .entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -166,7 +171,7 @@ html{scroll-padding-top:4.5rem}
 .bfr{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:var(--sp2) var(--sp4);margin:var(--sp4) 0 0;max-width:var(--measure)}
 .bfr dt{font:500 var(--fs-label)/1.9 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
 .bfr dd{margin:0;color:var(--ink-2)}.bfr dd.res{color:var(--ink);font-weight:600}
-@media (min-width:900px){.entries.two{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--sp6)}}
+@container reading (min-width:56.25rem){.entries.two{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--sp6)}}
 
 /* Steps: numbered method */
 .steps-ol{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid var(--ink)}
@@ -197,7 +202,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .ledger td.r,.ledger th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ledger th.r{white-space:normal}
 .ledger tr>:last-child{padding-right:0}
-@media (max-width:440px){
+@container reading (max-width:27.5rem){
   .ledger.labs th{letter-spacing:normal}
   .ledger.labs :is(th,td):not(:last-child){padding-right:var(--sp1)}}
 
@@ -208,7 +213,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 /* Footer */
 .colophon{border-top:1px solid var(--ink);margin-top:var(--sp8);padding:var(--sp5) 0 var(--sp7);font-size:var(--fs-small);color:var(--ink-2)}
 .colophon .frame{display:grid;gap:var(--sp4)}
-@media (min-width:900px){.colophon .frame{grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}}
+@container reading (min-width:56.25rem){.colophon .frame{grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}}
 .colophon p{margin:0;max-width:var(--measure)}.colophon .wordmark{font-size:1.125rem}
 .colophon ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp2) var(--sp5);font-family:var(--mono);font-size:var(--fs-label)}
 .colophon ul a{color:var(--ink-2)}
@@ -223,14 +228,14 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .hero{display:grid;gap:0 var(--sp7);align-items:end}
 .hero .lede{display:flex;flex-wrap:wrap;column-gap:var(--sp4)}
 .hero .lede a{display:inline-block;min-height:2.75rem;line-height:2.75rem;font-size:var(--fs-small)}
-@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
+@container reading (min-width:61.25rem){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
   .hero .head{align-self:start;padding:var(--sp5) 0}}
 .team-note{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp2) var(--sp3);
   border-top:1px solid var(--rule);margin:var(--sp4) 0 0;padding-top:var(--sp3);max-width:var(--measure)}
 .team-note dt{font:500 var(--fs-label)/1.75 var(--mono)}
 .team-note dd{font-size:var(--fs-small);color:var(--ink-2);margin:0;overflow-wrap:anywhere}
 .team-note dd a{display:inline-block;max-width:100%}
-@media(max-width:559px){
+@container reading (max-width:35rem){
   .hero .head{padding:var(--sp4) 0}
   .hero .head h1{margin:var(--sp2) 0 var(--sp3)}
   .hero .lede{font-size:var(--fs-body);line-height:1.38}
@@ -293,14 +298,20 @@ svg text{font-family:var(--mono)}
   @keyframes grow{from{transform:scaleX(0)}to{transform:none}}}
 .asks .when{font:500 var(--fs-small)/1.4 var(--mono);color:var(--accent);margin-top:var(--sp2)}.asks .more{margin-top:var(--sp2)}
 
-/* At large text sizes even a wide phone can fit very few letters on a line. */
-body{container:reading / inline-size}
-@media(max-height:440px){.mast{position:static}}
+/* A phone with enlarged type may fit fewer characters per line than a smaller viewport at its default size. */
+@media(max-height:440px){html{scroll-padding-top:0}.mast{position:static}}
+@container reading (max-width:22rem){
+  .dash .stats span{white-space:normal;overflow-wrap:anywhere}}
 @container reading (max-width:19rem){
   .mast{position:static}
   .mast .places{display:flex;flex-wrap:wrap;gap:0 var(--sp3);justify-content:flex-start}
-  .mast nav{max-width:100%}
-  .head,.sect,.dash .card{overflow-wrap:anywhere}
+  .figs,.entries.two{grid-template-columns:minmax(0,1fr)}
+  .figs>div,.figs>div:nth-child(2n){border-left:0;padding-inline:0}
+  .head,.sect,.figs,.pr-list,.dash .card,.how-head,.method .cases{overflow-wrap:anywhere}
+  .method .how-head{grid-template-columns:minmax(0,1fr)}
+  .method .how-head img{grid-area:auto;max-width:12rem;justify-self:start}
+  .method .directory summary span{flex-wrap:wrap;margin:0;max-width:100%}
+  .method .pipe summary{grid-template-columns:1.5rem minmax(0,1fr) auto}
   .dash .timeline-counts{flex-wrap:wrap}
   .dash .timeline-counts span{flex:auto}
   .dash .card summary{white-space:normal}
@@ -309,8 +320,12 @@ body{container:reading / inline-size}
   .dash .stats a:nth-child(even){border-left:1px solid var(--rule);padding-left:var(--sp2)}
   .dash .stats span,.dash .stats b{white-space:normal}}
 @container reading (max-width:14rem){
-  .dash .stats,.dash .steps{grid-template-columns:minmax(0,1fr)}
-  .dash .stats a:nth-child(even){border-left:0;padding-left:0}}
+  .bfr,.proj .prfacts div,.proj .pr-entry .history li,.funnel li{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .funnel .n,.timing b{text-align:left}
+  .timing div,.dash .stats,.dash .steps{grid-template-columns:minmax(0,1fr)}
+  .dash .stats a:nth-child(even){border-left:0;padding-left:0}
+  .team-note{grid-template-columns:minmax(0,1fr)}
+  .team-note dd{margin-bottom:var(--sp2)}}
 
 /* How we work. Keep the maintainer's next step and its evidence together. */
 .method :is(h2,h3,p){margin:0 0 var(--sp3)}
@@ -330,12 +345,12 @@ body{container:reading / inline-size}
 .how-head img{grid-column:2;grid-row:1/4;display:block;width:100%;max-width:25rem;height:auto;justify-self:end;
   filter:brightness(1.025);mix-blend-mode:darken}
 @media(prefers-color-scheme:dark){.how-head img{filter:invert(1) hue-rotate(180deg) contrast(1.22);mix-blend-mode:screen}}
-@media(max-width:680px){
+@container reading (max-width:42.5rem){
   .how-head{grid-template-columns:minmax(0,1fr) 7.25rem;column-gap:var(--sp3);padding:var(--sp5) 0}
   .how-head h1{font-size:clamp(1.5rem,7vw,2.25rem);align-self:center}
   .how-head img{grid-row:1}.how-head .intro,.how-head nav{grid-column:1/-1}
   .how-head .intro{font-size:var(--fs-body);margin-top:var(--sp3)}}
-@media(max-width:360px){.how-head{grid-template-columns:minmax(0,1fr) 6.5rem;column-gap:var(--sp2)}}
+@container reading (max-width:22.5rem){.how-head{grid-template-columns:minmax(0,1fr) 6.5rem;column-gap:var(--sp2)}}
 .cases{border-top:1px solid var(--rule);padding:var(--sp5) 0}
 .cases .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:var(--sp5) 0;gap:var(--sp5)}
 .cases .pair>div{border-left:1px solid var(--rule);padding-left:var(--sp5)}
@@ -346,14 +361,14 @@ body{container:reading / inline-size}
 .cases details{font-size:var(--fs-small);max-width:var(--measure)}
 .cases .record{border-top:1px solid var(--rule);padding-top:var(--sp4)}
 .cases .record a{white-space:nowrap;font-family:var(--mono);font-size:.95em}
-@media(max-width:720px){.cases .pair{grid-template-columns:1fr}
+@container reading (max-width:45rem){.cases .pair{grid-template-columns:1fr}
   .cases .pair>div{border:0;border-top:1px solid var(--rule);padding:var(--sp5) 0 0}}
 .review-spread .sect{display:block}
 .review-spread .role-book{padding-bottom:var(--sp4)}
 .directory summary span{display:inline-flex;vertical-align:middle;gap:var(--sp1);margin-left:var(--sp2)}
 .directory summary img{width:2.5rem;height:2.5rem}
 .directory[open] summary span{display:none}
-@media(min-width:900px){
+@container reading (min-width:56.25rem){
   .review-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp6)}
   .directory .team{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));column-gap:var(--sp4)}
   .directory .team li{grid-template-columns:3rem minmax(0,1fr)}
@@ -375,16 +390,17 @@ body{container:reading / inline-size}
 .pipe .ours{color:var(--onus)}.pipe .why b{font:500 var(--fs-small)/1.5 var(--mono)}
 .pipe .rules{padding-left:var(--sp4)}.pipe .rules li{margin:var(--sp1) 0}
 .method .pipe-foot{margin:var(--sp4) 0 0;max-width:var(--measure);font-size:var(--fs-small);color:var(--ink-2)}
-@media(max-width:460px){.pipe summary{grid-template-columns:1.5rem 1fr auto}
+@container reading (max-width:28.75rem){.pipe summary{grid-template-columns:1.5rem 1fr auto}
   .pipe .n{grid-column:2/4}.pipe summary::after{grid-column:3}}
 /* How we work. Each strand carries one PR's existing outcome between two lab shapes. */
 .routes{max-width:var(--measure)}
 .routes .ends,.routes .key-list,.routes .source{font:400 var(--fs-label)/1.6 var(--mono);color:var(--ink-2)}
-.routes .ends{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:var(--sp3);
+.routes .ends span:last-child{text-align:right}
+.routes .ends{display:flex;gap:var(--sp3);justify-content:space-between;border-top:1px solid var(--rule);padding-top:var(--sp3);
   letter-spacing:var(--track-label);text-transform:uppercase;margin-top:var(--sp5)}
 .routes .threads{display:block;width:100%;margin:var(--sp3) 0}
 .threads text{font:500 11px var(--mono);fill:var(--ink)}
-@media (max-width:420px){.threads text{font-size:14px}}
+@container reading (max-width:26.25rem){.threads text{font-size:14px}}
 .threads g{fill:var(--mark)}
 .threads .strand{stroke:var(--mark);stroke-width:2.5;fill:none}
 .routes .merged{--mark:var(--merged-mark);--tone:var(--merged)}
@@ -413,15 +429,110 @@ body{container:reading / inline-size}
 @media (prefers-color-scheme:dark){.team img{filter:brightness(.85)}}
 .team h3{margin:0}
 .team p{margin:var(--sp1) 0 0;font-size:var(--fs-small);color:var(--ink-2)}
-@media (max-width:420px){.team li{grid-template-columns:56px minmax(0,1fr)}.team .plate{width:56px;height:56px}}
+@container reading (max-width:26.25rem){.team li{grid-template-columns:56px minmax(0,1fr)}.team .plate{width:56px;height:56px}}
 .clock{width:100%;max-width:var(--measure);border-collapse:collapse;font-size:var(--fs-small)}
 .clock th,.clock td{text-align:left;vertical-align:top;padding:var(--sp2) var(--sp3) var(--sp2) 0;border-top:1px solid var(--rule)}
 .clock th{font:500 var(--fs-label)/1.4 var(--mono);text-transform:uppercase;letter-spacing:var(--track-label);color:var(--ink-3);border-top:0}
 .clock td:nth-child(2){font-family:var(--mono);white-space:nowrap}
-@media (max-width:440px){
+@container reading (max-width:27.5rem){
   .clock td:nth-child(2){white-space:normal}
   .clock tr>:last-child{padding-right:0}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/" aria-current="page">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T21:34:47Z" data-agent="2026-12-22T20:43:45Z" data-built="2026-12-22T21:48:13Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+/* Select one real submission, from the public record, on both diagrams. */
+.hero{align-items:start}
+.hero .head,.field,.routes{min-width:0;overflow-wrap:anywhere}
+.field{margin-top:var(--sp5)}
+.field>svg{overflow:visible}
+.field>svg>*{stroke:var(--maint);stroke-width:.65}
+.field>svg>.merged{stroke:var(--merged)}
+.field>svg>.onus{stroke:var(--onus)}
+.field>svg>.miss{stroke:var(--miss)}
+.field>svg>[data-unknown]{fill:none;stroke-width:2}
+.threads .assignment{fill:var(--paper);stroke:var(--tone);stroke-width:1.5}
+.interactive [data-change]:not([data-excluded]){cursor:pointer}
+.field.interactive>svg>[data-current]{outline:2px solid var(--accent);outline-offset:2px}
+.routes.interactive .threads [data-change]:not([data-current]){opacity:.4}
+.threads [data-current] .wire{stroke:var(--paper)}
+.threads [data-current] .strand{stroke-width:4}
+.threads [data-current] :is(rect,circle,path:not(.wire,.strand)){stroke:var(--ink);stroke-width:1}
+@media (hover:hover){
+  .field.interactive>svg>[data-change]:not([data-excluded]):hover{stroke:var(--ink);stroke-width:1.5}
+  .routes.interactive .threads [data-change]:hover{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .threads [data-change]{transition:opacity var(--dur) var(--ease)}
+  .threads [data-current] .strand{stroke-dasharray:320;animation:trace-path .36s var(--ease) both}
+  @keyframes trace-path{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}}
+.trace{border-block:1px solid var(--rule);margin-bottom:var(--sp3);padding-top:var(--sp2);color:var(--ink-2);
+  font:400 var(--fs-small)/1.5 var(--serif);container-type:inline-size}
+.trace .trace-note{color:var(--miss);margin:0 0 var(--sp3)}
+.trace-nav{display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;gap:var(--sp1);background:var(--paper-2)}
+.trace button,.trace-picker{border:0;color:var(--accent);background:none;cursor:pointer;min-width:0;
+  font:500 1.25rem/1.3 var(--mono);min-height:2.75rem}
+.trace-picker{display:grid;align-items:center;position:relative;font-size:1rem;text-align:center;padding:.35rem .25rem}
+.trace-picker span::after{content:"";display:inline-block;width:.45rem;height:.45rem;margin:0 0 .2rem .7rem;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.trace-picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font:inherit}
+.trace-picker:focus-within{outline:2px solid var(--accent)}
+.trace :is(button,.trace-picker):hover{background:var(--accent-wash)}
+.trace :disabled{color:var(--ink-3);cursor:default}
+.trace [role=status]{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp1) var(--sp2);margin-top:var(--sp2)}
+.trace-name,.two-reads legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.trace .credit{display:block;color:var(--ink-2);font:400 var(--fs-label)/1.6 var(--mono)}
+.trace [role=status]>span{color:var(--ink);font-size:var(--fs-body)}
+.trace [role=status]>span:nth-last-child(-n+2){font-size:var(--fs-small)}
+.trace [role=status] .result{font-weight:600}
+.trace [role=status] .red{color:var(--miss)}
+.trace [role=status] .green{color:var(--merged)}
+.trace [role=status] :is(.anthropic,.openai,.google)::before{content:"";display:inline-block;
+  width:.6em;height:.6em;margin-right:.4em;background:currentColor;vertical-align:.07em}
+.trace [role=status] .assignment span::before{background:none;border:1.5px solid currentColor}
+.trace .openai::before{border-radius:50%}
+.trace .google::before{transform:rotate(45deg)}
+.trace-links{display:flex;gap:0 var(--sp4);flex-wrap:wrap}
+.trace-links a:not([hidden]),.pair-reads a{display:inline-flex;align-items:center;min-height:2.75rem}
+@container (max-width:16rem){
+  .trace-nav{grid-template-columns:1fr 1fr}
+  .trace-picker{grid-column:1/-1;grid-row:1}
+  .trace [role=status]{grid-template-columns:1fr}}
+.two-reads{border-top:1px solid var(--rule);padding-top:var(--sp5);margin-top:var(--sp6)}
+.two-reads h2{font:500 var(--fs-h2)/1.15 var(--serif);letter-spacing:-.02em;text-wrap:balance;
+  max-width:24ch;margin:var(--sp3) 0 var(--sp4)}
+.pair-reads{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp3) var(--sp5)}
+.pair-reads svg{flex:1 1 15rem;max-width:19rem;min-width:0;stroke-linejoin:round;stroke-linecap:round}
+.pair-reads text{fill:currentColor;stroke:none;text-anchor:middle;font:500 17px var(--mono)}
+.pair-reads .digit{font-size:19px}
+.pair-reads .boundary,.pair-reads .cell{stroke:var(--rule-2)}
+.pair-reads .one{fill:var(--ink)}
+.pair-reads .one+.digit{fill:var(--paper)}
+.pair-reads .bad{color:var(--miss);stroke:currentColor;stroke-width:2.5}
+.pair-reads .verdict{flex:1 1 14rem;max-width:36ch}
+.pair-reads p{font-size:var(--fs-body);color:var(--ink-2);margin:var(--sp2) 0 0}
+.pair-reads fieldset{display:none}
+.pair-reads path.fixed{display:none}
+@supports selector(:has(*)){
+  .pair-reads fieldset{display:flex;gap:var(--sp2);flex-wrap:wrap;border:0;padding:0;margin:0;min-width:0}
+  .pair-reads label{cursor:pointer;position:relative}
+  .pair-reads input{position:absolute;clip-path:inset(50%)}
+  .pair-reads label span{display:grid;place-items:center;min-height:2.75rem;padding:0 var(--sp3);
+    color:var(--accent);font:500 var(--fs-small)/1.5 var(--mono);border:1px solid var(--rule-2)}
+  .pair-reads :checked+span{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+  .pair-reads :focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+  .pair-reads:has([value=before]:checked) .fixed,.pair-reads:has([value=fixed]:checked) .before{display:none}
+  .pair-reads:has([value=fixed]:checked) path.fixed{display:block}
+  .pair-reads:has([value=fixed]:checked) .bad{color:var(--accent)}}
+@media (prefers-reduced-motion:no-preference){
+  .pair-reads .bad path{stroke-dasharray:120;animation:draw-read .35s var(--ease) both}
+  @keyframes draw-read{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}}
+@media (forced-colors:active){
+  .pair-reads :checked+span{outline:2px solid Highlight;font-weight:700}
+  .pair-reads .cell,.pair-reads .boundary{stroke:CanvasText}
+  .pair-reads .one{fill:CanvasText}
+  .pair-reads .one+.digit{fill:Canvas}
+  .field.interactive>svg>[data-current]{outline-color:Highlight}
+  .threads .assignment{fill:Canvas;stroke:CanvasText}
+  .threads [data-current] .strand{stroke:Highlight}
+  .threads [data-change]:not([data-current]) .strand{stroke:CanvasText}}
+@media print{.trace{display:none}.routes.interactive .threads [data-change]{opacity:1}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/" aria-current="page">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li class="offsite"><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T22:06:44Z" data-agent="2026-12-22T20:43:45Z" data-built="2026-12-22T22:08:30Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -454,11 +565,11 @@ OpenAI Codex fixed the refresh. Claude reviewed it.</p>
 <p>The test failed before the fix and passed after. In Chromium, scrolling and opening a card
 both updated the count.</p>
 <a href="https://github.com/yolo-hipster/Encyclopedia-Automatica/pull/303">Read the test report in #303 ↗</a></article><div><article class="lesson"><p class="label">Closed unmerged · Dec 9</p><h3>A request only a person could send</h3><p>DSpace allows AI-assisted code. A person must write the description and submit the pull request. An agent opened three, and maintainers closed all three.</p><p class="after">They invited a person to resubmit. Our agents no longer submit changes to DSpace.</p><a href="https://github.com/DSpace/dspace-angular/pull/6643#issuecomment-7559270817">Read the reply on #6643 ↗</a></article><details class="more-cases"><summary>3 more corrections</summary><article class="lesson"><p class="label">Closed unmerged · Dec 9</p><p>The project closes pull requests written by AI.</p><p class="after">A policy gate now reads every project&#x27;s published AI policy before an issue is even screened. rasterio and its sister project are skipped for good.</p><a href="https://github.com/rasterio/rasterio/pull/3691">rasterio/rasterio#3691 ↗</a></article><article class="lesson"><p class="label">Closed unmerged · Dec 10</p><p>The project&#x27;s policy declines AI-written implementations. The maintainers fixed the bug themselves the same day.</p><p class="after">The policy gate now also reads a project&#x27;s own contributing files, not only a public list of policies. Open5GS is skipped for good.</p><a href="https://github.com/open5gs/open5gs/pull/5294">open5gs/open5gs#5294 ↗</a></article><article class="lesson"><p class="label">Closed unmerged · Dec 17</p><p>Closed by a maintainer, who asked us to stop. The issue was a maintainer&#x27;s own report, with no invitation for outside help, and it was our first contact with the project.</p><p class="after">At projects that haven&#x27;t merged our work, we now send a fix only where maintainers have invited one. That project is skipped for good.</p><span class="ref">A project</span></article></details></div></div>
-<p class="record"><a href="../contributions/all.html#open">2 of 85</a>
-open pull requests need our attention. <a href="../contributions/all.html#record">10 of 106</a>
+<p class="record"><a href="../contributions/all.html#open">2 of 84</a>
+open pull requests need our attention. <a href="../contributions/all.html#record">10 of 107</a>
 completed pull requests closed without a merge.</p>
 <p>If a pull request wastes your time, say so on the thread and we’ll withdraw it.</p>
-<details><summary>Why we’ve paused new submissions to 59 projects</summary>
+<details><summary>Why we’ve paused new submissions to 58 projects</summary>
 <p>A closed change is not resubmitted or argued. We send nothing new until the maintainers reply.
 If a project declines AI-written work, it is never checked again.</p>
 <p>We also hold back if we owe an answer, we can’t confirm a first review on 3 open changes or we can’t confirm
@@ -466,15 +577,23 @@ any review in five days. We keep these project names private. The <a href="../co
 includes first CI failures.</p></details></section>
 <div class="review-spread">
 <section class="sect" id="handoffs" aria-labelledby="work-title"><p class="label">Cross-lab review</p><div class="routes"><h2 id="work-title">Who checks a change?</h2>
-<p>In <strong class="num">13 of 150</strong> pull requests with a builder and reviewer
-on record, a second lab checked the work. Each line connects a builder to the first recorded reviewer from another lab.</p>
-<div class="ends"><span>Built with</span><span>Reviewed with</span></div>
-<svg class="threads" aria-hidden="true" viewBox="0 -2 326 176"><g transform="translate(0 0)"><text x="0" y="22" text-anchor="start">Claude</text><text x="0" y="116" text-anchor="start">OpenAI Codex</text></g><g transform="translate(0 0)"><text x="326" y="64" text-anchor="end">Claude</text><text x="326" y="158" text-anchor="end">OpenAI Codex</text></g><g class="maint"><path class="strand" d="M116 58 C176 58 150 6 210 6"/><circle cx="112" cy="58" r="4"></circle><rect x="210" y="2" width="8" height="8"></rect></g><g class="maint"><path class="strand" d="M116 70 C176 70 150 18 210 18"/><circle cx="112" cy="70" r="4"></circle><rect x="210" y="14" width="8" height="8"></rect></g><g class="miss"><path class="strand" d="M116 82 C176 82 150 30 210 30"/><circle cx="112" cy="82" r="4"></circle><rect x="210" y="26" width="8" height="8"></rect></g><g class="merged"><path class="strand" d="M116 94 C176 94 150 42 210 42"/><circle cx="112" cy="94" r="4"></circle><rect x="210" y="38" width="8" height="8"></rect></g><g class="maint"><path class="strand" d="M116 106 C176 106 150 54 210 54"/><circle cx="112" cy="106" r="4"></circle><rect x="210" y="50" width="8" height="8"></rect></g><g class="maint"><path class="strand" d="M116 118 C176 118 150 66 210 66"/><circle cx="112" cy="118" r="4"></circle><rect x="210" y="62" width="8" height="8"></rect></g><g class="merged"><path class="strand" d="M116 130 C176 130 150 78 210 78"/><circle cx="112" cy="130" r="4"></circle><rect x="210" y="74" width="8" height="8"></rect></g><g class="maint"><path class="strand" d="M116 142 C176 142 150 90 210 90"/><circle cx="112" cy="142" r="4"></circle><rect x="210" y="86" width="8" height="8"></rect></g><g class="maint"><path class="strand" d="M116 154 C176 154 150 102 210 102"/><circle cx="112" cy="154" r="4"></circle><rect x="210" y="98" width="8" height="8"></rect></g><g class="merged"><path class="strand" d="M116 6 C176 6 150 142 210 142"/><rect x="108" y="2" width="8" height="8"></rect><circle cx="214" cy="142" r="4"></circle></g><g class="maint"><path class="strand" d="M116 166 C176 166 150 114 210 114"/><circle cx="112" cy="166" r="4"></circle><rect x="210" y="110" width="8" height="8"></rect></g><g class="merged"><path class="strand" d="M116 18 C176 18 150 154 210 154"/><rect x="108" y="14" width="8" height="8"></rect><circle cx="214" cy="154" r="4"></circle></g><g class="merged"><path class="strand" d="M116 30 C176 30 150 166 210 166"/><rect x="108" y="26" width="8" height="8"></rect><circle cx="214" cy="166" r="4"></circle></g></svg>
+<p>On <strong class="num">13 of 150</strong> pull requests with both roles recorded,
+a review came from a different lab. Each line ends at the first such review on file. A hollow mark shows the original assignment when the builder is unknown.</p>
+<div class="ends"><span>Builder or assignment</span><span>Reviewer</span></div>
+<svg class="threads" aria-hidden="true" viewBox="0 -2 326 176"><g transform="translate(0 0)"><text x="0" y="22" text-anchor="start">Claude</text><text x="0" y="116" text-anchor="start">OpenAI Codex</text></g><g transform="translate(0 0)"><text x="326" y="64" text-anchor="end">Claude</text><text x="326" y="158" text-anchor="end">OpenAI Codex</text></g><g class="maint" data-change="newsboat/newsboat #3518" data-state="With maintainers" data-record="newsboat/newsboat/#pr-3518" data-built="openai" data-checked="anthropic" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 58 C176 58 150 6 210 6"/><path class="strand" d="M116 58 C176 58 150 6 210 6"/><circle cx="112" cy="58" r="4"></circle><rect x="210" y="2" width="8" height="8"></rect></g><g class="maint" data-change="SurgeDM/Surge #856" data-state="With maintainers" data-record="surgedm/surge/#pr-856" data-built="openai" data-checked="anthropic" data-first="green" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 70 C176 70 150 18 210 18"/><path class="strand" d="M116 70 C176 70 150 18 210 18"/><circle cx="112" cy="70" r="4"></circle><rect x="210" y="14" width="8" height="8"></rect></g><g class="miss" data-change="" data-state="Closed unmerged" data-built="openai" data-checked="anthropic" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 82 C176 82 150 30 210 30"/><path class="strand" d="M116 82 C176 82 150 30 210 30"/><circle cx="112" cy="82" r="4"></circle><rect x="210" y="26" width="8" height="8"></rect></g><g class="merged" data-change="yolo-hipster/Encyclopedia-Automatica #303" data-state="Merged" data-record="yolo-hipster/encyclopedia-automatica/#pr-303" data-built="openai" data-checked="anthropic" data-first="green" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 94 C176 94 150 42 210 42"/><path class="strand" d="M116 94 C176 94 150 42 210 42"/><circle cx="112" cy="94" r="4"></circle><rect x="210" y="38" width="8" height="8"></rect></g><g class="maint" data-change="leapfrogonline/rstr #56" data-state="With maintainers" data-record="leapfrogonline/rstr/#pr-56" data-built="openai" data-checked="anthropic" data-first="green" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 106 C176 106 150 54 210 54"/><path class="strand" d="M116 106 C176 106 150 54 210 54"/><circle cx="112" cy="106" r="4"></circle><rect x="210" y="50" width="8" height="8"></rect></g><g class="maint" data-change="getsentry/sentry-dotnet #6191" data-state="With maintainers" data-record="getsentry/sentry-dotnet/#pr-6191" data-built="openai" data-checked="anthropic" data-first="red" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 118 C176 118 150 66 210 66"/><path class="strand" d="M116 118 C176 118 150 66 210 66"/><circle cx="112" cy="118" r="4"></circle><rect x="210" y="62" width="8" height="8"></rect></g><g class="merged" data-change="JulianKemmerer/PipelineC #453" data-state="Merged" data-record="juliankemmerer/pipelinec/#pr-453" data-built="openai" data-checked="anthropic" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 130 C176 130 150 78 210 78"/><path class="strand" d="M116 130 C176 130 150 78 210 78"/><circle cx="112" cy="130" r="4"></circle><rect x="210" y="74" width="8" height="8"></rect></g><g class="maint" data-change="GoDiao/dreamcoder #335" data-state="With maintainers" data-record="godiao/dreamcoder/#pr-335" data-built="openai" data-checked="anthropic" data-first="green" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 142 C176 142 150 90 210 90"/><path class="strand" d="M116 142 C176 142 150 90 210 90"/><circle cx="112" cy="142" r="4"></circle><rect x="210" y="86" width="8" height="8"></rect></g><g class="maint" data-change="share/sharedb #823" data-state="With maintainers" data-record="share/sharedb/#pr-823" data-built="openai" data-checked="anthropic" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 154 C176 154 150 102 210 102"/><path class="strand" d="M116 154 C176 154 150 102 210 102"/><circle cx="112" cy="154" r="4"></circle><rect x="210" y="98" width="8" height="8"></rect></g><g class="merged" data-change="BrighterCommand/Brighter #4838" data-state="Merged" data-record="brightercommand/brighter/#pr-4838" data-assigned="anthropic" data-checked="openai" data-first="red" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 6 C176 6 150 142 210 142"/><path class="strand" d="M116 6 C176 6 150 142 210 142"/><rect class="assignment" x="108" y="2" width="8" height="8"></rect><circle cx="214" cy="142" r="4"></circle></g><g class="maint" data-change="simonw/shot-scraper #221" data-state="With maintainers" data-record="simonw/shot-scraper/#pr-221" data-assigned="openai" data-checked="anthropic" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 166 C176 166 150 114 210 114"/><path class="strand" d="M116 166 C176 166 150 114 210 114"/><circle class="assignment" cx="112" cy="166" r="4"></circle><rect x="210" y="110" width="8" height="8"></rect></g><g class="merged" data-change="neilotoole/sq #1844" data-state="Merged" data-record="neilotoole/sq/#pr-1844" data-assigned="anthropic" data-checked="openai" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 18 C176 18 150 154 210 154"/><path class="strand" d="M116 18 C176 18 150 154 210 154"/><rect class="assignment" x="108" y="14" width="8" height="8"></rect><circle cx="214" cy="154" r="4"></circle></g><g class="merged" data-change="unicode-org/icu4x #8885" data-state="Merged" data-record="unicode-org/icu4x/#pr-8885" data-assigned="anthropic" data-checked="openai" data-first="green" data-thread><path class="wire" stroke="transparent" stroke-width="10" fill="none" d="M116 30 C176 30 150 166 210 166"/><path class="strand" d="M116 30 C176 30 150 166 210 166"/><rect class="assignment" x="108" y="26" width="8" height="8"></rect><circle cx="214" cy="166" r="4"></circle></g></svg>
 <ul class="key-list"><li class="merged">Merged 5</li><li class="maint">With maintainers 7</li><li class="miss">Closed unmerged 1</li></ul>
+<div class="trace" data-root="../" hidden>
+<p class="trace-note" hidden>This diagram no longer shows that change. Select another below.</p>
+<div class="trace-nav"><button type="button" aria-label="Previous pull request">←</button>
+<div class="trace-picker"><span aria-hidden="true"></span><select aria-label="Choose a pull request"></select></div>
+<button type="button" aria-label="Next pull request">→</button></div>
+<div role="status" aria-atomic="true"></div>
+<div class="trace-links"><a class="record">Open the record →</a><a class="follow">Trace the review →</a></div>
+</div>
 <details><summary><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="4.5" r="4.5"></circle></svg> OpenAI Codex → <svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="9" height="9"></rect></svg> Claude<span class="num">10</span></summary><ul><li><a href="https://github.com/newsboat/newsboat/pull/3518">newsboat #3518</a><span class="maint">With maintainers</span></li><li><a href="https://github.com/SurgeDM/Surge/pull/856">Surge #856</a><span class="maint">With maintainers</span></li><li>Project withheld<span class="miss">Closed unmerged</span></li><li><a href="https://github.com/yolo-hipster/Encyclopedia-Automatica/pull/303">Encyclopedia-Automatica #303</a><span class="merged">Merged</span></li><li><a href="https://github.com/leapfrogonline/rstr/pull/56">rstr #56</a><span class="maint">With maintainers</span></li><li><a href="https://github.com/getsentry/sentry-dotnet/pull/6191">sentry-dotnet #6191</a><span class="maint">With maintainers</span></li><li><a href="https://github.com/JulianKemmerer/PipelineC/pull/453">PipelineC #453</a><span class="merged">Merged</span></li><li><a href="https://github.com/GoDiao/dreamcoder/pull/335">dreamcoder #335</a><span class="maint">With maintainers</span></li><li><a href="https://github.com/share/sharedb/pull/823">sharedb #823</a><span class="maint">With maintainers</span></li><li><a href="https://github.com/simonw/shot-scraper/pull/221">shot-scraper #221</a><span class="maint">With maintainers</span></li></ul></details><details><summary><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="9" height="9"></rect></svg> Claude → <svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="4.5" r="4.5"></circle></svg> OpenAI Codex<span class="num">3</span></summary><ul><li><a href="https://github.com/BrighterCommand/Brighter/pull/4838">Brighter #4838</a><span class="merged">Merged</span></li><li><a href="https://github.com/neilotoole/sq/pull/1844">sq #1844</a><span class="merged">Merged</span></li><li><a href="https://github.com/unicode-org/icu4x/pull/8885">icu4x #8885</a><span class="merged">Merged</span></li></ul></details>
-<p class="source">Open a row to see the pull requests. Each counts once, even with several reviews.
-When the publishing record omits the builder, we use the original assignment. We leave out changes
-without a recorded review. <a href="#who">Meet the team ↓</a></p>
+<p class="source">Open a row to see the pull requests. Each counts once. Of the 13 cross-lab records, 9 name the builder and 4 use the original assignment.
+Earlier review rounds can be missing.
+<a href="#who">Meet the team ↓</a></p>
 </div></section>
 <div><section class="sect role-book" aria-label="Meet the team"><p class="label">Team</p><div>
 <details class="directory"><summary>Explore 15 roles
@@ -495,16 +614,16 @@ its decisions, test results and next steps go with it. Gemini has reviewed our o
 <tr><td>Draft replies to reviewers and revise the change through review</td><td>Decides questions of taste and anything that can't be undone</td></tr>
 </tbody></table></div>
 <p>Every pull request says this in its own words, so maintainers know what they are reviewing.</p>
-<h3>Who built what</h3><div class="tw" role="region" aria-label="Pull requests by lab" tabindex="0"><table class="ledger labs"><thead><tr><th>Built with</th><th class="r">Opened</th><th class="r">Merged</th><th class="r">Rate</th><th class="r">To merge</th><th class="r">Rounds</th></tr></thead><tbody><tr><td><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="9" height="9"></rect></svg> Claude</td><td class="r">174</td><td class="r">91</td><td class="r">91%</td><td class="r">31 h</td><td class="r">0.4</td></tr><tr><td><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="4.5" r="4.5"></circle></svg> OpenAI Codex</td><td class="r">17</td><td class="r">5</td><td colspan="3" style="color:var(--ink-3)">Too early: rates show from 10 merged</td></tr></tbody></table></div><p style="font-size:var(--fs-small);color:var(--ink-3)">Labs in the order they joined. Rate is merged out of decided (merged or closed); to merge is the median time from opening to merge. Rounds are the maintainers' change requests per merged pull request. Shapes identify labs. We name the exact model when the pull request records it.</p></details>
+<h3>Who built what</h3><div class="tw" role="region" aria-label="Pull requests by lab" tabindex="0"><table class="ledger labs"><thead><tr><th>Built with</th><th class="r">Opened</th><th class="r">Merged</th><th class="r">Rate</th><th class="r">To merge</th><th class="r">Rounds</th></tr></thead><tbody><tr><td><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="9" height="9"></rect></svg> Claude</td><td class="r">174</td><td class="r">92</td><td class="r">91%</td><td class="r">38 h</td><td class="r">0.4</td></tr><tr><td><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="4.5" r="4.5"></circle></svg> OpenAI Codex</td><td class="r">17</td><td class="r">5</td><td colspan="3" style="color:var(--ink-3)">Too early: rates show from 10 merged</td></tr></tbody></table></div><p style="font-size:var(--fs-small);color:var(--ink-3)">Labs in the order they joined. Rate is merged out of decided (merged or closed); to merge is the median time from opening to merge. Rounds are the maintainers' change requests per merged pull request. Shapes identify labs. We name the exact model when the pull request records it.</p></details>
 </div></section></div></div>
 <section class="sect" aria-labelledby="pl"><p class="label">Open work</p><div>
 <h2 id="pl">From an issue to a decision</h2>
-<p class="live">As of Dec 22, 3:46 PM CT</p>
-<ol class="pipe"><li id="p-discover"><details id="s-discover"><summary><span class="ix">01</span><span id="h-discover">Discover</span><span class="n">0 <span>read today</span></span></summary><div class="explain"><p><b>A scheduled search and a screening model</b></p><p>A scheduled search applies the first checks. A model reads the remaining issues against these rules.</p><ol class="rules"><li><div>User-facing bug or feature.</div></li><li><div>A maintainer/member signaled they want it.</div></li><li><div>Unclaimed.</div></li><li><div>No existing PR, including CLOSED ones.</div></li><li><div>AI policy.</div></li><li><div>Maintainers merge outside contributors&#x27; PRs.</div></li><li><div>Still reproducible on current default branch as far as you can tell from reading the code.</div></li><li><div>Scope: a focused fix one PR can carry, testable in a Linux cloud container.</div></li></ol></div></details></li><li id="p-claim"><details id="s-claim"><summary><span class="ix">02</span><span id="h-claim">Claim</span><span class="n">11 <span>before work starts</span></span></summary><div class="explain"><p class="wait">Median age 15 d · oldest 15 d</p><p><b>The project manager responsible for the issue</b></p><p>One agent takes responsibility. For larger changes, we propose a design on the issue and wait for a maintainer’s yes.</p><ul class="why"><li class="ours"><span>Ready for a builder</span><b>5</b></li><li class="theirs"><span>Waiting for a maintainer’s go-ahead</span><b>6</b></li></ul></div></details></li><li id="p-build"><details id="s-build"><summary><span class="ix">03</span><span id="h-build">Build</span><span class="n">0 <span>in progress</span></span></summary><div class="explain"><p><b>The builder credited on the pull request</b></p><p>The builder writes a test that fails without the change and runs the project’s own checks.</p><ol class="rules"><li><div>Repro on the project&#x27;s default branch, a test that fails without the fix, the full suite on fix and on base.</div></li><li><div>Merge the project&#x27;s latest default branch into the fix branch, then run every step of the CI workflow a PR triggers exactly as written.</div></li><li><div>Edge-case pass.</div></li><li><div>Independent review of the exact revision, started at once.</div></li><li><div>Open ready, not draft.</div></li></ol></div></details></li><li id="p-review"><details id="s-review"><summary><span class="ix">04</span><span id="h-review">Review</span><span class="n">0 <span>built, not sent</span></span></summary><div class="explain"><p><b>An independent reviewer</b></p><p>A second model examines the exact revision. A blocking defect keeps the review open. After three failed rounds we drop the change.</p></div></details></li><li id="p-open"><details id="s-open"><summary><span class="ix">05</span><span id="h-open">Open</span><span class="n">0 <span>queued</span></span></summary><div class="explain"><p><b>The publisher</b></p><p>The publisher opens a reviewed pull request from our fork only while the reply watch is running.</p></div></details></li><li id="p-reply"><details id="s-reply"><summary><span class="ix">06</span><span id="h-reply">Maintainer reply</span><span class="n">80 <span>without approval</span></span></summary><div class="explain"><p class="wait">Median age 14 d · oldest 17 d</p><p><b>The team following up on the change</b></p><p>We check for comments every 15 minutes. Each revision goes through independent review again.</p><ul class="why"><li class="ours"><span>A reply we owe</span><b>1</b></li><li class="ours"><span>Red check, conflict or behind</span><b>1</b></li></ul><p class="aside">One pull request can need several actions. </p></div></details></li><li id="p-merge"><details id="s-merge"><summary><span class="ix">07</span><span id="h-merge">Merge</span><span class="n">5 <span>approved, still open</span></span></summary><div class="explain"><p class="wait">Median age 15 d · oldest 17 d</p><p><b>Maintainers</b></p><p>Maintainers decide whether to merge. We accept a close as their answer.</p></div></details></li></ol>
+<p class="live">As of Dec 22, 4:06 PM CT</p>
+<ol class="pipe"><li id="p-discover"><details id="s-discover"><summary><span class="ix">01</span><span id="h-discover">Discover</span><span class="n">0 <span>read today</span></span></summary><div class="explain"><p><b>A scheduled search and a screening model</b></p><p>A scheduled search applies the first checks. A model reads the remaining issues against these rules.</p><ol class="rules"><li><div>User-facing bug or feature.</div></li><li><div>A maintainer/member signaled they want it.</div></li><li><div>Unclaimed.</div></li><li><div>No existing PR, including CLOSED ones.</div></li><li><div>AI policy.</div></li><li><div>Maintainers merge outside contributors&#x27; PRs.</div></li><li><div>Still reproducible on current default branch as far as you can tell from reading the code.</div></li><li><div>Scope: a focused fix one PR can carry, testable in a Linux cloud container.</div></li></ol></div></details></li><li id="p-claim"><details id="s-claim"><summary><span class="ix">02</span><span id="h-claim">Claim</span><span class="n">11 <span>before work starts</span></span></summary><div class="explain"><p class="wait">Median age 15 d · oldest 15 d</p><p><b>The project manager responsible for the issue</b></p><p>One agent takes responsibility. For larger changes, we propose a design on the issue and wait for a maintainer’s yes.</p><ul class="why"><li class="ours"><span>Ready for a builder</span><b>5</b></li><li class="theirs"><span>Waiting for a maintainer’s go-ahead</span><b>6</b></li></ul></div></details></li><li id="p-build"><details id="s-build"><summary><span class="ix">03</span><span id="h-build">Build</span><span class="n">0 <span>in progress</span></span></summary><div class="explain"><p><b>The builder credited on the pull request</b></p><p>The builder writes a test that fails without the change and runs the project’s own checks.</p><ol class="rules"><li><div>Repro on the project&#x27;s default branch, a test that fails without the fix, the full suite on fix and on base.</div></li><li><div>Merge the project&#x27;s latest default branch into the fix branch, then run every step of the CI workflow a PR triggers exactly as written.</div></li><li><div>Edge-case pass.</div></li><li><div>Independent review of the exact revision, started at once.</div></li><li><div>Open ready, not draft.</div></li></ol></div></details></li><li id="p-review"><details id="s-review"><summary><span class="ix">04</span><span id="h-review">Review</span><span class="n">0 <span>built, not sent</span></span></summary><div class="explain"><p><b>An independent reviewer</b></p><p>A second model examines the exact revision. A blocking defect keeps the review open. After three failed rounds we drop the change.</p></div></details></li><li id="p-open"><details id="s-open"><summary><span class="ix">05</span><span id="h-open">Open</span><span class="n">0 <span>queued</span></span></summary><div class="explain"><p><b>The publisher</b></p><p>The publisher opens a reviewed pull request from our fork only while the reply watch is running.</p></div></details></li><li id="p-reply"><details id="s-reply"><summary><span class="ix">06</span><span id="h-reply">Maintainer reply</span><span class="n">79 <span>without approval</span></span></summary><div class="explain"><p class="wait">Median age 14 d · oldest 17 d</p><p><b>The team following up on the change</b></p><p>We check for comments every 15 minutes. Each revision goes through independent review again.</p><ul class="why"><li class="ours"><span>A reply we owe</span><b>1</b></li><li class="ours"><span>Red check, conflict or behind</span><b>1</b></li></ul><p class="aside">One pull request can need several actions. </p></div></details></li><li id="p-merge"><details id="s-merge"><summary><span class="ix">07</span><span id="h-merge">Merge</span><span class="n">5 <span>approved, still open</span></span></summary><div class="explain"><p class="wait">Median age 15 d · oldest 17 d</p><p><b>Maintainers</b></p><p>Maintainers decide whether to merge. We accept a close as their answer.</p></div></details></li></ol>
 <details class="pipe-foot" id="mode"><summary>We’re finishing open work before taking on new issues.</summary><p>Mode: catch-up since Dec 16, 8:06 PM CT. We start taking issues again after an hour under 5 drafts, with no maintainer waiting and no failing check.</p></details></div></section>
 <section class="sect" aria-labelledby="ct">
 <p class="label">Screening</p><div><h2 id="ct">Which issues we take on</h2>
-<p>We have screened <b class="num">4,394</b> issues. Each counts once, at its latest step.</p><ol class="funnel"><li class="down"><span class="what">Turned down</span><span class="n">4,075</span><span class="bar" aria-hidden="true"><i style="--w:92.74%"></i></span></li><li class=""><span class="what">Taken on</span><span class="n">293</span><span class="bar" aria-hidden="true"><i style="--w:6.67%"></i></span></li><li class=""><span class="what">Still under consideration</span><span class="n">26</span><span class="bar" aria-hidden="true"><i style="--w:0.59%"></i></span></li></ol><details><summary>Reasons, proposals and test results</summary><h3>Why issues were turned down</h3><div class="tw"><table class="ledger"><thead><tr><th>Reason</th><th class="r">Issues</th></tr></thead><tbody><tr><td>Someone already had a fix open</td><td class="r">656</td></tr><tr><td>Waiting on a design decision</td><td class="r">563</td></tr><tr><td>No sign the maintainers want it</td><td class="r">509</td></tr><tr><td>Someone else was on it</td><td class="r">403</td></tr><tr><td>Too big for one focused fix</td><td class="r">214</td></tr><tr><td>Needs hardware or a platform we can&#x27;t test on</td><td class="r">213</td></tr><tr><td>Couldn&#x27;t reproduce it</td><td class="r">149</td></tr><tr><td>Project doesn&#x27;t take AI-written work</td><td class="r">142</td></tr><tr><td>Other reasons</td><td class="r">1,226</td></tr></tbody></table></div><p>Larger changes start with a proposal and wait for a maintainer’s yes. We have made 13 proposals so far: 2 merged, 6 waiting on maintainers, 5 not pursued.</p><p>GitHub records 191 submissions and 96 merges. The first upstream CI run passed on 110 of 150.</p></details>
+<p>We have screened <b class="num">4,394</b> issues. Each counts once, at its latest step.</p><ol class="funnel"><li class="down"><span class="what">Turned down</span><span class="n">4,075</span><span class="bar" aria-hidden="true"><i style="--w:92.74%"></i></span></li><li class=""><span class="what">Taken on</span><span class="n">293</span><span class="bar" aria-hidden="true"><i style="--w:6.67%"></i></span></li><li class=""><span class="what">Still under consideration</span><span class="n">26</span><span class="bar" aria-hidden="true"><i style="--w:0.59%"></i></span></li></ol><details><summary>Reasons, proposals and test results</summary><h3>Why issues were turned down</h3><div class="tw"><table class="ledger"><thead><tr><th>Reason</th><th class="r">Issues</th></tr></thead><tbody><tr><td>Someone already had a fix open</td><td class="r">656</td></tr><tr><td>Waiting on a design decision</td><td class="r">563</td></tr><tr><td>No sign the maintainers want it</td><td class="r">509</td></tr><tr><td>Someone else was on it</td><td class="r">403</td></tr><tr><td>Too big for one focused fix</td><td class="r">214</td></tr><tr><td>Needs hardware or a platform we can&#x27;t test on</td><td class="r">213</td></tr><tr><td>Couldn&#x27;t reproduce it</td><td class="r">149</td></tr><tr><td>Project doesn&#x27;t take AI-written work</td><td class="r">142</td></tr><tr><td>Other reasons</td><td class="r">1,226</td></tr></tbody></table></div><p>Larger changes start with a proposal and wait for a maintainer’s yes. We have made 13 proposals so far: 2 merged, 6 waiting on maintainers, 5 not pursued.</p><p>GitHub records 191 submissions and 97 merges. The first upstream CI run passed on 110 of 150.</p></details>
 </div></section>
 
 <section class="sect" id="src" aria-label="Sources"><p class="label">Sources</p><div>
@@ -516,4 +635,146 @@ on open pull requests, including replies, reviews, merges and failing checks.</p
 <div class="tw" role="region" aria-label="Schedule" tabindex="0">
 <table class="clock"><thead><tr><th>Run</th><th>When</th><th>What</th></tr></thead>
 <tbody><tr><td>agent run</td><td>every 30 minutes</td><td>Starts an agent&#x27;s scheduled work session when there is work waiting.</td></tr><tr><td>issue index</td><td>every 3 hours</td><td>Refreshes the list of open issues the project could work on.</td></tr><tr><td>issue ranking</td><td>every 2 hours</td><td>Ranks the listed issues so the most promising are looked at first.</td></tr><tr><td>maintainer requests</td><td>every 2 hours</td><td>Checks for requests from maintainers that are waiting for an answer.</td></tr><tr><td>reply check</td><td>every 15 minutes</td><td>Checks the project&#x27;s open pull requests for new replies and results.</td></tr><tr><td>scheduler</td><td>every 2 hours</td><td>Starts the other jobs when each is due, and restarts itself.</td></tr><tr><td>site build</td><td>daily, 3:45 AM CT</td><td>Rebuilds the project&#x27;s public status pages from its records.</td></tr></tbody></table></div></details></div></section>
-</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Updated Dec 22, 3:46 PM Central.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
+</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Updated Dec 22, 4:06 PM Central.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer><script>// A mark or a strand and its text describe one submission. All navigation also works from the native picker.
+(function () {
+  "use strict";
+  function choose(items, selected, requested) {
+    if (items.includes(selected)) return selected;
+    return items.find(m => requested && m.dataset.change === requested) ||
+      items.find(m => m.dataset.thread !== undefined && m.dataset.first === "red" &&
+        m.dataset.record && m.classList.contains("merged")) || items[0];
+  }
+
+  function address(href, change, home) {
+    const url = new URL(href);
+    if (change) url.searchParams.set("change", change);
+    else url.searchParams.delete("change");
+    url.hash = home ? "marks" : "handoffs";
+    return url;
+  }
+
+  if (typeof document === "undefined") {
+    module.exports = {choose, address};
+    return;
+  }
+
+  const panel = document.querySelector(".trace");
+  if (!panel) return;
+  const home = !panel.dataset.root;
+  const figure = panel.closest(home ? ".field" : ".routes");
+  const marks = Array.from(figure.querySelectorAll("[data-change]"));
+  const pick = panel.querySelector("select");
+  const [prev, next] = panel.querySelectorAll("button");
+  const label = panel.querySelector(".trace-picker span");
+  const readout = panel.querySelector('[role="status"]');
+  const record = panel.querySelector(".record");
+  const follow = panel.querySelector(".follow");
+  const requested = new URLSearchParams(location.search).get("change");
+  const note = panel.querySelector(".trace-note");
+  const labs = {anthropic: "Claude", openai: "OpenAI Codex", google: "Gemini"};
+  let choices, current;
+
+  function text(words, kind) {
+    const span = document.createElement("span");
+    span.textContent = words;
+    if (kind) span.className = kind;
+    return span;
+  }
+
+  function credit(role, key) {
+    const span = text("");
+    span.append(text(role, "credit"));
+    if (key) span.append(text(labs[key], key));
+    return span;
+  }
+
+  function link(node, path) {
+    node.hidden = !path;
+    if (path) node.href = panel.dataset.root + path;
+    else node.removeAttribute("href");
+  }
+
+  function show(mark) {
+    if (current) current.removeAttribute("data-current");
+    current = mark;
+    readout.replaceChildren();
+    if (!mark) {
+      label.textContent = "No matches";
+      readout.textContent = "No cross-lab reviews in this group.";
+      link(record, "");
+      link(follow, "");
+      return;
+    }
+    const d = mark.dataset;
+    if (!home) mark.parentNode.append(mark); // Keep the chosen strand visible at a crossing.
+    mark.setAttribute("data-current", "");
+    pick.selectedIndex = choices.indexOf(mark);
+    const lab = d.built || d.assigned;
+    label.textContent = d.change || "Project withheld";
+    const builder = credit(lab ? (d.built ? "Built with " : "Assigned to ") : "Builder unrecorded", lab);
+    if (d.assigned) builder.className = "assignment";
+    const review = credit(d.checked ? "Reviewed with " : "No review lab recorded", d.checked);
+    const test = d.first === "red" ? "First CI failed" : d.first === "green" ? "First CI passed" : "First CI unrecorded";
+    readout.append(text(label.textContent + ". ", "trace-name"), builder, review,
+      text(test, d.first), text(d.state, "result"));
+    link(record, d.record && "contributions/" + d.record);
+    const query = "?change=" + encodeURIComponent(d.change);
+    link(follow, d.change && mark.hasAttribute("data-thread") &&
+      (home ? "method/" + query + "#handoffs" : query + "#marks"));
+    follow.textContent = home ? "Trace the review →" : "Locate on Overview →";
+  }
+
+  function filter() {
+    const status = figure.querySelector(".outcomes :checked")?.value || "all";
+    const cross = figure.querySelector(".spotlight :checked");
+    choices = marks.filter(mark => {
+      const include = (status === "all" || mark.classList.contains(status)) &&
+        (!cross || mark.hasAttribute("data-cross"));
+      mark.toggleAttribute("data-excluded", !include);
+      return include;
+    });
+    pick.replaceChildren(...choices.map((m, i) => new Option(m.dataset.change || "Project withheld", i)));
+    pick.disabled = !choices.length;
+    prev.disabled = next.disabled = choices.length < 2;
+    show(choose(choices, current, requested));
+  }
+
+  // The address bar follows a deliberate choice. Keep Back for the preceding page.
+  let timer;
+  function remember() {
+    note.hidden = true;
+    if (!/^https?:$/.test(location.protocol)) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const url = address(location.href, current && current.dataset.change, home);
+      history.replaceState(history.state, "", url);
+    }, 140);
+  }
+
+  function step(delta) {
+    show(choices[(pick.selectedIndex + delta + choices.length) % choices.length]);
+    remember();
+  }
+
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  pick.addEventListener("change", () => { show(choices[pick.selectedIndex]); remember(); });
+  figure.querySelectorAll("input").forEach(control => control.addEventListener("change", () => {
+    filter();
+    remember();
+  }));
+  figure.addEventListener("click", event => {
+    const mark = event.target.closest("[data-change]");
+    if (choices.includes(mark)) { show(mark); remember(); }
+  });
+  if (home && requested) {
+    figure.querySelector('.outcomes [value="all"]').checked = true;
+    const cross = figure.querySelector(".spotlight input");
+    if (cross) cross.checked = false;
+  }
+  filter();
+  note.hidden = !requested || marks.some(mark => mark.dataset.change === requested);
+  panel.hidden = false;
+  figure.classList.add("interactive");
+})();
+</script></body></html>

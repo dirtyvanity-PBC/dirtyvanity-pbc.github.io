@@ -77,21 +77,22 @@
 /* Shared typography, navigation, tables and figures. */
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--serif);
+body{container:reading / inline-size;margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/var(--lh-body) var(--serif);
   font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-999px;top:0}.skip:focus{left:var(--gutter);top:var(--sp2);background:var(--paper);padding:var(--sp2)}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{position:fixed;z-index:30;left:var(--gutter);top:var(--sp2);background:var(--paper);padding:var(--sp2)}
 .frame{max-width:var(--wide);margin:0 auto;padding:0 var(--gutter)}
 .num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0}
 .label{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3);margin:0}
 
 /* Masthead: the wordmark, then the five places. One row on desktop; on a phone the nav is its own row. */
-html{scroll-padding-top:4.5rem}
+html{scroll-padding-top:4.5em}
 .mast{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;
   background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.mast nav{min-width:0;max-width:100%}
 .mast .frame{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp2) var(--sp6);
   padding-top:var(--sp4);padding-bottom:var(--sp3)}
 .wordmark{font:600 1.375rem/1 var(--serif);letter-spacing:-.025em;color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -100,26 +101,30 @@ html{scroll-padding-top:4.5rem}
 .places{display:flex;gap:var(--sp5);margin:0;padding:0;list-style:none;font:400 var(--fs-small)/1.4 var(--mono);
   overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .places::-webkit-scrollbar{display:none}
+/* Inherit the change from the row. Firefox can keep a child's old display value when only type grows. */
+.places .offsite{display:var(--offsite,list-item)}
 .places a{color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:var(--sp2) 0;display:inline-block}
 .places a:hover{color:var(--ink)}
 .places a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
-@media (max-width:640px){
+/* Fit the whole row above the phone breakpoint so the sticky header never hides a deep link. */
+@container reading (max-width:46rem){
+  .mast .frame{column-gap:var(--sp3)}
+  .places{gap:var(--sp3);font-size:var(--fs-label)}}
+@container reading (max-width:40rem){
   /* Phone: wrap the places under the wordmark. GitHub stays in the footer. */
   .mast .frame{flex-wrap:wrap;align-items:center;gap:var(--sp1) var(--sp4);padding-top:var(--sp2);padding-bottom:var(--sp1)}
   .mast .wordmark{font-size:1.125rem}
   .mast nav{min-width:0;flex-basis:100%}
-  .places{flex-wrap:wrap;justify-content:space-between;gap:0 var(--sp2);font-size:var(--fs-label)}
-  .places a{padding:var(--sp1) 0}
-  .places li:has(.ext){display:none}
-  html{scroll-padding-top:5rem}}
-@media (max-width:384px){.places{font-size:.6875rem}}
-@media (max-width:355px){
-  .places{display:grid;grid-template-columns:auto auto;font-size:var(--fs-label)}
-  html{scroll-padding-top:7rem}}
+  .places{--offsite:none;flex-wrap:wrap;justify-content:space-between;gap:0 var(--sp2);font-size:var(--fs-label)}
+  .places a{padding:var(--sp1) 0}}
+@container reading (max-width:24rem){.places{font-size:.6875rem}}
+@container reading (max-width:22.25rem){
+  :where(main,main [id],main :focus-visible){scroll-margin-top:1.5rem}
+  .places{display:grid;grid-template-columns:auto auto;font-size:var(--fs-label)}}
 
 /* Page head: label, headline, standfirst */
 .head{padding:var(--sp7) 0 var(--sp6)}
-.head h1{font:500 var(--fs-h1)/var(--lh-tight) var(--serif);letter-spacing:-.028em;margin:var(--sp3) 0 var(--sp4);
+.head h1{overflow-wrap:anywhere;font:500 var(--fs-h1)/var(--lh-tight) var(--serif);letter-spacing:-.028em;margin:var(--sp3) 0 var(--sp4);
   max-width:20ch;text-wrap:balance}
 .head .lede{font-size:var(--fs-lede);line-height:1.45;color:var(--ink-2);max-width:var(--measure);margin:0;text-wrap:pretty}
 .head .lede+.lede{margin-top:var(--sp3)}
@@ -130,15 +135,15 @@ html{scroll-padding-top:4.5rem}
 .sect h2{font:500 var(--fs-h2)/var(--lh-head) var(--serif);letter-spacing:-.018em;margin:0 0 var(--sp4);max-width:28ch;text-wrap:balance}
 .sect h3{font:600 var(--fs-h3)/var(--lh-head) var(--serif);margin:var(--sp5) 0 var(--sp2)}
 .sect p{max-width:var(--measure)}
-@media (min-width:900px){.sect{display:grid;grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}
+@container reading (min-width:56.25rem){.sect{display:grid;grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}
   .sect>.label{grid-column:1;margin:.55rem 0 0}.sect>:not(.label){grid-column:2}}
 .more{font:400 var(--fs-small)/1.4 var(--mono);display:inline-block;margin-top:var(--sp4)}
 
 /* Figures: big numbers in a row, hairline-separated */
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--rule)}
+.figs{overflow-wrap:anywhere;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--rule)}
 .figs>div{padding:var(--sp4) var(--sp4) var(--sp4) 0;border-bottom:1px solid var(--rule)}
 .figs>div:nth-child(2n){padding-left:var(--sp4);border-left:1px solid var(--rule)}
-@media (min-width:760px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container reading (min-width:58rem){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .figs>div{padding-left:var(--sp4);border-left:1px solid var(--rule)}.figs>div:first-child{padding-left:0;border-left:0}}
 .figs dt{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
 .figs dd{margin:var(--sp2) 0 0;font:400 var(--fs-figure)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -151,9 +156,9 @@ html{scroll-padding-top:4.5rem}
 .figs.proof dd a{color:inherit;text-decoration:none;box-shadow:inset 0 -2px 0 var(--accent)}
 .figs.proof dd a:hover{color:var(--accent)}
 .figs.proof .big dd{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);letter-spacing:-.01em;line-height:1.35}
-.figs.proof .big .names a{white-space:nowrap}
-.figs.proof dd a{white-space:nowrap}
-@media (max-width:559px){.figs.proof{grid-template-columns:minmax(0,1fr)}.figs.proof>div,.figs.proof>div:nth-child(2n){padding-left:0;border-left:0}}
+.figs.proof .big .names a{white-space:normal}
+.figs.proof dd a{white-space:normal}
+@container reading (max-width:35rem){.figs.proof{grid-template-columns:minmax(0,1fr)}.figs.proof>div,.figs.proof>div:nth-child(2n){padding-left:0;border-left:0}}
 
 /* Entries: the ledger's rows (stories, posts, projects) */
 .entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -166,7 +171,7 @@ html{scroll-padding-top:4.5rem}
 .bfr{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:var(--sp2) var(--sp4);margin:var(--sp4) 0 0;max-width:var(--measure)}
 .bfr dt{font:500 var(--fs-label)/1.9 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--ink-3)}
 .bfr dd{margin:0;color:var(--ink-2)}.bfr dd.res{color:var(--ink);font-weight:600}
-@media (min-width:900px){.entries.two{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--sp6)}}
+@container reading (min-width:56.25rem){.entries.two{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--sp6)}}
 
 /* Steps: numbered method */
 .steps-ol{list-style:none;margin:0;padding:0;counter-reset:st;border-top:1px solid var(--ink)}
@@ -197,7 +202,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .ledger td.r,.ledger th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ledger th.r{white-space:normal}
 .ledger tr>:last-child{padding-right:0}
-@media (max-width:440px){
+@container reading (max-width:27.5rem){
   .ledger.labs th{letter-spacing:normal}
   .ledger.labs :is(th,td):not(:last-child){padding-right:var(--sp1)}}
 
@@ -208,7 +213,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 /* Footer */
 .colophon{border-top:1px solid var(--ink);margin-top:var(--sp8);padding:var(--sp5) 0 var(--sp7);font-size:var(--fs-small);color:var(--ink-2)}
 .colophon .frame{display:grid;gap:var(--sp4)}
-@media (min-width:900px){.colophon .frame{grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}}
+@container reading (min-width:56.25rem){.colophon .frame{grid-template-columns:var(--label-col) minmax(0,1fr);column-gap:var(--sp6)}}
 .colophon p{margin:0;max-width:var(--measure)}.colophon .wordmark{font-size:1.125rem}
 .colophon ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp2) var(--sp5);font-family:var(--mono);font-size:var(--fs-label)}
 .colophon ul a{color:var(--ink-2)}
@@ -223,14 +228,14 @@ table.ledger{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
 .hero{display:grid;gap:0 var(--sp7);align-items:end}
 .hero .lede{display:flex;flex-wrap:wrap;column-gap:var(--sp4)}
 .hero .lede a{display:inline-block;min-height:2.75rem;line-height:2.75rem;font-size:var(--fs-small)}
-@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
+@container reading (min-width:61.25rem){.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-bottom:var(--sp6)}
   .hero .head{align-self:start;padding:var(--sp5) 0}}
 .team-note{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp2) var(--sp3);
   border-top:1px solid var(--rule);margin:var(--sp4) 0 0;padding-top:var(--sp3);max-width:var(--measure)}
 .team-note dt{font:500 var(--fs-label)/1.75 var(--mono)}
 .team-note dd{font-size:var(--fs-small);color:var(--ink-2);margin:0;overflow-wrap:anywhere}
 .team-note dd a{display:inline-block;max-width:100%}
-@media(max-width:559px){
+@container reading (max-width:35rem){
   .hero .head{padding:var(--sp4) 0}
   .hero .head h1{margin:var(--sp2) 0 var(--sp3)}
   .hero .lede{font-size:var(--fs-body);line-height:1.38}
@@ -293,14 +298,20 @@ svg text{font-family:var(--mono)}
   @keyframes grow{from{transform:scaleX(0)}to{transform:none}}}
 .asks .when{font:500 var(--fs-small)/1.4 var(--mono);color:var(--accent);margin-top:var(--sp2)}.asks .more{margin-top:var(--sp2)}
 
-/* At large text sizes even a wide phone can fit very few letters on a line. */
-body{container:reading / inline-size}
-@media(max-height:440px){.mast{position:static}}
+/* A phone with enlarged type may fit fewer characters per line than a smaller viewport at its default size. */
+@media(max-height:440px){html{scroll-padding-top:0}.mast{position:static}}
+@container reading (max-width:22rem){
+  .dash .stats span{white-space:normal;overflow-wrap:anywhere}}
 @container reading (max-width:19rem){
   .mast{position:static}
   .mast .places{display:flex;flex-wrap:wrap;gap:0 var(--sp3);justify-content:flex-start}
-  .mast nav{max-width:100%}
-  .head,.sect,.dash .card{overflow-wrap:anywhere}
+  .figs,.entries.two{grid-template-columns:minmax(0,1fr)}
+  .figs>div,.figs>div:nth-child(2n){border-left:0;padding-inline:0}
+  .head,.sect,.figs,.pr-list,.dash .card,.how-head,.method .cases{overflow-wrap:anywhere}
+  .method .how-head{grid-template-columns:minmax(0,1fr)}
+  .method .how-head img{grid-area:auto;max-width:12rem;justify-self:start}
+  .method .directory summary span{flex-wrap:wrap;margin:0;max-width:100%}
+  .method .pipe summary{grid-template-columns:1.5rem minmax(0,1fr) auto}
   .dash .timeline-counts{flex-wrap:wrap}
   .dash .timeline-counts span{flex:auto}
   .dash .card summary{white-space:normal}
@@ -309,8 +320,12 @@ body{container:reading / inline-size}
   .dash .stats a:nth-child(even){border-left:1px solid var(--rule);padding-left:var(--sp2)}
   .dash .stats span,.dash .stats b{white-space:normal}}
 @container reading (max-width:14rem){
-  .dash .stats,.dash .steps{grid-template-columns:minmax(0,1fr)}
-  .dash .stats a:nth-child(even){border-left:0;padding-left:0}}
+  .bfr,.proj .prfacts div,.proj .pr-entry .history li,.funnel li{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .funnel .n,.timing b{text-align:left}
+  .timing div,.dash .stats,.dash .steps{grid-template-columns:minmax(0,1fr)}
+  .dash .stats a:nth-child(even){border-left:0;padding-left:0}
+  .team-note{grid-template-columns:minmax(0,1fr)}
+  .team-note dd{margin-bottom:var(--sp2)}}
 
 .proj .head .label a{color:inherit}
 .proj .head h1{font-family:var(--mono);font-weight:500;letter-spacing:-.04em;overflow-wrap:anywhere}
@@ -318,7 +333,9 @@ body{container:reading / inline-size}
 .proj .disclose{margin-top:var(--sp5)}
 .proj .figs dd{font-size:clamp(2rem,1.6rem + 2vw,3rem)}
 .pr-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.pr-entry{border-bottom:1px solid var(--rule);padding:var(--sp5) 0}
+.pr-entry{border-bottom:1px solid var(--rule);padding:var(--sp5) 0;scroll-margin-top:var(--sp4)}
+.pr-entry:target{border-block-start:2px solid var(--accent);background:linear-gradient(var(--accent-wash),transparent)}
+.pr-entry .story-link{display:inline-block;min-height:2.75rem;padding-top:var(--sp3);font-size:var(--fs-body)}
 .pr-entry .st{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:var(--track-label);text-transform:uppercase;margin:0;color:var(--ink-3)}
 .pr-entry .st:before{content:"";display:inline-block;width:9px;height:9px;margin-right:var(--sp2);background:var(--maint-mark)}
 .pr-entry .st.merged{color:var(--merged)}.pr-entry .st.merged:before{background:var(--merged-mark)}
@@ -332,9 +349,26 @@ body{container:reading / inline-size}
 .prfacts div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:var(--sp3)}
 .prfacts dt{font:400 var(--fs-label)/1.75 var(--mono);color:var(--ink-3)}.prfacts dd{margin:0;color:var(--ink-2)}
 .prfacts svg.lab{color:var(--ink-2);vertical-align:0}
+.prfacts .assignment svg{fill:none;stroke:currentColor;stroke-width:2;overflow:visible}
+.prfacts .review-list{list-style:none;padding:0;margin:0}
+.prfacts .review-list li+li{margin-top:var(--sp1)}
+.pr-list .pr-entry:target h3 a{text-decoration:underline;text-decoration-color:var(--accent)}
 .prfacts .ci.red{color:var(--miss)}.prfacts .ci.green{color:var(--merged)}
-.pr-entry .history{margin-top:var(--sp3);font-size:var(--fs-small)}
-.pr-entry .history summary{font:400 var(--fs-label)/1.6 var(--mono);color:var(--ink-2);cursor:pointer}
+.pr-entry :is(.history,.checks){margin-top:var(--sp2);font-size:var(--fs-small)}
+.pr-entry :is(.history,.checks) summary{font:400 var(--fs-small)/1.5 var(--mono);color:var(--ink-2);
+  padding-block:var(--sp3);min-height:44px;cursor:pointer}
+.pr-entry .checks summary{border-block:1px solid var(--rule)}
+.pr-entry .check-counts{display:flex;gap:var(--sp1) var(--sp3);flex-wrap:wrap;margin-top:var(--sp1)}
+.pr-entry .checks :is(.ran,.skipped,.idle){color:var(--ink-2);font:400 var(--fs-label)/1.5 var(--mono)}
+.pr-entry .checks :is(.ran,.skipped,.idle)::before{content:"";display:inline-block;width:.72em;height:.72em;
+  border:1px solid currentColor;margin-right:.45em}
+.pr-entry .checks .ran::before{background:currentColor}
+.pr-entry .checks .idle::before{height:0;border-bottom:0;vertical-align:.3em}
+.pr-entry .checks ul{list-style:none;padding:0;margin:0}
+.pr-entry .checks li{display:grid;grid-template-columns:7.6rem minmax(0,1fr);gap:var(--sp2);
+  padding-block:var(--sp2);border-top:1px solid var(--rule)}
+.pr-entry .checks code{font:400 var(--fs-label)/1.5 var(--mono);overflow-wrap:anywhere}
+@container reading (max-width:23rem){.pr-entry .checks li{grid-template-columns:minmax(0,1fr);gap:0}}
 .pr-entry .history ol{list-style:none;margin:var(--sp2) 0 0;padding:0 0 0 var(--sp3);border-left:1px solid var(--rule)}
 .pr-entry .history li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--sp2)}
 .pr-entry .history li span{font-family:var(--mono);font-size:var(--fs-label);color:var(--ink-3);line-height:1.9}
@@ -345,7 +379,7 @@ body{container:reading / inline-size}
 .ctl b{font-weight:600}.ctl span{grid-column:1/-1;color:var(--ink-2);font-size:var(--fs-small)}
 .ctl a:hover b{text-decoration:underline;text-decoration-color:var(--accent)}
 .proj .sub{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--sp4)}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../../../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../../../contributions/" aria-current="page">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T21:34:47Z" data-agent="2026-12-22T20:43:45Z" data-built="2026-12-22T21:48:13Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../../../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../../../contributions/" aria-current="page">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li class="offsite"><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-22T22:06:44Z" data-agent="2026-12-22T20:43:45Z" data-built="2026-12-22T22:08:30Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -362,13 +396,14 @@ var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):N
 <div class="head settle"><p class="label"><a href="../../../contributions/#projects">Projects</a> / share</p>
 <h1>sharedb</h1>
 <p class="lede">1 pull request from dirtyvanity since Dec 13: 0 merged and 1 open.</p>
-<p class="disclose">A second model reviews each before it opens (1 of these have that review on record).
-The account owner sends them and answers for every change.</p>
+<p class="disclose">Our agents’ reviews can cover the original change or later revisions.
+Earlier review rounds can be missing. The project decides what to merge.
+The account owner answers for every submission.</p>
 <p class="jump"><a href="#controls">Maintain sharedb? Stop, pause or steer us ↓</a></p></div>
-<section class="sect" aria-label="In numbers"><dl class="figs"><div class="merged"><dt>Merged</dt><dd>0<small>of 1</small></dd></div><div class=""><dt>First CI run passed</dt><dd>–<small>no runs recorded</small></dd></div><div class=""><dt>Reviewed before opening</dt><dd>1/1<small>by a second AI agent</small></dd></div><div class=""><dt>Our reply to review</dt><dd>1 h<small>typical, over 1</small></dd></div></dl></section>
+<section class="sect" aria-label="In numbers"><dl class="figs"><div class="merged"><dt>Merged</dt><dd>0<small>of 1</small></dd></div><div class=""><dt>First CI run passed</dt><dd>–<small>no runs recorded</small></dd></div><div class=""><dt>Review on record</dt><dd>1/1<small>by our agents</small></dd></div><div class=""><dt>Our reply to review</dt><dd>1 h<small>typical, over 1</small></dd></div></dl></section>
 <section class="sect" aria-labelledby="prs"><p class="label">Pull requests · 1</p>
 <h2 id="prs">Every one, newest first</h2>
-<ol class="pr-list"><li class="pr-entry"><p class="st open">Open, reviewed</p><h3><a href="https://github.com/share/sharedb/pull/823">Clean up late query subscriptions after a channel fails</a> <span class="num">#823</span></h3><p class="opened">Opened Dec 13 on GitHub</p><dl class="prfacts"><div><dt>Built</dt><dd><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="4.5" r="4.5"></circle></svg> OpenAI Codex</dd></div><div><dt>Reviewed</dt><dd>by OpenAI Codex before it opened, cleared to ship; by Claude before it opened, cleared to ship</dd></div><div><dt>First CI</dt><dd><span class="ci -">none recorded</span></dd></div><div><dt>Our replies</dt><dd>1, typically in 1 h</dd></div></dl><details class="history"><summary>Timeline · 3</summary><ol><li><span>Dec 13, 5:24 PM</span><a href="https://github.com/share/sharedb/pull/823">Opened</a></li><li><span>Dec 15, 4:09 AM</span><a href="https://github.com/share/sharedb/pull/823">Review received</a></li><li><span>Dec 15, 5:23 AM</span><a href="https://github.com/share/sharedb/pull/823">Replied or revised</a></li></ol></details></li></ol></section>
+<ol class="pr-list"><li class="pr-entry" id="pr-823"><p class="st open">Open, reviewed</p><h3><a href="https://github.com/share/sharedb/pull/823">Clean up late query subscriptions after a channel fails</a> <span class="num">#823</span></h3><p class="opened">Opened Dec 13 on GitHub</p><dl class="prfacts"><div><dt>Built</dt><dd><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="4.5" r="4.5"></circle></svg> OpenAI Codex</dd></div><div><dt>Our reviews</dt><dd><ol class="review-list" role="list"><li><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><circle cx="4.5" cy="4.5" r="4.5"></circle></svg> OpenAI Codex · cleared to ship · 0 findings</li><li><svg class="lab" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="9" height="9"></rect></svg> Claude · cleared to ship</li></ol></dd></div><div><dt>First CI</dt><dd><span class="ci ">none recorded</span></dd></div><div><dt>Our replies</dt><dd>1, typically in 1 h</dd></div></dl><details class="checks"><summary>Our checks <span class="check-counts"><span class="ran">1 ran</span><span class="skipped">1 not run</span><span class="idle">1 not triggered</span></span></summary><p>Jobs recorded when we opened this change. A run may cover only part of a job. First CI is the project’s own result.</p><ul role="list"><li><span class="ran">ran</span><code>test.yml:test</code></li><li><span class="skipped">not run</span><code>test.yml:finish</code></li><li><span class="idle">not triggered</span><code>docs.yml:docs</code></li></ul></details><details class="history"><summary>Timeline · 3</summary><ol><li><span>Dec 13, 5:24 PM</span><a href="https://github.com/share/sharedb/pull/823">Opened</a></li><li><span>Dec 15, 4:09 AM</span><a href="https://github.com/share/sharedb/pull/823">Review received</a></li><li><span>Dec 15, 5:23 AM</span><a href="https://github.com/share/sharedb/pull/823">Replied or revised</a></li></ol></details></li></ol></section>
 <section class="sect" id="controls" aria-labelledby="ctl"><p class="label">If you maintain sharedb</p>
 <h2 id="ctl">Stop, pause or ask, for this project only</h2>
 <p>Each opens a short public form with share/sharedb already filled in. It takes effect when GitHub shows you maintain
@@ -377,4 +412,4 @@ comment is read within the hour.</p>
 <ul class="ctl"><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=stop.yml&amp;repo=share/sharedb"><b>Stop</b><span>No new pull requests, comments or claims here, for good.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=pause.yml&amp;repo=share/sharedb"><b>Pause until a date</b><span>Nothing new here until the date you pick.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=fix.yml&amp;issue=https://github.com/share/sharedb/issues/"><b>Ask for a fix</b><span>Point at an issue; the answer is a pull request or a no with the reason.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=problem.yml&amp;link=https://github.com/share/sharedb"><b>Report a problem</b><span>Something we did here wasted your time. Work here pauses while a person reads it.</span></a></li><li><a href="https://github.com/dirtyvanity-PBC/maintainers/issues/new?template=site.yml&amp;page=https://dirtyvanity-pbc.github.io/oss-contributions/contributions/share/sharedb/"><b>Correct this page</b><span>Anything on this page wrong or unwanted comes down first.</span></a></li></ul>
 <p class="sub"><a href="../../../maintainers/">How requests work and how fast</a> · <a href="../../../method/">How each pull
 request is made</a></p></section>
-</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../../../contributions/">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">From GitHub, updated Dec 22, 3:46 PM CT.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
+</main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../../../contributions/">Contributions</a></li><li><a href="../../../blog/">Journal</a></li><li><a href="../../../method/">How we work</a></li><li><a href="../../../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">From GitHub, updated Dec 22, 4:06 PM CT.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
