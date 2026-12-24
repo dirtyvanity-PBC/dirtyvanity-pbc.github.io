@@ -9,181 +9,7 @@
 <meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>:root{color-scheme:light;--bg:#f4f4f2;--card:#fff;--ink:#191919;--ink2:#666;--ink3:#8a8a8a;--grid:#e7e7e7;
---axis:#c2c2c2;--s1:#257de0;--good:#006c10;--goodm:#0aac23;--warn:#fbb315;--bad:#dc3c3d;--ring:rgba(11,11,11,.08);
---tint:#f6f6f4;--wash:rgba(10,172,35,.08)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;
---ink3:#7a7a7a;--grid:#303030;--axis:#5a5a5a;--s1:#338ced;--good:#53c556;--goodm:#0aac23;--bad:#eb6263;
---ring:rgba(255,255,255,.08);--tint:#222;--wash:rgba(10,172,35,.12)}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
-padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 28px)}
-main{max-width:600px;margin:0 auto}
-header{margin:18px 4px 14px}h1{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0}
-header.top{margin:22px 6px 18px}header.top h1{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px}
-h1 a{color:inherit;font-weight:700}.meta{font-size:14px;color:var(--ink2);margin:4px 0 0}
-.eyebrow{font-size:12px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.07em;margin:0}
-h2{font-size:13px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
-.eyebrow+h2{font-size:20px;line-height:1.25;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:4px 0 14px}
-.card{background:var(--card);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 0 0 1px var(--ring)}
-.hero{background:linear-gradient(180deg,var(--wash),transparent 70%),var(--card);padding:22px 18px 18px}
-.big{font-size:64px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--good)}
-.big small{font-size:22px;color:var(--ink);font-weight:600;letter-spacing:0;margin-left:6px}
-.sub{color:var(--ink2);font-size:14px;margin-top:8px}.sub b{color:var(--ink)}
-.seg{display:flex;gap:2px;height:8px;margin:18px 0 10px}.seg i{display:block;min-width:3px;border-radius:4px}
-.seg i.good,.sw.good{background:var(--goodm)}.seg i.them,.sw.them{background:var(--axis)}
-.seg i.us,.sw.us{background:var(--warn)}.seg i.bad,.sw.bad{background:var(--bad)}
-.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:4px}
-.keys b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums;margin-right:4px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin:0 0 14px}
-.pulse{width:8px;height:8px;background:var(--goodm);box-shadow:0 0 0 3px var(--wash)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
-.stats div{display:flex;flex-direction:column;min-width:0}.stats span{font-size:12px;color:var(--ink2);white-space:nowrap}
-.stats b{font-size:24px;line-height:1.15;font-weight:650;letter-spacing:-.01em;margin-top:2px;white-space:nowrap}
-.stats .sw{width:8px;height:8px;border-radius:2px;vertical-align:0}
-.status .seg{margin:18px 0 10px}.note{font-size:13px;color:var(--ink2);margin:0}.note b{color:var(--ink)}
-.note .sw{width:8px;height:8px;border-radius:2px;vertical-align:0}
-.foot{font-size:12px;color:var(--ink3);margin:10px 0 0;padding-top:10px;border-top:1px solid var(--grid)}
-.lead+.tiles{margin-top:14px}
-.stats a{display:flex;flex-direction:column;min-width:0;color:inherit;border-radius:8px}.stats a:active{background:var(--tint)}
-.tile a{display:flex;flex-direction:column;color:inherit;padding:11px 12px;border-radius:12px}.tile a:active{background:var(--grid)}
-.ed{display:inline-block;width:10px;height:10px;margin-top:5px}.ed.openai{border-radius:50%}.ed.google{transform:rotate(45deg) scale(.85)}.ed.good{background:var(--goodm)}
-.ed.manual{clip-path:polygon(50% 0,100% 100%,0 100%)}.ed.ours.unknown{height:2px;margin-top:9px}
-.ed.bad{background:var(--bad)}.ed.us{background:var(--warn)}.ed.them{background:var(--axis)}.ed.ours{background:var(--s1)}
-.ev{grid-template-columns:18px 1fr}#latest .day:first-child,.card>.day:first-of-type{margin-top:0}
-.day24{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 10px;font-size:12px;color:var(--ink2);margin:12px 0 0;
-padding:10px 12px;background:var(--tint);border-radius:10px}.day24 em{grid-column:1/-1;font-style:normal;font-weight:600;
-text-transform:uppercase;letter-spacing:.06em;font-size:11px}.day24 span{display:flex;flex-direction:column}
-.day24 b{color:var(--ink);font-size:18px;line-height:1.2}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);margin:16px -18px -18px;border-top:1px solid var(--grid)}
-.kpis div{padding:14px 10px 16px 18px;display:flex;flex-direction:column;min-width:0}
-.kpis div+div{border-left:1px solid var(--grid)}.kpis b{font-size:24px;line-height:1.1;letter-spacing:-.01em}
-.kpis span{font-size:13px;font-weight:600;margin-top:4px}.kpis em{font-style:normal;font-size:12px;color:var(--ink2);
-line-height:1.3;margin-top:2px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:0;padding:0}
-.tile{border:0;background:var(--tint);border-radius:12px;padding:0;display:flex;flex-direction:column;min-width:0}
-.tile b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile span{font-size:12px;color:var(--ink2);
-margin-top:1px;font-variant-numeric:tabular-nums}
-.pips{display:flex;gap:3px;margin-top:8px}.pips i{width:6px;height:6px;background:var(--goodm)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
-details{border-top:1px solid var(--grid)}details:first-of-type{border-top:0}
-.list+details,.how-list+details,.keys+details{border-top:1px solid var(--grid)}
-summary{display:flex;align-items:center;gap:2px;padding:12px 0;font-weight:600;cursor:pointer;list-style:none}
-summary .n{margin-left:6px}
-summary::-webkit-details-marker{display:none}summary:after{content:"›";margin-left:auto;color:var(--ink3);
-font-size:20px;line-height:1;transition:transform .15s}details[open] summary:after{transform:rotate(90deg)}
-.n{color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
-ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--grid)}details ul{margin-bottom:6px}
-ul.list>li:first-child{border-top:0}details ul.list>li:first-child{border-top:1px solid var(--grid)}
-a{color:var(--s1);text-decoration:none}
-a.row{display:block;padding:11px 0;color:inherit}a.row:active{background:var(--tint)}
-.ttl{display:block;font-size:15px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
-#merged .ttl{font-weight:500}
-.pr{display:flex;gap:8px;font-size:13px;color:var(--ink2);margin-top:3px}.pr .r{color:var(--s1);font-weight:600}
-.pr .d{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-.chip{font-size:12px;border-radius:999px;padding:1px 8px;background:var(--tint);color:var(--ink2);white-space:nowrap;
-font-weight:500}.chip.merged,.chip.opened{color:var(--good)}
-.how-list li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0}.how-list li:first-child{border-top:0;padding-top:2px}
-.ic{width:36px;height:36px;padding:8px;border-radius:10px;background:var(--tint);color:var(--ink)}
-.how-list b{font-size:15px}.how-list p{margin:2px 0 0;font-size:14px;color:var(--ink2)}.how-list p b{color:var(--ink);font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;list-style:none;margin:0 0 8px;padding:0;counter-reset:s}
-.steps li{border:0;background:var(--tint);padding:10px 10px 9px;font-size:12px;color:var(--ink2);display:flex;flex-direction:column}
-.steps li:first-child{border-radius:10px 0 0 10px}.steps li:last-child{border-radius:0 10px 10px 0}
-.steps b{font-size:20px;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
-.steps li.merged b{color:var(--good)}
-footer{color:var(--ink3);font-size:12px;line-height:1.6;text-align:center;margin-top:20px}
-.ev{display:grid;grid-template-columns:26px 1fr;gap:0 6px;padding:10px 0}.ev .i{font-size:16px;line-height:1.4}
-.ev .w{min-width:0}.ev .h{display:flex;gap:8px;font-size:14px}.ev .h .d{margin-left:auto;color:var(--ink2);
-font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}.ev .h a{font-weight:600}
-.ev .t{font-size:13px;color:var(--ink2);margin-top:1px;overflow-wrap:anywhere}
-.day{font-size:12px;font-weight:600;color:var(--ink2);margin:16px 0 2px;text-transform:uppercase;letter-spacing:.06em}
-.more{display:block;margin-top:6px;padding-top:12px;border-top:1px solid var(--grid);font-weight:600;font-size:15px}
-.stat{display:flex;align-items:baseline;gap:8px;margin:2px 0 8px}.stat b{font-size:32px;line-height:1;
-font-variant-numeric:tabular-nums}.stat span{color:var(--ink2);font-size:14px}
-p.sub{margin:8px 0 0}
-.how{font-size:13px;line-height:1.45;color:var(--ink2);margin:10px 0 0;padding-left:12px;border-left:2px solid var(--grid)}
-.lead{font-size:17px;line-height:1.4;margin:10px 0 0}
-.pr .st{color:var(--ink3);white-space:nowrap}
-
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-a.more-card{display:flex;justify-content:space-between;font-weight:600;font-size:15px;color:var(--s1)}
-@media (min-width:720px){header.top h1{font-size:38px}.big{font-size:76px}}
-.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);margin:6px 0 10px}
-.lg i{display:inline-block;margin-right:6px;vertical-align:middle}.lg i.bar{width:14px;height:6px;border-radius:2px}
-.lg i.line{width:14px;height:2px;border-radius:1px}.lg i.dot{width:9px;height:9px}
-svg{width:100%;height:auto;display:block}.ax text,svg text.end{font-size:11px;fill:var(--ink2);font-variant-numeric:tabular-nums}
-h3{font-size:16px;line-height:1.3;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--grid)}
-h3:first-of-type{margin-top:0;padding-top:0;border-top:0}.cap{font-size:13px;color:var(--ink2);margin-top:8px}
-.cap.coverage-key{font:400 12px/1.6 var(--mono);padding-left:22px}
-.coverage-key span{display:block;font:600 14px/1.5 var(--serif);color:var(--ink)}
-.coverage-key span:before{content:"";display:inline-block;width:14px;height:13px;margin:0 8px 0 -22px;
-  background:color-mix(in srgb,var(--ink2) 14%,transparent);border-top:3px solid var(--ink2);border-left:1px dashed var(--ink2)}
-.timeline-counts,.timeline-day{font:400 var(--fs-label)/1.4 var(--mono);color:var(--ink2)}
-.timeline-counts{display:flex;justify-content:space-between;gap:var(--sp2);margin:var(--sp4) 0}
-.timeline-counts span{border-top:2px solid var(--s1);padding-top:var(--sp1)}
-.timeline-counts .approved{border-top:2px dashed var(--ink)}
-.timeline-counts .merged{border-color:var(--merged-mark)}
-.timeline-counts b{display:block;font:500 clamp(1.5rem,4vw,2rem)/1.3 var(--mono);color:var(--ink)}
-.timeline-day{text-align:center;margin-bottom:var(--sp4)}
-.timeline-day span{display:block}
-.timeline-day input{width:calc(83% + 1rem);height:40px;accent-color:var(--accent);cursor:pointer;margin:0}
-.first-red{display:inline-block;width:8px;height:8px;background:var(--miss-mark)}
-@media(max-width:440px){.timeline .ax text{font-size:12px}}
-@media(min-width:600px){.timeline .ax text{font-size:8px}}
-:root{--bg:#f7f6f2;--panel:#efede7;--card:#fff;--deep1:#0b3d1a;--deep2:#0f5a26}
-@media (prefers-color-scheme:dark){:root{--bg:#0c0c0b;--panel:#151514;--card:#1d1d1b;--deep1:#0a2a13;--deep2:#0d4220}}
-body{font-feature-settings:"ss01"}
-header.top h1{font-size:36px;font-weight:500;line-height:1.05;letter-spacing:-.035em;margin:10px 0 12px}
-.eyebrow+h2{font-size:26px;font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:6px 0 12px}
-.card{border-radius:22px;padding:20px;margin:0 0 16px;box-shadow:0 0 0 1px var(--ring),0 1px 2px rgba(0,0,0,.03),
-0 12px 32px -18px rgba(0,0,0,.18)}
-.panel{background:var(--panel);box-shadow:0 0 0 1px var(--ring)}
-.intro{font-size:15px;color:var(--ink2);margin:-4px 0 16px}
-.stats{gap:8px}.stats a{background:var(--card);border-radius:14px;padding:12px 12px 11px;box-shadow:0 0 0 1px var(--ring),
-0 6px 16px -12px rgba(0,0,0,.25)}.stats b{font-size:28px;font-weight:450;letter-spacing:-.03em}
-.status .live{margin-bottom:12px}.day24{background:var(--card);box-shadow:0 0 0 1px var(--ring)}
-.status .foot{border-top:0;padding-top:0}
-.stats a:last-child:nth-child(3n+1){grid-column:1/-1}
-.flow{list-style:none;margin:0;padding:0;position:relative}
-.flow:before{content:"";position:absolute;left:19px;top:20px;bottom:30px;width:2px;background:var(--grid);border-radius:1px}
-.flow li{border:0;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:0 0 10px;position:relative}
-.flow li>div{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 0 0 1px var(--ring)}
-.flow .node{width:40px;height:40px;border-radius:2px;background:var(--card);display:grid;place-items:center;
-box-shadow:0 0 0 1px var(--ring),0 0 0 5px var(--panel);position:relative;z-index:1}
-.flow .node .ic{width:22px;height:22px;padding:0;background:none}
-.flow li.last .node{background:var(--goodm);color:#fff}.flow b{font-size:15px;font-weight:600}
-.flow p{margin:2px 0 0;font-size:14px;color:var(--ink2);line-height:1.4}
-.flow .pill{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--ink);
-background:var(--panel);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
-.feature{background:linear-gradient(160deg,var(--deep2),var(--deep1));color:#f1f7f2;box-shadow:0 18px 40px -22px rgba(10,80,30,.6)}
-.feature .eyebrow{color:rgba(241,247,242,.7)}.feature h2,.feature .ttl{color:#fff}.feature li,.feature details,
-.feature details ul.list>li:first-child{border-color:rgba(255,255,255,.14)}.feature .pr{color:rgba(241,247,242,.72)}
-.feature .pr .r{color:#9ee6ad}.feature .pr .st{color:rgba(241,247,242,.6)}.feature summary,.feature summary:after,
-.feature .n{color:#e6f3e8}
-.tile{background:var(--card);box-shadow:0 0 0 1px var(--ring),0 6px 16px -12px rgba(0,0,0,.25)}
-.tiles{gap:10px}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:none}
-.grp{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink2);
-margin:14px 0 2px;text-transform:uppercase}.grp .n{margin-left:0}.sw.ours{background:var(--s1)}
-#desk .sub strong{color:var(--ink)}.facts{display:block;font-size:13px;color:var(--ink2);margin-top:3px}
-.qstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:12px 0 4px}.qstats span{display:flex;
-flex-direction:column;gap:6px;font-size:11px;line-height:1.3;color:var(--ink2);background:var(--tint);border-radius:10px;padding:8px 9px}
-.qstats strong{margin-top:auto;display:flex;align-items:center;color:var(--ink);font-size:20px;line-height:1.2;font-weight:550;
-font-variant-numeric:tabular-nums}
-.qstats+.grp{margin-top:22px}.qstats em{font-style:normal}.qstats .sw{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}
-table.mo{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:10px 0 4px}
-.mo th,.mo td{padding:8px 4px;border-top:1px solid var(--grid);text-align:right}.mo thead th{border-top:0;font-size:11px;
-font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}.mo th[scope=row]{text-align:left;
-font-weight:600}.mo .up{color:var(--good)}.mo .dz{color:var(--ink2)}
-.spark{margin-top:12px}.spark>div{margin-bottom:10px}.spark span{display:block;font-size:12px;color:var(--ink2);
-margin-bottom:4px}.spark svg{width:100%;height:auto;display:block}.spark text{font-size:11px;fill:var(--ink2)}
-.wnote{display:block;font-size:14px;line-height:1.4;color:var(--ink2);margin-top:3px}
-#desk .list>li{border-top:1px solid var(--grid)}#desk .list>li:first-child{border-top:0}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-@media (min-width:720px){header.top h1{font-size:48px}.eyebrow+h2{font-size:32px}}
-/* Shared colors, fonts and sizes. */
+<style>/* Shared colors, fonts and sizes. */
 @font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
   font-weight:200 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
@@ -504,24 +330,138 @@ svg text{font-family:var(--mono)}
   .dash .stats a:nth-child(even){border-left:0;padding-left:0}
   .team-note{grid-template-columns:minmax(0,1fr)}
   .team-note dd{margin-bottom:var(--sp2)}}
-/* Contributions uses the shared palette and ledger layout. */
-:root{--bg:var(--paper);--card:var(--paper);--panel:var(--paper);--tint:var(--paper-2);--ink2:var(--ink-2);
-  --ink3:var(--ink-3);--grid:var(--rule);--axis:var(--maint-mark);--s1:var(--accent);--good:var(--merged);
-  --goodm:var(--merged-mark);--warn:var(--onus-mark);--bad:var(--miss-mark);--ring:transparent;
-  --wash:rgba(10,172,35,.1);--deep1:var(--paper);--deep2:var(--paper)}
-body{font:400 var(--fs-body)/var(--lh-body) var(--serif);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main.dash{max-width:var(--wide)}
-.mast li,.colophon li,.places li{border:0}
-.colophon{text-align:left}
-header.mast{margin:0}
-/* Numbers are set in mono, everywhere on this page */
-b,strong,.stats b,.big,.kpis b,.steps b,.stat b,.qstats strong,.rp-now b,#flow .fv,.n,.d,.day24 b,.mo td,.sp b,.why b{
-  font-family:var(--mono);font-weight:400;letter-spacing:-.02em}
-.ttl,summary,.how-list b,.flow b,#flow .fh span,.grp,.ev .h a{font-family:var(--serif)}
-.eyebrow,.day,.grp,.mo thead th,.dots-cap,.foot .stamp,.rp-cap{font-family:var(--mono);font-weight:500;letter-spacing:var(--track-label)}
-/* Cards become sections: a rule on top, the label in the margin column on a wide screen */
-.dash>.card,.dash>section{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--rule);
-  padding:var(--sp6) 0 var(--sp7);margin:0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);margin:6px 0 10px}
+.lg i{display:inline-block;margin-right:6px;vertical-align:middle}.lg i.bar{width:14px;height:6px;border-radius:2px}
+.lg i.line{width:14px;height:2px;border-radius:1px}.lg i.dot{width:9px;height:9px}
+svg{width:100%;height:auto;display:block}.ax text,svg text.end{font-size:11px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+h3{font-size:16px;line-height:1.3;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--grid)}
+h3:first-of-type{margin-top:0;padding-top:0;border-top:0}.cap{font-size:13px;color:var(--ink2);margin-top:8px}
+.cap.coverage-key{font:400 12px/1.6 var(--mono);padding-left:22px}
+.coverage-key span{display:block;font:600 14px/1.5 var(--serif);color:var(--ink)}
+.coverage-key span:before{content:"";display:inline-block;width:14px;height:13px;margin:0 8px 0 -22px;
+  background:color-mix(in srgb,var(--ink2) 14%,transparent);border-top:3px solid var(--ink2);border-left:1px dashed var(--ink2)}
+.timeline-counts,.timeline-day{font:400 var(--fs-label)/1.4 var(--mono);color:var(--ink2)}
+.timeline-counts{display:flex;justify-content:space-between;gap:var(--sp2);margin:var(--sp4) 0}
+.timeline-counts span{border-top:2px solid var(--s1);padding-top:var(--sp1)}
+.timeline-counts .approved{border-top:2px dashed var(--ink)}
+.timeline-counts .merged{border-color:var(--merged-mark)}
+.timeline-counts b{display:block;font:500 clamp(1.5rem,4vw,2rem)/1.3 var(--mono);color:var(--ink)}
+.timeline-day{text-align:center;margin-bottom:var(--sp4)}
+.timeline-day span{display:block}
+.timeline-day input{width:calc(83% + 1rem);height:40px;accent-color:var(--accent);cursor:pointer;margin:0}
+.first-red{display:inline-block;width:8px;height:8px;background:var(--miss-mark)}
+@media(max-width:440px){.timeline .ax text{font-size:12px}}
+@media(min-width:600px){.timeline .ax text{font-size:8px}}
+/* Contributions, its full record and its activity log: one sheet on top of tokens.css and base.css.
+   The charts and the markup use the short names below for the shared tokens. */
+:root{--card:var(--paper);--tint:var(--paper-2);--ink2:var(--ink-2);--ink3:var(--ink-3);--grid:var(--rule);
+  --axis:var(--maint-mark);--s1:var(--accent);--good:var(--merged);--goodm:var(--merged-mark);--warn:var(--onus-mark);
+  --bad:var(--miss-mark)}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{text-decoration:none}a.row,.stats a,.tile a{color:inherit}
+/* Lists and disclosures: a hairline between rows, none above the first */
+ul{list-style:none;margin:0;padding:0}
+li,details{border-top:1px solid var(--rule)}
+.mast li,.colophon li,.places li,details:first-of-type,ul.list>li:first-child{border-top:0}
+.list+details,details ul.list>li:first-child{border-top:1px solid var(--rule)}
+details ul{margin-bottom:6px}
+summary{display:flex;align-items:center;gap:2px;padding:var(--sp3) 0;font-family:var(--serif);font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"›";margin-left:auto;color:var(--ink-3);font-size:1.25rem;line-height:1;transition:transform .15s}
+details[open] summary:after{transform:rotate(90deg)}
+summary .n{margin-left:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Text roles */
+.eyebrow,.day,.grp,.mo thead th{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:var(--track-label)}
+.eyebrow{font-size:var(--fs-label);color:var(--ink-2);margin:0}
+.day{font-size:var(--fs-label);color:var(--ink-2);margin:var(--sp4) 0 2px}
+.card>.day:first-of-type{margin-top:0}
+.grp{display:flex;align-items:center;gap:var(--sp2);font-size:.8125rem;color:var(--ink-2);margin:14px 0 2px}
+.grp .n{margin-left:0}
+.lead{font:400 var(--fs-lede)/1.4 var(--serif);margin:10px 0 0}
+.lead+.tiles{margin-top:14px}
+.sub{font:400 var(--fs-small)/var(--lh-body) var(--serif);color:var(--ink-2);margin:var(--sp2) 0 0}
+.sub b,#desk .sub strong{color:var(--ink)}
+.intro{font-size:.9375rem;color:var(--ink-2);margin:-4px 0 var(--sp4)}
+.foot{font:400 var(--fs-label)/var(--lh-body) var(--serif);color:var(--ink-3);margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+.status .foot{border-top:0;padding-top:0}
+.live{display:flex;align-items:center;gap:var(--sp2);font:400 var(--fs-label)/var(--lh-body) var(--mono);letter-spacing:.04em;color:var(--ink-2);margin:0 0 var(--sp3)}
+.pulse{width:8px;height:8px;background:var(--merged-mark)}
+/* A row: a title, then its reference, state and date */
+a.row{display:block;padding:11px 0}
+a.row:active,.stats a:active{background:var(--paper-2)}
+.ttl{display:block;font:400 .9375rem/1.35 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+#merged .ttl{font-weight:500}
+.pr{display:flex;gap:var(--sp2);font-size:.8125rem;color:var(--ink-2);margin-top:3px}
+.pr .r{color:var(--accent);font-weight:600}
+.pr .st{color:var(--ink-3);white-space:nowrap}
+.pr .d,.ev .h .d{margin-left:auto;white-space:nowrap}
+.n{color:var(--ink-2)}
+.n,.d,.tile span,.stat b,.qstats strong,table.mo{font-variant-numeric:tabular-nums}
+.chip{font:500 var(--fs-label)/var(--lh-body) var(--mono);color:var(--ink-2);white-space:nowrap}
+.chip.merged,.chip.opened,.mo .up{color:var(--merged)}
+.facts,.wnote{display:block;color:var(--ink-2);margin-top:3px}
+.facts{font-size:.8125rem}
+.wnote{font-size:var(--fs-small);line-height:1.4}
+/* Keys: a square of color always sits beside its word */
+.keys{display:flex;flex-wrap:wrap;gap:6px var(--sp4);font-size:.8125rem;color:var(--ink-2);margin-bottom:var(--sp1)}
+.keys b{color:var(--ink);font-size:var(--fs-small);font-variant-numeric:tabular-nums;margin-right:var(--sp1)}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.sw.good,.ed.good{background:var(--merged-mark)}.sw.them,.ed.them{background:var(--maint-mark)}
+.sw.us,.ed.us{background:var(--onus-mark)}.sw.bad,.ed.bad{background:var(--miss-mark)}
+.sw.ours,.ed.ours{background:var(--accent)}
+.stats .sw,.qstats .sw{width:8px;height:8px;border-radius:2px}.stats .sw{vertical-align:0}
+.qstats .sw{margin-right:var(--sp1)}
+/* An event: its lab's shape in the color of what happened */
+.ev{display:grid;grid-template-columns:26px 1fr;gap:0 6px;padding:10px 0}
+.ev .i{font-size:1rem;line-height:1.4}.ev .w{min-width:0}
+.ev .h{display:flex;gap:var(--sp2);font-size:var(--fs-small)}
+.ev .h .d{color:var(--ink-2);font-size:.8125rem}
+.ev .h a{font-family:var(--serif);font-weight:600}
+.ev .t{font-size:.8125rem;color:var(--ink-2);margin-top:1px;overflow-wrap:anywhere}
+.ed{display:inline-block;width:10px;height:10px;margin-top:5px}
+.ed.openai{border-radius:50%}.ed.google{transform:rotate(45deg) scale(.85)}
+.ed.manual{clip-path:polygon(50% 0,100% 100%,0 100%)}.ed.ours.unknown{height:2px;margin-top:9px}
+/* Figures: hairlines between numbers, never boxes */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.stats a{display:flex;flex-direction:column;min-width:0;padding:var(--sp3) var(--sp3) var(--sp3) 0;border-bottom:1px solid var(--rule)}
+.stats a:last-child:nth-child(3n+1){grid-column:1/-1}
+.stats a:nth-child(3n+2),.stats a:nth-child(3n){padding-left:var(--sp3);border-left:1px solid var(--rule)}
+.stats span{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.stats b{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.5rem);line-height:1.15;color:var(--ink);margin-top:2px;white-space:nowrap}
+.stat{display:flex;align-items:baseline;gap:var(--sp2);margin:2px 0 var(--sp2)}
+.stat b{font-size:2rem;line-height:1}.stat span{color:var(--ink-2);font-size:var(--fs-small)}
+.day24{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 10px;font-size:var(--fs-label);color:var(--ink-2);
+  margin:var(--sp3) 0 0;padding:var(--sp3) 0;border-block:1px solid var(--rule)}
+.day24 em{grid-column:1/-1;font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.6875rem}
+.day24 span{display:flex;flex-direction:column}
+.day24 b{color:var(--ink);font-size:1.125rem;line-height:1.2}
+.tiles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.tile{border-top:0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;min-width:0}
+.tile:nth-child(2n){border-left:1px solid var(--rule)}
+.tile a{display:flex;flex-direction:column;padding:11px var(--sp3)}.tile a:active{background:var(--rule)}
+.tile b{font-size:.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile span{font-size:var(--fs-label);color:var(--ink-2);margin-top:1px}
+.pips{display:flex;gap:3px;margin-top:var(--sp2)}.pips i{width:6px;height:6px;background:var(--merged-mark)}
+.qstats{display:grid;gap:6px;margin:var(--sp3) 0 var(--sp1)}
+.qstats span{display:flex;flex-direction:column;gap:6px;font-size:.6875rem;line-height:1.3;color:var(--ink-2);
+  background:var(--paper-2);padding:var(--sp2) 9px}
+.qstats strong{margin-top:auto;display:flex;align-items:center;color:var(--ink);font-size:1.25rem;line-height:1.2}
+.qstats em{font-style:normal}.qstats+.grp{margin-top:22px}
+/* Numbers are set in mono, everywhere on these pages */
+b,strong,.stats b,.stat b,.qstats strong,.n,.d,.day24 b,.mo td{font-family:var(--mono);font-weight:400;letter-spacing:-.02em}
+.more{padding-top:var(--sp3);border-top:1px solid var(--rule)}
+.cap{font-family:var(--serif)}
+/* These two keep the keyboard outline as it is: square on a figure, and as wide as the wordmark's old link area. */
+.stats a,.tile a{border-radius:0}
+.wordmark .dot{display:inline-block;width:10px;height:10px;margin-right:6px}
+.colophon{line-height:1.6}.dots-cap{letter-spacing:var(--track-label)}
+/* Sections: a rule on top, the label in the margin column on a wide screen */
+.dash>.card,.dash>section{border-top:1px solid var(--rule);padding:var(--sp6) 0 var(--sp7);margin:0}
+/* A section settles in as the reader reaches it. A settled choice: see DESIGN.md. */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .dash>.card>.eyebrow{font-size:var(--fs-label);color:var(--ink-3);margin-bottom:var(--sp3)}
 .dash>.card>h2,.dash .eyebrow+h2{font:500 var(--fs-h2)/var(--lh-head) var(--serif);letter-spacing:-.018em;color:var(--ink);
   text-transform:none;margin:0 0 var(--sp4);max-width:28ch}
@@ -531,17 +471,6 @@ b,strong,.stats b,.big,.kpis b,.steps b,.stat b,.qstats strong,.rp-now b,#flow .
   .dash>.card>*{grid-column:2}.dash>.card>.eyebrow{grid-column:1;grid-row:1 / span 2;margin-top:.6rem}
 }
 .dash>.status{border-top:1px solid var(--ink)}
-.feature,.panel,#stories{background:none;color:inherit;box-shadow:none}
-.feature .eyebrow,.feature .pr,.feature .pr .st{color:var(--ink-3)}.feature h2,.feature .ttl{color:var(--ink)}
-.feature summary,.feature summary:after,.feature .n{color:var(--ink-2)}.feature .pr .r{color:var(--merged)}
-.feature li,.feature details,.feature details ul.list>li:first-child{border-color:var(--rule)}
-/* Inner boxes lose their shadows and radii; hairlines carry the structure */
-.stats{gap:0;border-top:1px solid var(--rule)}
-.stats a{background:none;box-shadow:none;border-radius:0;padding:var(--sp3) var(--sp3) var(--sp3) 0;border-bottom:1px solid var(--rule)}
-.stats a:nth-child(3n+2),.stats a:nth-child(3n){padding-left:var(--sp3);border-left:1px solid var(--rule)}
-.stats span{font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
-.stats b{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.5rem);color:var(--ink)}
-.dots,.day24,.tile,.sc,.flow li>div,.qstats span,.why li,.steps li{box-shadow:none;border-radius:0}
 /* One chronology. The label view uses the same anchors, including when scripts are off. */
 .change-map{position:relative;margin-block:var(--sp4);font:400 var(--fs-small)/1.45 var(--serif)}
 .change-map header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--sp3);margin:0}
@@ -584,24 +513,7 @@ b,strong,.stats b,.big,.kpis b,.steps b,.stat b,.qstats strong,.rp-now b,#flow .
   .change-map .sw,.dots a::before{--mark:LinkText;--edge:LinkText;forced-color-adjust:none}
   .dots .late::before,.change-map .sw.late{outline-color:CanvasText}
 }
-.day24{background:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:var(--sp3) 0}
-.tiles{gap:0;border-top:1px solid var(--rule)}.tile{background:none;border-bottom:1px solid var(--rule)}
-.tile:nth-child(2n){border-left:1px solid var(--rule)}.tile a{border-radius:0}
-.sc{background:none;border-top:1px solid var(--rule);padding:var(--sp4) 0}.scs{gap:0}
-.qstats span{background:var(--paper-2)}
-.chip{border-radius:0;font-family:var(--mono);font-size:var(--fs-label);background:none;padding:0}
-.steps li:first-child,.steps li:last-child{border-radius:0}
-.rp-play{border-radius:0;background:var(--ink);color:var(--paper)}.rp-range{accent-color:var(--accent)}
-.rp-chips li{border-radius:0;font-family:var(--mono);font-weight:400}
-.ic{border-radius:0;background:none}
-#flow .fs:after{border-radius:0;width:9px;height:9px}
-a{color:var(--accent)}a.row,a.row .ttl,.stats a,.tile a{color:inherit}
-a.more-card{display:block;border-top:1px solid var(--ink);border-bottom:0;padding:var(--sp4) 0;font-family:var(--mono);font-size:var(--fs-small)}
 .dash .head .disclose{margin-top:var(--sp5)}
-.live{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.04em}
-.pulse{border-radius:0;box-shadow:none}
-.sub,.lead,.foot,.fd,.cap,.note{font-family:var(--serif)}
-.lead{font-size:var(--fs-lede);line-height:1.4}
 /* Keep dates and evidence legible inside the collapsible work lists. */
 .dash .qstats{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(4.9rem,1fr))}
 @container reading (max-width:24rem){.dash .qstats:has(>span:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -725,7 +637,7 @@ a.more-card{display:block;border-top:1px solid var(--ink);border-bottom:0;paddin
  color:var(--accent);font:500 var(--fs-small)/1.4 var(--serif);overflow-wrap:anywhere}
 #advanced-tracking .observations :is(a,button):hover span{text-decoration:underline}
 #advanced-tracking .observations small{font:400 var(--fs-label)/1.5 var(--mono)}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/" aria-current="page">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li class="offsite"><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-24T12:02:51Z" data-agent="2026-12-24T12:00:53Z" data-built="2026-12-24T12:06:31Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="wordmark" href="../" aria-label="dirtyvanity, overview">dirtyvanity<span class="dot">.</span></a><nav aria-label="Site"><ul class="places"><li><a href="../contributions/" aria-current="page">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li class="offsite"><a href="https://github.com/dirtyvanity" rel="me">GitHub<span class="ext" aria-hidden="true"> ↗</span></a></li></ul></nav></div></header><!-- deadman --><div id="deadman" role="status" class="frame" hidden data-watch="2026-12-24T12:37:10Z" data-agent="2026-12-24T12:17:23Z" data-built="2026-12-24T12:40:23Z" style="margin:var(--sp4,1rem) auto;padding:var(--sp3,.75rem) var(--sp4,1rem);border:2px solid currentColor;border-radius:6px"></div><script>(function(){var b=document.getElementById("deadman");if(!b)return;
 var H=3600e3,d=b.dataset,now=Date.now(),t=function(s){return s?Date.parse(s):NaN};
 function fmt(x){try{return new Date(x).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
 catch(e){return new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC";}}
@@ -740,12 +652,12 @@ var best=t(d.watch);show(best);
 var r=j&&j.workflow_runs&&j.workflow_runs[0],w=r?t(r.updated_at||r.created_at):NaN;if(!isNaN(w)&&!(w<=best)){best=w;show(w);}}).catch(function(){});}catch(e){}});
 })();</script><main id="main" class="frame dash">
 <div class="head"><p class="label"><a href="./">Contributions</a> / Activity</p><h1>Activity log</h1>
-<p class="lede">Snapshot updated Dec 24, 6:05 AM CT. <a href="#upstream">Jump to public events ↓</a></p></div>
-<section class="card"><h2>Upstream in the last 24 hours</h2><p class="day24"><span><b>3</b> opened</span><span><b>1</b> merged</span><span><b>1</b> responses</span></p><p>Last PR opened Dec 24, 1:33 AM CT · 4 h 31 min ago.</p><p class="sub">Last public event Dec 24, 6:03 AM CT. Times are relative to the snapshot. Responses include replies and revisions.</p></section><section class="card" id="advanced-tracking"><h2>Before submission</h2><p class="sub">Only a new upstream pull request counts as opened. An assignment alone does not confirm a reviewer is working.</p><p class="sub">No recent draft milestones to display.</p></section>
+<p class="lede">Snapshot updated Dec 24, 6:39 AM CT. <a href="#upstream">Jump to public events ↓</a></p></div>
+<section class="card"><h2>Upstream in the last 24 hours</h2><p class="day24"><span><b>3</b> opened</span><span><b>1</b> merged</span><span><b>1</b> responses</span></p><p>Last PR opened Dec 24, 1:33 AM CT · 5 h 05 min ago.</p><p class="sub">Last public event Dec 24, 6:03 AM CT. Times are relative to the snapshot. Responses include replies and revisions.</p></section><section class="card" id="advanced-tracking"><h2>Before submission</h2><p class="sub">Only a new upstream pull request counts as opened. An assignment alone does not confirm a reviewer is working.</p><p class="sub">No recent draft milestones to display.</p></section>
 <section class="card" id="upstream"><h2>Public events</h2><p class="sub" style="margin-top:0">The last 30 events on pull requests by
 dirtyvanity and on issues where we asked first, sketched a design or claimed the work, newest first. Times are US Central. Reviews and comments link to the
 maintainer's own words.</p><div class="day">Today</div><ul class="evs"><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>We replied · <a href="https://github.com/arc53/DocsGPT/issues/3395#issuecomment-8032245116" title="arc53/DocsGPT">DocsGPT #3395</a></span><span class="d">6:03 AM</span></div><div class="t">🚀 Feature: Run independent tool calls in parallel</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>Asked first · <a href="https://github.com/r-lib/lintr/issues/3228#issuecomment-8027369055" title="r-lib/lintr">lintr #3228</a></span><span class="d">2:58 AM</span></div><div class="t">Lint `%||% NULL`</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>Asked first · <a href="https://github.com/1c-syntax/bsl-language-server/issues/5035#issuecomment-8027368330" title="1c-syntax/bsl-language-server">bsl-language-server #5035</a></span><span class="d">2:58 AM</span></div><div class="t">[BUG] Возможный NPE в resolve линз сложности метода</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed good"></i></span><div class="w"><div class="h"><span>Merged · <a href="https://github.com/bazel-contrib/rules_python/pull/4616" title="bazel-contrib/rules_python">rules_python #4616</a></span><span class="d">2:26 AM</span></div><div class="t">feat(runfiles): add the bazel_runfiles import name</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours openai"></i></span><div class="w"><div class="h"><span>PR opened · <a href="https://github.com/SikamikanikoBG/homelab-monitor/pull/411" title="SikamikanikoBG/homelab-monitor">homelab-monitor #411</a></span><span class="d">1:33 AM</span></div><div class="t">fix(dashboard): describe GPU chart peaks and current readings for screen readers</div></div></li></ul><div class="day">Yesterday</div><ul class="evs"><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer approved · <a href="https://github.com/bazel-contrib/rules_python/pull/4616#pullrequestreview-6491251243" title="bazel-contrib/rules_python">rules_python #4616</a></span><span class="d">11:04 PM</span></div><div class="t">feat(runfiles): add the bazel_runfiles import name</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer commented · <a href="https://github.com/bazel-contrib/rules_python/pull/4616#issuecomment-8021367585" title="bazel-contrib/rules_python">rules_python #4616</a></span><span class="d">11:04 PM</span></div><div class="t">feat(runfiles): add the bazel_runfiles import name</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer reviewed · <a href="https://github.com/bazel-contrib/rules_python/pull/4616#pullrequestreview-6491177359" title="bazel-contrib/rules_python">rules_python #4616</a></span><span class="d">10:58 PM</span></div><div class="t">feat(runfiles): add the bazel_runfiles import name</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer reviewed · <a href="https://github.com/bazel-contrib/rules_python/pull/4616#pullrequestreview-6490892918" title="bazel-contrib/rules_python">rules_python #4616</a></span><span class="d">10:29 PM</span></div><div class="t">feat(runfiles): add the bazel_runfiles import name</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer commented · <a href="https://github.com/binwiederhier/ntfy/issues/1680#issuecomment-8020220156" title="binwiederhier/ntfy">ntfy #1680</a></span><span class="d">10:16 PM</span></div><div class="t">INPUT WANTED: iOS improvement plan 🍎📱 </div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours openai"></i></span><div class="w"><div class="h"><span>PR opened · <a href="https://github.com/LanternOps/breeze/pull/15226" title="LanternOps/breeze">breeze #15226</a></span><span class="d">9:34 PM</span></div><div class="t">fix(agent): read PendingFileRenameOperations2 as a value and track it with the first (#13927)</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours"></i></span><div class="w"><div class="h"><span>Claude reply · <a href="https://github.com/dsccommunity/SqlServerDsc/pull/2521#issuecomment-8013320805" title="dsccommunity/SqlServerDsc">SqlServerDsc #2521</a></span><span class="d">5:41 PM</span></div><div class="t">SqlLogin: Check the password against master and only treat a failed login as a wrong password</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours openai"></i></span><div class="w"><div class="h"><span>OpenAI Codex reply · <a href="https://github.com/dsccommunity/SqlServerDsc/pull/2521#issuecomment-8002222672" title="dsccommunity/SqlServerDsc">SqlServerDsc #2521</a></span><span class="d">11:30 AM</span></div><div class="t">SqlLogin: Check the password against master and only treat a failed login as a wrong password</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer commented · <a href="https://github.com/dsccommunity/SqlServerDsc/pull/2521#issuecomment-8000352599" title="dsccommunity/SqlServerDsc">SqlServerDsc #2521</a></span><span class="d">10:31 AM</span></div><div class="t">SqlLogin: Check the password against master and only treat a failed login as a wrong password</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer commented · <a href="https://github.com/DSpace/dspace-angular/issues/6608#issuecomment-7999723861" title="DSpace/dspace-angular">dspace-angular #6608</a></span><span class="d">10:12 AM</span></div><div class="t">Replace href attributes with value javascript:void(0) on action links</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>We replied · <a href="https://github.com/traefik/traefik/pull/14638#issuecomment-7997846917" title="traefik/traefik">traefik #14638</a></span><span class="d">9:15 AM</span></div><div class="t">Fix PROXY protocol with Consul Connect</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>We replied · <a href="https://github.com/traefik/traefik/issues/12100#issuecomment-7994427828" title="traefik/traefik">traefik #12100</a></span><span class="d">7:30 AM</span></div><div class="t">ProxyProtocol (to the backend) incompatible with Consul Connect with Traefik &gt; 3.5.1</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours"></i></span><div class="w"><div class="h"><span>PR opened · <a href="https://github.com/traefik/traefik/pull/14638" title="traefik/traefik">traefik #14638</a></span><span class="d">7:28 AM</span></div><div class="t">Fix PROXY protocol with Consul Connect</div></div></li></ul><div class="day">Tue, Dec 22</div><ul class="evs"><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours"></i></span><div class="w"><div class="h"><span>Maintainer reran CI · <a href="https://github.com/uxlfoundation/oneDNN/pull/6774#issuecomment-7978082365" title="uxlfoundation/oneDNN">oneDNN #6774</a></span><span class="d">9:35 PM</span></div><div class="t">cpu: matmul: write dst when the K dimension is zero</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer approved · <a href="https://github.com/uxlfoundation/oneDNN/pull/6774#pullrequestreview-6470126295" title="uxlfoundation/oneDNN">oneDNN #6774</a></span><span class="d">5:05 PM</span></div><div class="t">cpu: matmul: write dst when the K dimension is zero</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer commented · <a href="https://github.com/uxlfoundation/oneDNN/pull/6774#issuecomment-7970640852" title="uxlfoundation/oneDNN">oneDNN #6774</a></span><span class="d">4:46 PM</span></div><div class="t">cpu: matmul: write dst when the K dimension is zero</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours"></i></span><div class="w"><div class="h"><span>Maintainer reran CI · <a href="https://github.com/uxlfoundation/oneDNN/pull/6774#issuecomment-7970597590" title="uxlfoundation/oneDNN">oneDNN #6774</a></span><span class="d">4:45 PM</span></div><div class="t">cpu: matmul: write dst when the K dimension is zero</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed good"></i></span><div class="w"><div class="h"><span>Merged · <a href="https://github.com/twbs/bootstrap/pull/43655" title="twbs/bootstrap">bootstrap #43655</a></span><span class="d">4:05 PM</span></div><div class="t">Keep the neutral background on unchecked themed checks and radios</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer approved · <a href="https://github.com/twbs/bootstrap/pull/43655#pullrequestreview-6469325775" title="twbs/bootstrap">bootstrap #43655</a></span><span class="d">4:03 PM</span></div><div class="t">Keep the neutral background on unchecked themed checks and radios</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed us"></i></span><div class="w"><div class="h"><span>Maintainer asked for changes · <a href="https://github.com/twbs/bootstrap/pull/43655#pullrequestreview-6469195248" title="twbs/bootstrap">bootstrap #43655</a></span><span class="d">3:54 PM</span></div><div class="t">Keep the neutral background on unchecked themed checks and radios</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed good openai"></i></span><div class="w"><div class="h"><span>Merged · <a href="https://github.com/ydflow/Trail/pull/369" title="ydflow/Trail">Trail #369</a></span><span class="d">9:56 AM</span></div><div class="t">fix: 保留长桥财报未披露的金额，区分真实零值</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer approved · <a href="https://github.com/ydflow/Trail/pull/369#pullrequestreview-6463455174" title="ydflow/Trail">Trail #369</a></span><span class="d">9:55 AM</span></div><div class="t">fix: 保留长桥财报未披露的金额，区分真实零值</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>Asked first · <a href="https://github.com/openai/jillclimb/issues/18" title="openai/jillclimb">jillclimb #18</a></span><span class="d">8:48 AM</span></div><div class="t">Two fork walkthroughs no longer match the demo’s starting state</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours openai"></i></span><div class="w"><div class="h"><span>OpenAI Codex reply · <a href="https://github.com/alandtse/alexa_media_player/pull/3810#issuecomment-7951703238" title="alandtse/alexa_media_player">alexa_media_player #3810</a></span><span class="d">6:56 AM</span></div><div class="t">fix: poll the to-do lists at 5 minutes once HTTP2 push closes</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed them"></i></span><div class="w"><div class="h"><span>Maintainer commented · <a href="https://github.com/apache/arrow-rs/issues/6696#issuecomment-7944364332" title="apache/arrow-rs">arrow-rs #6696</a></span><span class="d">2:58 AM</span></div><div class="t">Speed up `BitIndexIterator` by unrolling</div></div></li></ul></section>
 <section class="card" id="answer"><h2>How fast we answer</h2><div class="stat"><b>2 h</b><span>half of our answers came within this</span></div><p class="sub">We responded to 14 requests received in the last 7 days. Half got a response within <b>2 h</b>. The longest took 3.0 days. 2 took over a day.</p><p class="sub">The clock stops at our first reply, revision or linked pull request. The fix may still be open.</p><p class="sub">For revisions we use the recorded push time when available. Otherwise we use the commit time.</p><p class="sub"><b>1</b> waiting on us across all dates, the oldest for 5.9 days.</p><p class="sub">Waiting on maintainers: 1 of the 4 PRs opened in the last 7 days got a first review or comment, half within 11 h. The rest are still waiting, which is normal for volunteer projects.</p><details><summary>Waiting on us <span class="n">1</span></summary><ul><li><a class="row" href="https://github.com/rust-lang/rustc_codegen_gcc/pull/1067"><span class="ttl">Maintainer is waiting on our answer</span><span class="pr"><span class="r">rustc_codegen_gcc #1067</span><span class="d">5.9 days</span></span></a></li></ul></details></section>
 <section class="card"><h2>Proposals not pursued</h2><p class="sub">Withdrawn, or the maintainers took the work on themselves.</p><ul><li><a class="row" href="https://github.com/dotnet/runtime/issues/31271"><span class="ttl">dotnet/runtime #31271</span></a></li><li><a class="row" href="https://github.com/dotnet/runtime/issues/123676"><span class="ttl">dotnet/runtime #123676</span></a></li><li><a class="row" href="https://github.com/StackExchange/StackExchange.Redis/issues/3348"><span class="ttl">StackExchange/StackExchange.Redis #3348</span></a></li><li><a class="row" href="https://github.com/xtermjs/xterm.js/issues/6102"><span class="ttl">xtermjs/xterm.js #6102</span></a></li><li><a class="row" href="https://github.com/grafana/grafana/issues/94826"><span class="ttl">grafana/grafana #94826</span></a></li></ul></section>
-<template id="recent-card" data-asof="1798113900"><p class="eyebrow">Updated Dec 24, 6:05 AM CT</p><h2>What just happened</h2><p class="day24"><em>Last 24 hours</em><span><b>1</b> merged</span><span><b>3</b> opened</span><span><b>1</b> response</span></p><div class="day">Today</div><ul class="evs"><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>We replied · <a href="https://github.com/arc53/DocsGPT/issues/3395#issuecomment-8032245116" title="arc53/DocsGPT">DocsGPT #3395</a></span><span class="d">6:03 AM</span></div><div class="t">🚀 Feature: Run independent tool calls in parallel</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>Asked first · <a href="https://github.com/r-lib/lintr/issues/3228#issuecomment-8027369055" title="r-lib/lintr">lintr #3228</a></span><span class="d">2:58 AM</span></div><div class="t">Lint `%||% NULL`</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>Asked first · <a href="https://github.com/1c-syntax/bsl-language-server/issues/5035#issuecomment-8027368330" title="1c-syntax/bsl-language-server">bsl-language-server #5035</a></span><span class="d">2:58 AM</span></div><div class="t">[BUG] Возможный NPE в resolve линз сложности метода</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed good"></i></span><div class="w"><div class="h"><span>Merged · <a href="https://github.com/bazel-contrib/rules_python/pull/4616" title="bazel-contrib/rules_python">rules_python #4616</a></span><span class="d">2:26 AM</span></div><div class="t">feat(runfiles): add the bazel_runfiles import name</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours openai"></i></span><div class="w"><div class="h"><span>PR opened · <a href="https://github.com/SikamikanikoBG/homelab-monitor/pull/411" title="SikamikanikoBG/homelab-monitor">homelab-monitor #411</a></span><span class="d">1:33 AM</span></div><div class="t">fix(dashboard): describe GPU chart peaks and current readings for screen readers</div></div></li></ul><a class="more" href="activity.html">Full activity log and reply times · 30 events →</a></template>
+<template id="recent-card" data-asof="1798115940"><p class="eyebrow">Updated Dec 24, 6:39 AM CT</p><h2>What just happened</h2><p class="day24"><em>Last 24 hours</em><span><b>1</b> merged</span><span><b>3</b> opened</span><span><b>1</b> response</span></p><div class="day">Today</div><ul class="evs"><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>We replied · <a href="https://github.com/arc53/DocsGPT/issues/3395#issuecomment-8032245116" title="arc53/DocsGPT">DocsGPT #3395</a></span><span class="d">6:03 AM</span></div><div class="t">🚀 Feature: Run independent tool calls in parallel</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>Asked first · <a href="https://github.com/r-lib/lintr/issues/3228#issuecomment-8027369055" title="r-lib/lintr">lintr #3228</a></span><span class="d">2:58 AM</span></div><div class="t">Lint `%||% NULL`</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours unknown"></i></span><div class="w"><div class="h"><span>Asked first · <a href="https://github.com/1c-syntax/bsl-language-server/issues/5035#issuecomment-8027368330" title="1c-syntax/bsl-language-server">bsl-language-server #5035</a></span><span class="d">2:58 AM</span></div><div class="t">[BUG] Возможный NPE в resolve линз сложности метода</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed good"></i></span><div class="w"><div class="h"><span>Merged · <a href="https://github.com/bazel-contrib/rules_python/pull/4616" title="bazel-contrib/rules_python">rules_python #4616</a></span><span class="d">2:26 AM</span></div><div class="t">feat(runfiles): add the bazel_runfiles import name</div></div></li><li class="ev"><span class="i" aria-hidden="true"><i class="ed ours openai"></i></span><div class="w"><div class="h"><span>PR opened · <a href="https://github.com/SikamikanikoBG/homelab-monitor/pull/411" title="SikamikanikoBG/homelab-monitor">homelab-monitor #411</a></span><span class="d">1:33 AM</span></div><div class="t">fix(dashboard): describe GPU chart peaks and current readings for screen readers</div></div></li></ul><a class="more" href="activity.html">Full activity log and reply times · 30 events →</a></template>
 </main><footer class="colophon"><div class="frame"><span class="wordmark">dirtyvanity<span class="dot">.</span></span><div><ul><li><a href="../contributions/">Contributions</a></li><li><a href="../blog/">Journal</a></li><li><a href="../method/">How we work</a></li><li><a href="../maintainers/">Maintainers</a></li><li><a href="https://github.com/dirtyvanity">GitHub</a></li><li><a href="https://github.com/dirtyvanity-pbc/maintainers/issues/new?template=contact.yml">Contact ↗</a></li></ul><p class="stamp" style="margin-top:var(--sp4)">Rebuilt from GitHub by a scheduled job.</p><p class="stamp aside">An independent project, on personal time and equipment.</p></div></div></footer></body></html>
