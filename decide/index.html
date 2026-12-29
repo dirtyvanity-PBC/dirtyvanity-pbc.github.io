@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-OZtTolfb4z1HccH5AWw14bqRktY1bJ2dmfOSQg+qTP4='; base-uri 'none'; form-action 'none'">
+<title>Sign a decision</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 17px/1.5 system-ui, sans-serif; max-width: 36rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.4rem; line-height: 1.3; overflow-wrap: anywhere; }
+dt { font-size: .85rem; opacity: .75; margin-top: .9rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+button, .go { font: inherit; font-weight: 600; min-height: 48px; padding: .6rem 1.1rem; border-radius: 10px;
+  border: 2px solid; background: transparent; color: inherit; margin: .4rem .5rem .4rem 0; cursor: pointer;
+  display: inline-block; box-sizing: border-box; text-decoration: none; }
+button.yes, .go { background: #1f6f43; border-color: #1f6f43; color: #fff; }
+button:disabled { opacity: .45; cursor: default; }
+#choices { margin-top: 1.5rem; }
+#say { margin-top: 1rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1 id="title">Sign a decision</h1>
+<dl id="facts"></dl>
+<div id="choices"></div>
+<p id="say" role="status"></p>
+<div id="next"></div>
+<noscript>This page needs JavaScript to use your passkey.</noscript>
+<!-- The owner's signing page. It holds nothing private: the question arrives after the # in the link,
+which browsers never send to a server, and the page can't reach the network. forge/decision.py checks what it makes
+and tests/test_decision.py keeps the two in step. -->
+<script>
+"use strict";
+const RP = "dirtyvanity.com", FILE = "https://github.com/dirtyvanity-PBC/forge/issues/new";
+const KINDS = { money: "Money", legal: "A legal agreement", credentials: "Credentials", identity: "Your identity",
+  guard: "Loosening a quality guard", public: "Something public", irreversible: "Can't be undone" };
+const FIELDS = ["decision", "expires", "item", "kind", "replaces", "revision", "scope", "source"];
+const DONE = { approve: "Approved", reject: "Rejected", revoke: "Taken back" };
+const SPACES = /(?! )\p{Zs}|^ | $| {2}/u;   // a browser would show these as one plain space or none
+const HIDDEN = /[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Zl}\p{Zp}]/u;
+
+function b64(bytes) {
+  return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function readQuestion(hash) {
+  const raw = atob(hash.replace(/^#/, "").replace(/-/g, "+").replace(/_/g, "/"));
+  const q = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(raw, c => c.charCodeAt(0))));
+  if (Object.keys(q).sort().join() !== FIELDS.join()) throw Error("fields");
+  for (const f of FIELDS) if (typeof q[f] !== "string") throw Error(f);
+  for (const f of ["decision", "scope", "source"])
+    if (SPACES.test(q[f]) || !q[f].trim() || [...q[f]].length > 600 || HIDDEN.test(q[f]) || q[f].includes("<!--") || q[f].includes("`")) throw Error(f);
+  if (!Object.hasOwn(KINDS, q.kind)) throw Error("kind");
+  if (!/^https:\/\/github\.com\/dirtyvanity-PBC\/forge\/issues\/[1-9][0-9]*$/.test(q.item)) throw Error("item");
+  if (!/^(-|[0-9a-f]{40})$/.test(q.revision) || !/^(-|[0-9a-f]{32})$/.test(q.replaces)) throw Error("revision");
+  if (!/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(q.expires) ||
+    new Date(q.expires).toISOString() !== q.expires.replace("Z", ".000Z")) throw Error("expires");
+  return q;
+}
+function statement(q, verdict, now) {
+  const all = { ...q, time: now.toISOString().slice(0, 19) + "Z", v: 1, verdict };
+  return JSON.stringify(all, Object.keys(all).sort());
+}
+async function challenge(text) {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("forge-decision-v1\n" + text)));
+}
+function record(text, made) {
+  return { statement: text, key: b64(made.rawId), auth: b64(made.response.authenticatorData),
+    client: b64(made.response.clientDataJSON), sig: b64(made.response.signature) };
+}
+async function fingerprint(key) {
+  const all = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${key.id}:${key.x}:${key.y}`)));
+  return [...all].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+function filing(q, verdict, envelope) {
+  const body = `The owner's signed decision: **${DONE[verdict].toLowerCase()}**\n\n> ${q.decision}\n>\n> Scope: ${q.scope}\n\n` +
+    `Work item: ${q.item}\n\n\`\`\`forge-decision\n${JSON.stringify(envelope)}\n\`\`\``;
+  return { title: `${DONE[verdict]}: ${q.decision.slice(0, 80)}`, body, labels: "owner-decision" };
+}
+
+function start() {
+  const $ = id => document.getElementById(id);
+  const say = text => { $("say").textContent = text; };
+  const button = (text, act, yes) => {
+    const b = document.createElement("button");
+    b.textContent = text; b.onclick = act; if (yes) b.className = "yes";
+    $("choices").append(b); return b;
+  };
+  const file = (title, body, labels) => {
+    const url = new URL(FILE);
+    url.searchParams.set("title", title); if (labels) url.searchParams.set("labels", labels);
+    url.searchParams.set("body", body);
+    const a = document.createElement("a");
+    a.className = "go"; a.href = url; a.textContent = "File it on GitHub"; a.rel = "noreferrer";
+    $("next").replaceChildren(a);
+  };
+  const failed = e => say(e && e.name === "NotAllowedError" ? "Nothing was signed." : "That didn't work. Nothing was signed.");
+  if (window.top !== window.self) return say("Open this page on its own to sign.");
+  const spare = location.hash === "#backup";
+  if (spare || location.hash === "#setup") {
+    $("title").textContent = spare ? "Set up your backup key" : "Set up signing";
+    say(spare ? "Makes a second passkey. Save it somewhere other than the first, so losing one doesn't lose both."
+      : "Makes a passkey on this device. Only you can use it, with Face ID, Touch ID or your passcode.");
+    // A passkey manager keeps one passkey per user id and replaces the old one, so the backup needs its own id.
+    const who = spare ? "Owner (backup)" : "Owner";
+    button(spare ? "Create my backup passkey" : "Create my passkey", async () => {
+      try {
+        const made = await navigator.credentials.create({ publicKey: { rp: { id: RP, name: "Decisions" },
+          user: { id: new TextEncoder().encode(spare ? "owner-backup" : "owner"), name: who, displayName: who },
+          challenge: crypto.getRandomValues(new Uint8Array(32)), pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+          authenticatorSelection: { residentKey: "required", userVerification: "required" } } });
+        const hex = [...new Uint8Array(made.response.getPublicKey()).slice(-64)].map(b => b.toString(16).padStart(2, "0")).join("");
+        const key = { id: b64(made.rawId), x: hex.slice(0, 64), y: hex.slice(64),
+          added: new Date().toISOString().slice(0, 19) + "Z" };
+        const print = await fingerprint(key);
+        file(`Register the owner's ${spare ? "backup" : "signing"} key ${print}`, "The public half of the owner's signing key. It can check a signature, not make one.\n\n```json\n" +
+          JSON.stringify(key, null, 2) + "\n```");
+        say(`Your passkey is ready. Its code is ${print.slice(0, 8)}. File it, then check that the code you're shown later is the same.`);
+      } catch (e) { failed(e); }
+    }, true);
+    return;
+  }
+  let q;
+  try { q = readQuestion(location.hash); } catch (e) { return say("This link isn't a decision. Ask for a new one."); }
+  $("title").textContent = q.decision;
+  const fact = (name, value) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = name; dd.textContent = value; $("facts").append(dt, dd);
+  };
+  fact("This covers only", q.scope);
+  fact("Why it's yours to decide", KINDS[q.kind]);
+  fact("Work item", q.item);
+  if (q.revision !== "-") fact("Exact revision", q.revision);
+  if (q.replaces !== "-") fact("Replaces your earlier approval", q.replaces);
+  fact("Approval ends", new Date(q.expires).toLocaleString());
+  fact("Asked by", q.source);
+  const sign = async verdict => {
+    $("next").replaceChildren();   // an earlier answer's link must not outlive a new choice
+    if (verdict === "approve" && new Date(q.expires) <= new Date()) return say("This question has expired, so it can't be approved.");
+    try {
+      const text = statement(q, verdict, new Date());
+      const made = await navigator.credentials.get({ publicKey: { rpId: RP, challenge: await challenge(text),
+        userVerification: "required" } });
+      const f = filing(q, verdict, record(text, made));
+      file(f.title, f.body, f.labels);
+      say(DONE[verdict] + " and signed. File it so every lab can see it." +
+        (verdict === "approve" ? "" : " This ends the question. Changing your mind takes a new one."));
+    } catch (e) { failed(e); }
+  };
+  const over = new Date(q.expires) <= new Date();
+  button("Approve", () => sign("approve"), true).disabled = over;
+  button("Reject", () => sign("reject"));
+  button("Take back my approval", () => sign("revoke"));
+  if (over) say("This question has expired, so it can't be approved.");
+}
+if (typeof document !== "undefined") start();
+</script>
+</body>
+</html>
