@@ -1,15 +1,13 @@
 {
- "built": "2027-01-01T06:14:25Z",
- "watch": null,
- "agents": "2027-01-01T05:44:34Z",
+ "built": "2027-01-01T06:37:44Z",
+ "watch": "2027-01-01T06:12:59Z",
+ "agents": "2027-01-01T06:17:23Z",
  "limits_hours": {
   "watch": 3,
   "agents": 48,
   "page": 48
  },
- "paused": true,
+ "paused": false,
  "since": null,
- "why": [
-  "reply watch: no sign of life"
- ]
+ "why": []
 }
